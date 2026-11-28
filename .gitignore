@@ -18,3 +18,5 @@ outputs/clean_macro.csv
 outputs/event_months.csv
 outputs/forecast_params.csv
 outputs/lead_lag.csv
+docs/2026-11-26-build-plan.md
+docs/2026-11-26-celeris-control-tower-design.md
