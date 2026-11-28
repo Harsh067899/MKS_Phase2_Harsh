@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# Large CSVs that already have compact .parquet equivalents in outputs/
+outputs/clean_sales.csv
+outputs/demand_ledger.csv
+outputs/forecast.csv
+outputs/forecast_features.csv
+outputs/issues.csv
+outputs/series_profile.csv
+outputs/clean_events.csv
+outputs/clean_macro.csv
+outputs/event_months.csv
+outputs/forecast_params.csv
+outputs/lead_lag.csv

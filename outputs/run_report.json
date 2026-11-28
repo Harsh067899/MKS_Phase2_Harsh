@@ -1,0 +1,1580 @@
+{
+ "clean": {
+  "issues": {
+   "exact_duplicate_row": 2946,
+   "superseded_by_later_load": 736,
+   "date_format": 9821,
+   "date_year_typo": 30,
+   "month_column_mismatch": 246,
+   "sku_format": 3683,
+   "region_label": 6117,
+   "region_blank_recovered": 737,
+   "channel_label": 3683,
+   "customer_label": 1895,
+   "customer_typo": 560,
+   "family_blank_filled": 1228,
+   "description_blank_filled": 982,
+   "thousands_separator": 44,
+   "sign_error": 491,
+   "price_decimal_shift": 999,
+   "price_off_list": 498,
+   "revenue_scale_error": 425,
+   "dash_as_zero": 217,
+   "blank_units_no_order": 450,
+   "price_and_revenue_missing": 295,
+   "units_blank_recovered": 2545,
+   "units_scale_error": 358,
+   "units_pack_of_ten": 385,
+   "units_revenue_conflict": 4,
+   "units_missing": 332,
+   "revenue_recomputed": 1530,
+   "lost_row_identified": 982,
+   "units_from_stockouts_file": 63
+  },
+  "checks": {
+   "rows_in": 248248,
+   "rows_out": 245548,
+   "observed": 244566,
+   "lost_rows_added": 982,
+   "quarantined": 0,
+   "key_unique": true,
+   "series": 3083,
+   "skus": 598,
+   "regions": [
+    "Asia Pacific",
+    "Europe",
+    "India",
+    "Latin America",
+    "Middle East & Africa",
+    "North America"
+   ],
+   "customers": 12,
+   "channels": [
+    "Aftermarket",
+    "Direct OEM",
+    "Export",
+    "Tier-1 Distributor"
+   ],
+   "date_range": [
+    "2019-01",
+    "2026-10"
+   ],
+   "units_missing": 1287,
+   "units_not_whole_or_negative": 0,
+   "date_matches_load_month_share": 1.0,
+   "answer_key_stockout_rows_matched": 5803,
+   "answer_key_units_equal_shipped": 5767,
+   "answer_key_mismatches_by_fix": {
+    "price_decimal_shift;units_pack_of_ten;": 33,
+    "sku_format;price_decimal_shift;units_pack_of_ten;": 2,
+    "description_blank_filled;price_decimal_shift;units_pack_of_ten;": 1
+   },
+   "stockout_rows_set_from_shipped_units": 63,
+   "rows_by_grade": {
+    "Observed": 210837,
+    "Proven": 24074,
+    "Confirmed": 6566,
+    "Inferred": 2784,
+    "Unknown": 1287
+   },
+   "units_total_by_year": {
+    "2019": 1329168.0,
+    "2020": 1065247.0,
+    "2021": 1544446.0,
+    "2022": 1447552.0,
+    "2023": 1511581.0,
+    "2024": 1706503.0,
+    "2025": 1675201.0,
+    "2026": 1444416.0
+   },
+   "price_and_revenue_missing_rows_vs_series_median": {
+    "count": 295.0,
+    "mean": 1.059,
+    "std": 0.455,
+    "min": 0.098,
+    "25%": 0.75,
+    "50%": 1.016,
+    "75%": 1.282,
+    "max": 3.7
+   },
+   "price_off_list_ratio_top": {
+    "0.89": 498
+   },
+   "decimal_noise_size_quantiles": {
+    "0.5": NaN,
+    "0.9": NaN,
+    "1.0": NaN
+   },
+   "skus_selling_before_master_launch": {
+    "BSS-018": [
+     "2025-02",
+     "2025-06"
+    ]
+   },
+   "master_rows_with_wrong_business_unit": [
+    {
+     "_sku": "PMP-004",
+     "Product_Family": "Precision Machined Parts",
+     "Business_Unit": "Power & Drive Systems"
+    }
+   ]
+  }
+ },
+ "ledger": {
+  "listed_stockout_months": 5830,
+  "backorder_removed_from_next_month": 1034,
+  "backorder_larger_than_next_month_shipments": 14,
+  "shortage_window": {
+   "listed_requested_vs_normal": 1.227671451355662,
+   "listed_shipped_vs_normal": 0.8,
+   "unlisted_shipped_vs_normal": 0.8135593220338984,
+   "listed_rows": 3672,
+   "unlisted_rows": 1643,
+   "median_fill_rate": 0.6298833079654997,
+   "unlisted_months_treated_as_constrained": true,
+   "rule": "Unlisted months count as constrained when their shipments sit nearer the listed shipped level than the listed requested level"
+  },
+  "hide_and_recover": {
+   "rows": 3672,
+   "wape_using_shipments_as_demand": 0.3378,
+   "wape_using_shipments_over_fill_rate": 0.1119,
+   "bias_using_shipments_over_fill_rate": 0.0065
+  },
+  "unlisted_shortage_months_estimated": 1643,
+  "missing_rows_estimated": 1287,
+  "missing_rows_left_unknown": 0,
+  "rows_by_demand_source": {
+   "shipments": 235740,
+   "stockouts_file": 5830,
+   "unlisted_shortage_estimate": 1643,
+   "estimated_missing_row": 1287,
+   "backorder_removed": 1034,
+   "backorder_unclear": 14
+  },
+  "units_by_year": {
+   "2019": {
+    "shipments": 1329168.0,
+    "demand": 1337374.0
+   },
+   "2020": {
+    "shipments": 1065247.0,
+    "demand": 1072268.0
+   },
+   "2021": {
+    "shipments": 1544446.0,
+    "demand": 1601345.0
+   },
+   "2022": {
+    "shipments": 1447552.0,
+    "demand": 1488089.0
+   },
+   "2023": {
+    "shipments": 1511581.0,
+    "demand": 1535663.0
+   },
+   "2024": {
+    "shipments": 1706503.0,
+    "demand": 1716779.0
+   },
+   "2025": {
+    "shipments": 1675201.0,
+    "demand": 1685815.0
+   },
+   "2026": {
+    "shipments": 1444416.0,
+    "demand": 1454450.0
+   }
+  },
+  "lost_units_listed": 81827.0,
+  "backordered_units_listed": 16886.0,
+  "demand_minus_shipments_by_source": {
+   "backorder_removed": -13189.0,
+   "backorder_unclear": 0.0,
+   "estimated_missing_row": 0.0,
+   "shipments": 0.0,
+   "stockouts_file": 94765.0,
+   "unlisted_shortage_estimate": 24599.0
+  }
+ },
+ "anomalies": {
+  "rows": 25577,
+  "by_type": {
+   "Data error": 10322,
+   "Supply limit": 8521,
+   "Demand event": 3921,
+   "Unexplained": 2696,
+   "Structural change": 115,
+   "Master data conflict": 2
+  },
+  "by_subtype": {
+   "Data error": {
+    "units_blank_recovered": 2545,
+    "revenue_recomputed": 1530,
+    "price_decimal_shift": 999,
+    "lost_row": 982,
+    "region_blank_recovered": 737,
+    "price_off_list": 498,
+    "sign_error": 491,
+    "blank_units_no_order": 450,
+    "revenue_scale_error": 425,
+    "units_pack_of_ten": 385,
+    "units_scale_error": 358,
+    "units_missing": 332
+   },
+   "Demand event": {
+    "Disruption": 1636,
+    "One-off order": 1148,
+    "Holiday": 594,
+    "Payback after early buying": 297,
+    "Early buying before price rise": 92,
+    "Logistics disruption": 81,
+    "Customer event": 73
+   },
+   "Master data conflict": {
+    "Sales before launch date": 1,
+    "Wrong business unit": 1
+   },
+   "Structural change": {
+    "Permanent level change": 65,
+    "Ordering cycle change": 27,
+    "Customer switch": 23
+   },
+   "Supply limit": {
+    "Semiconductor allocation": 4314,
+    "Semiconductor allocation (not listed)": 1643,
+    "Backorder shipped late": 1034,
+    "Logistics delay": 391,
+    "Supplier quality hold": 381,
+    "Capacity constraint": 377,
+    "Tooling breakdown": 367,
+    "Backorder larger than shipments": 14
+   },
+   "Unexplained": {
+    "Unexplained low month": 2696
+   }
+  },
+  "by_action": {
+   "Fixed": 6741,
+   "Demand set to requested units": 5830,
+   "Kept, flagged for review": 2696,
+   "Estimated": 2267,
+   "Demand estimated from the month's fill rate": 1643,
+   "Kept as real demand; before the model's training window": 1636,
+   "Kept as real demand": 1229,
+   "Last month's backorder removed from this month's demand": 1034,
+   "Estimated for display, not used for training": 982,
+   "Kept; holiday feature in the model": 594,
+   "Kept; price-rise features in the model": 389,
+   "Left unknown": 332
+  },
+  "order_months_checked": 208064,
+  "thresholds": {
+   "spike": 2.5,
+   "dip": 0.4
+  }
+ },
+ "backtest": {
+  "origin": "2025-03",
+  "horizon_months": 19,
+  "truth": "ledger Demand, rows fit for training only",
+  "series": 3054,
+  "methods": {
+   "cycle_seasonal": {
+    "all": {
+     "wape": 0.3596,
+     "bias": 0.0828,
+     "rows": 57319
+    },
+    "by_horizon": {
+     "1-6": {
+      "wape": 0.3545,
+      "bias": 0.0913,
+      "rows": 18112
+     },
+     "7-12": {
+      "wape": 0.3852,
+      "bias": 0.1445,
+      "rows": 18093
+     },
+     "13-19": {
+      "wape": 0.3446,
+      "bias": 0.0299,
+      "rows": 21114
+     }
+    },
+    "by_family": {
+     "Brake & Safety Systems": {
+      "wape": 0.3283,
+      "bias": -0.0115,
+      "rows": 8023
+     },
+     "Chassis & Structural": {
+      "wape": 0.3511,
+      "bias": 0.0164,
+      "rows": 8379
+     },
+     "Electrical Assemblies": {
+      "wape": 0.3824,
+      "bias": 0.1489,
+      "rows": 8103
+     },
+     "Hydraulic Systems": {
+      "wape": 0.4151,
+      "bias": 0.1514,
+      "rows": 8838
+     },
+     "Powertrain Components": {
+      "wape": 0.3725,
+      "bias": 0.1227,
+      "rows": 8175
+     },
+     "Precision Machined Parts": {
+      "wape": 0.3607,
+      "bias": 0.1407,
+      "rows": 8227
+     },
+     "Thermal Management": {
+      "wape": 0.3369,
+      "bias": 0.0765,
+      "rows": 7574
+     }
+    }
+   },
+   "cycle_seasonal_mean_type": {
+    "all": {
+     "wape": 0.3539,
+     "bias": 0.0582,
+     "rows": 57319
+    },
+    "by_horizon": {
+     "1-6": {
+      "wape": 0.348,
+      "bias": 0.0665,
+      "rows": 18112
+     },
+     "7-12": {
+      "wape": 0.3757,
+      "bias": 0.1185,
+      "rows": 18093
+     },
+     "13-19": {
+      "wape": 0.3423,
+      "bias": 0.0066,
+      "rows": 21114
+     }
+    },
+    "by_family": {
+     "Brake & Safety Systems": {
+      "wape": 0.3276,
+      "bias": -0.0347,
+      "rows": 8023
+     },
+     "Chassis & Structural": {
+      "wape": 0.3479,
+      "bias": -0.0055,
+      "rows": 8379
+     },
+     "Electrical Assemblies": {
+      "wape": 0.3744,
+      "bias": 0.1232,
+      "rows": 8103
+     },
+     "Hydraulic Systems": {
+      "wape": 0.4058,
+      "bias": 0.1271,
+      "rows": 8838
+     },
+     "Powertrain Components": {
+      "wape": 0.3645,
+      "bias": 0.0938,
+      "rows": 8175
+     },
+     "Precision Machined Parts": {
+      "wape": 0.3513,
+      "bias": 0.1144,
+      "rows": 8227
+     },
+     "Thermal Management": {
+      "wape": 0.3324,
+      "bias": 0.0537,
+      "rows": 7574
+     }
+    }
+   },
+   "seasonal_naive": {
+    "all": {
+     "wape": 0.37,
+     "bias": 0.042,
+     "rows": 57319
+    },
+    "by_horizon": {
+     "1-6": {
+      "wape": 0.3638,
+      "bias": 0.0333,
+      "rows": 18112
+     },
+     "7-12": {
+      "wape": 0.3927,
+      "bias": 0.1363,
+      "rows": 18093
+     },
+     "13-19": {
+      "wape": 0.3581,
+      "bias": -0.0213,
+      "rows": 21114
+     }
+    },
+    "by_family": {
+     "Brake & Safety Systems": {
+      "wape": 0.3475,
+      "bias": -0.0609,
+      "rows": 8023
+     },
+     "Chassis & Structural": {
+      "wape": 0.3601,
+      "bias": -0.0195,
+      "rows": 8379
+     },
+     "Electrical Assemblies": {
+      "wape": 0.4022,
+      "bias": 0.1067,
+      "rows": 8103
+     },
+     "Hydraulic Systems": {
+      "wape": 0.4223,
+      "bias": 0.1137,
+      "rows": 8838
+     },
+     "Powertrain Components": {
+      "wape": 0.3643,
+      "bias": 0.0812,
+      "rows": 8175
+     },
+     "Precision Machined Parts": {
+      "wape": 0.3641,
+      "bias": 0.104,
+      "rows": 8227
+     },
+     "Thermal Management": {
+      "wape": 0.3577,
+      "bias": 0.0366,
+      "rows": 7574
+     }
+    }
+   },
+   "flat_12_month_mean": {
+    "all": {
+     "wape": 0.5083,
+     "bias": 0.0431,
+     "rows": 57319
+    },
+    "by_horizon": {
+     "1-6": {
+      "wape": 0.5025,
+      "bias": 0.049,
+      "rows": 18112
+     },
+     "7-12": {
+      "wape": 0.5294,
+      "bias": 0.1239,
+      "rows": 18093
+     },
+     "13-19": {
+      "wape": 0.4971,
+      "bias": -0.0219,
+      "rows": 21114
+     }
+    },
+    "by_family": {
+     "Brake & Safety Systems": {
+      "wape": 0.4722,
+      "bias": -0.0437,
+      "rows": 8023
+     },
+     "Chassis & Structural": {
+      "wape": 0.4841,
+      "bias": -0.0203,
+      "rows": 8379
+     },
+     "Electrical Assemblies": {
+      "wape": 0.5257,
+      "bias": 0.1018,
+      "rows": 8103
+     },
+     "Hydraulic Systems": {
+      "wape": 0.5657,
+      "bias": 0.1182,
+      "rows": 8838
+     },
+     "Powertrain Components": {
+      "wape": 0.5024,
+      "bias": 0.0754,
+      "rows": 8175
+     },
+     "Precision Machined Parts": {
+      "wape": 0.5208,
+      "bias": 0.1033,
+      "rows": 8227
+     },
+     "Thermal Management": {
+      "wape": 0.5136,
+      "bias": 0.0285,
+      "rows": 7574
+     }
+    }
+   }
+  }
+ },
+ "chosen_method": "cycle_seasonal_mean_type",
+ "submission": {
+  "rows": 58219,
+  "rows_equal_test": true,
+  "no_blanks": true,
+  "non_negative_integers": true,
+  "keys_unique": true,
+  "rows_by_source": {
+   "own_history": 57927,
+   "after_eol": 156,
+   "predecessor_same_region": 117,
+   "family_region_median": 19
+  },
+  "rows_after_eol_set_to_zero": 156,
+  "total_units_19_months": 2723974,
+  "zero_share": 0.1022,
+  "units_by_month": {
+   "2026-11": 146900,
+   "2026-12": 131040,
+   "2027-01": 137293,
+   "2027-02": 130021,
+   "2027-03": 150406,
+   "2027-04": 151677,
+   "2027-05": 152554,
+   "2027-06": 140111,
+   "2027-07": 148961,
+   "2027-08": 130017,
+   "2027-09": 153227,
+   "2027-10": 155120,
+   "2027-11": 146681,
+   "2027-12": 130967,
+   "2028-01": 136830,
+   "2028-02": 129522,
+   "2028-03": 149743,
+   "2028-04": 150979,
+   "2028-05": 151925
+  },
+  "last_12_months_of_demand": 1704319.0,
+  "series_by_cycle": {
+   "1-month": 2273,
+   "2-month": 294,
+   "3-month": 238,
+   "irregular": 278
+  },
+  "method": "cycle_seasonal_mean_type"
+ },
+ "submission_from": "model: model_median",
+ "model": {
+  "origins_used": [
+   "2021-06",
+   "2021-09",
+   "2021-12",
+   "2022-03",
+   "2022-06",
+   "2022-09",
+   "2022-12",
+   "2023-03",
+   "2023-06",
+   "2023-09",
+   "2023-12",
+   "2024-03",
+   "2024-06",
+   "2024-09",
+   "2024-12",
+   "2025-03",
+   "2025-06",
+   "2025-09",
+   "2025-12",
+   "2026-03",
+   "2026-06",
+   "2026-09"
+  ],
+  "feature_rows": 1288694,
+  "features": [
+   "h",
+   "moy",
+   "season",
+   "on",
+   "rate",
+   "base_norm",
+   "Period",
+   "Regular",
+   "cv",
+   "zero12",
+   "trend6",
+   "yoy",
+   "since_last",
+   "last_rel",
+   "History_Months",
+   "m3_ISM_Manufacturing_PMI",
+   "d_ISM_Manufacturing_PMI",
+   "m3_Auto_Production_YoY_Pct",
+   "d_Auto_Production_YoY_Pct",
+   "m3_Vehicle_Inventory_Days",
+   "d_Vehicle_Inventory_Days",
+   "m3_Raw_Material_Cost_Index",
+   "d_Raw_Material_Cost_Index",
+   "m3_New_Vehicle_Orders_Index",
+   "d_New_Vehicle_Orders_Index",
+   "m3_Industrial_Util_Rate_Pct",
+   "d_Industrial_Util_Rate_Pct",
+   "m3_Fuel_Price_Index",
+   "d_Fuel_Price_Index",
+   "m3_EV_Adoption_Index",
+   "d_EV_Adoption_Index",
+   "holiday",
+   "rise_this_year",
+   "rise_next_year",
+   "announced",
+   "cust_event",
+   "age",
+   "to_eol",
+   "Product_Family",
+   "Region",
+   "Sales_Channel",
+   "Customer_Name",
+   "Powertrain_Application",
+   "Size_Class"
+  ],
+  "backtest": {
+   "2024-03": {
+    "training_rows": 397062,
+    "methods": {
+     "cycle_baseline": {
+      "all": {
+       "wape": 0.3462,
+       "bias": -0.0575,
+       "rows": 55456
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3415,
+        "bias": -0.0518,
+        "rows": 17544
+       },
+       "7-12": {
+        "wape": 0.3545,
+        "bias": -0.122,
+        "rows": 17493
+       },
+       "13-19": {
+        "wape": 0.3429,
+        "bias": -0.0034,
+        "rows": 20419
+       }
+      }
+     },
+     "seasonal_naive": {
+      "all": {
+       "wape": 0.3566,
+       "bias": -0.0714,
+       "rows": 55550
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3592,
+        "bias": -0.0701,
+        "rows": 17551
+       },
+       "7-12": {
+        "wape": 0.3477,
+        "bias": -0.1224,
+        "rows": 17570
+       },
+       "13-19": {
+        "wape": 0.3625,
+        "bias": -0.0255,
+        "rows": 20429
+       }
+      }
+     },
+     "model_median": {
+      "all": {
+       "wape": 0.3161,
+       "bias": -0.1006,
+       "rows": 55456
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3134,
+        "bias": -0.0927,
+        "rows": 17544
+       },
+       "7-12": {
+        "wape": 0.325,
+        "bias": -0.1503,
+        "rows": 17493
+       },
+       "13-19": {
+        "wape": 0.3104,
+        "bias": -0.062,
+        "rows": 20419
+       }
+      }
+     },
+     "model_mean": {
+      "all": {
+       "wape": 0.3196,
+       "bias": -0.0348,
+       "rows": 55456
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3174,
+        "bias": -0.0374,
+        "rows": 17544
+       },
+       "7-12": {
+        "wape": 0.3205,
+        "bias": -0.0924,
+        "rows": 17493
+       },
+       "13-19": {
+        "wape": 0.3207,
+        "bias": 0.0204,
+        "rows": 20419
+       }
+      }
+     }
+    },
+    "model_median_by_family": {
+     "Brake & Safety Systems": {
+      "wape": 0.3058,
+      "bias": -0.0419,
+      "rows": 7874
+     },
+     "Chassis & Structural": {
+      "wape": 0.3104,
+      "bias": -0.0679,
+      "rows": 7774
+     },
+     "Electrical Assemblies": {
+      "wape": 0.3269,
+      "bias": -0.1327,
+      "rows": 7952
+     },
+     "Hydraulic Systems": {
+      "wape": 0.3449,
+      "bias": -0.1833,
+      "rows": 8216
+     },
+     "Powertrain Components": {
+      "wape": 0.312,
+      "bias": -0.0467,
+      "rows": 8117
+     },
+     "Precision Machined Parts": {
+      "wape": 0.3149,
+      "bias": -0.1228,
+      "rows": 8177
+     },
+     "Thermal Management": {
+      "wape": 0.309,
+      "bias": -0.1376,
+      "rows": 7346
+     }
+    },
+    "cycle_baseline_by_family": {
+     "Brake & Safety Systems": {
+      "wape": 0.3364,
+      "bias": 0.0252,
+      "rows": 7874
+     },
+     "Chassis & Structural": {
+      "wape": 0.3351,
+      "bias": -0.0417,
+      "rows": 7774
+     },
+     "Electrical Assemblies": {
+      "wape": 0.3692,
+      "bias": -0.1377,
+      "rows": 7952
+     },
+     "Hydraulic Systems": {
+      "wape": 0.3636,
+      "bias": -0.1465,
+      "rows": 8216
+     },
+     "Powertrain Components": {
+      "wape": 0.3591,
+      "bias": -0.0032,
+      "rows": 8117
+     },
+     "Precision Machined Parts": {
+      "wape": 0.3439,
+      "bias": -0.0866,
+      "rows": 8177
+     },
+     "Thermal Management": {
+      "wape": 0.3309,
+      "bias": -0.0636,
+      "rows": 7346
+     }
+    },
+    "model_median_by_region": {
+     "Asia Pacific": {
+      "wape": 0.306,
+      "bias": -0.0912,
+      "rows": 9262
+     },
+     "Europe": {
+      "wape": 0.287,
+      "bias": -0.1167,
+      "rows": 9256
+     },
+     "India": {
+      "wape": 0.3332,
+      "bias": -0.0623,
+      "rows": 9322
+     },
+     "Latin America": {
+      "wape": 0.3459,
+      "bias": -0.1256,
+      "rows": 9282
+     },
+     "Middle East & Africa": {
+      "wape": 0.3952,
+      "bias": -0.1127,
+      "rows": 9396
+     },
+     "North America": {
+      "wape": 0.2743,
+      "bias": -0.1017,
+      "rows": 8938
+     }
+    },
+    "model_median_by_demand_class": {
+     "erratic": {
+      "wape": 0.2973,
+      "bias": -0.1257,
+      "rows": 1021
+     },
+     "intermittent": {
+      "wape": 0.4065,
+      "bias": -0.1336,
+      "rows": 13477
+     },
+     "lumpy": {
+      "wape": 0.4692,
+      "bias": -0.0992,
+      "rows": 338
+     },
+     "smooth": {
+      "wape": 0.2844,
+      "bias": -0.0886,
+      "rows": 40620
+     }
+    },
+    "monthly_totals_wape": {
+     "model_median": 0.1006,
+     "cycle_baseline": 0.0704
+    }
+   },
+   "2024-09": {
+    "training_rows": 505377,
+    "methods": {
+     "cycle_baseline": {
+      "all": {
+       "wape": 0.339,
+       "bias": -0.0105,
+       "rows": 56072
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3333,
+        "bias": -0.0915,
+        "rows": 17701
+       },
+       "7-12": {
+        "wape": 0.3382,
+        "bias": 0.0266,
+        "rows": 17716
+       },
+       "13-19": {
+        "wape": 0.3453,
+        "bias": 0.0343,
+        "rows": 20655
+       }
+      }
+     },
+     "seasonal_naive": {
+      "all": {
+       "wape": 0.3543,
+       "bias": -0.0271,
+       "rows": 56110
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3479,
+        "bias": -0.1234,
+        "rows": 17702
+       },
+       "7-12": {
+        "wape": 0.3594,
+        "bias": 0.0424,
+        "rows": 17751
+       },
+       "13-19": {
+        "wape": 0.3558,
+        "bias": 0.003,
+        "rows": 20657
+       }
+      }
+     },
+     "model_median": {
+      "all": {
+       "wape": 0.3174,
+       "bias": -0.0079,
+       "rows": 56072
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3048,
+        "bias": -0.0564,
+        "rows": 17701
+       },
+       "7-12": {
+        "wape": 0.3082,
+        "bias": -0.0177,
+        "rows": 17716
+       },
+       "13-19": {
+        "wape": 0.338,
+        "bias": 0.0479,
+        "rows": 20655
+       }
+      }
+     },
+     "model_mean": {
+      "all": {
+       "wape": 0.3281,
+       "bias": 0.0548,
+       "rows": 56072
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3093,
+        "bias": 0.0072,
+        "rows": 17701
+       },
+       "7-12": {
+        "wape": 0.3185,
+        "bias": 0.041,
+        "rows": 17716
+       },
+       "13-19": {
+        "wape": 0.3549,
+        "bias": 0.1134,
+        "rows": 20655
+       }
+      }
+     }
+    },
+    "model_median_by_family": {
+     "Brake & Safety Systems": {
+      "wape": 0.3033,
+      "bias": -0.0956,
+      "rows": 7874
+     },
+     "Chassis & Structural": {
+      "wape": 0.3237,
+      "bias": -0.0007,
+      "rows": 7977
+     },
+     "Electrical Assemblies": {
+      "wape": 0.3365,
+      "bias": 0.0461,
+      "rows": 8107
+     },
+     "Hydraulic Systems": {
+      "wape": 0.3206,
+      "bias": -0.0176,
+      "rows": 8368
+     },
+     "Powertrain Components": {
+      "wape": 0.3237,
+      "bias": 0.0372,
+      "rows": 8176
+     },
+     "Precision Machined Parts": {
+      "wape": 0.3125,
+      "bias": 0.0063,
+      "rows": 8225
+     },
+     "Thermal Management": {
+      "wape": 0.3132,
+      "bias": 0.0094,
+      "rows": 7345
+     }
+    },
+    "cycle_baseline_by_family": {
+     "Brake & Safety Systems": {
+      "wape": 0.3205,
+      "bias": -0.0493,
+      "rows": 7874
+     },
+     "Chassis & Structural": {
+      "wape": 0.3356,
+      "bias": -0.0294,
+      "rows": 7977
+     },
+     "Electrical Assemblies": {
+      "wape": 0.3568,
+      "bias": -0.0161,
+      "rows": 8107
+     },
+     "Hydraulic Systems": {
+      "wape": 0.362,
+      "bias": -0.0006,
+      "rows": 8368
+     },
+     "Powertrain Components": {
+      "wape": 0.36,
+      "bias": 0.0249,
+      "rows": 8176
+     },
+     "Precision Machined Parts": {
+      "wape": 0.3355,
+      "bias": 0.0065,
+      "rows": 8225
+     },
+     "Thermal Management": {
+      "wape": 0.3201,
+      "bias": 0.0025,
+      "rows": 7345
+     }
+    },
+    "model_median_by_region": {
+     "Asia Pacific": {
+      "wape": 0.304,
+      "bias": 0.0032,
+      "rows": 9368
+     },
+     "Europe": {
+      "wape": 0.2828,
+      "bias": -0.0093,
+      "rows": 9394
+     },
+     "India": {
+      "wape": 0.3443,
+      "bias": -0.0071,
+      "rows": 9445
+     },
+     "Latin America": {
+      "wape": 0.3507,
+      "bias": -0.0266,
+      "rows": 9349
+     },
+     "Middle East & Africa": {
+      "wape": 0.3924,
+      "bias": -0.0299,
+      "rows": 9475
+     },
+     "North America": {
+      "wape": 0.2755,
+      "bias": 0.0087,
+      "rows": 9041
+     }
+    },
+    "model_median_by_demand_class": {
+     "erratic": {
+      "wape": 0.3162,
+      "bias": 0.0442,
+      "rows": 1081
+     },
+     "intermittent": {
+      "wape": 0.3832,
+      "bias": -0.0514,
+      "rows": 13774
+     },
+     "lumpy": {
+      "wape": 0.6632,
+      "bias": -0.0355,
+      "rows": 208
+     },
+     "smooth": {
+      "wape": 0.2933,
+      "bias": 0.0059,
+      "rows": 41009
+     }
+    },
+    "monthly_totals_wape": {
+     "model_median": 0.0484,
+     "cycle_baseline": 0.0604
+    },
+    "p10_p90_coverage": 0.7492
+   },
+   "2025-03": {
+    "training_rows": 615394,
+    "methods": {
+     "cycle_baseline": {
+      "all": {
+       "wape": 0.3489,
+       "bias": 0.0663,
+       "rows": 56809
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3438,
+        "bias": 0.0733,
+        "rows": 17950
+       },
+       "7-12": {
+        "wape": 0.371,
+        "bias": 0.1269,
+        "rows": 17933
+       },
+       "13-19": {
+        "wape": 0.3365,
+        "bias": 0.0154,
+        "rows": 20926
+       }
+      }
+     },
+     "seasonal_naive": {
+      "all": {
+       "wape": 0.3659,
+       "bias": 0.0486,
+       "rows": 56894
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3597,
+        "bias": 0.0398,
+        "rows": 17955
+       },
+       "7-12": {
+        "wape": 0.3903,
+        "bias": 0.1405,
+        "rows": 18004
+       },
+       "13-19": {
+        "wape": 0.3527,
+        "bias": -0.0132,
+        "rows": 20935
+       }
+      }
+     },
+     "model_median": {
+      "all": {
+       "wape": 0.3293,
+       "bias": 0.0622,
+       "rows": 56809
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3133,
+        "bias": 0.0721,
+        "rows": 17950
+       },
+       "7-12": {
+        "wape": 0.349,
+        "bias": 0.1035,
+        "rows": 17933
+       },
+       "13-19": {
+        "wape": 0.3274,
+        "bias": 0.0235,
+        "rows": 20926
+       }
+      }
+     },
+     "model_mean": {
+      "all": {
+       "wape": 0.3369,
+       "bias": 0.1021,
+       "rows": 56809
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.3185,
+        "bias": 0.1056,
+        "rows": 17950
+       },
+       "7-12": {
+        "wape": 0.3642,
+        "bias": 0.151,
+        "rows": 17933
+       },
+       "13-19": {
+        "wape": 0.3312,
+        "bias": 0.0629,
+        "rows": 20926
+       }
+      }
+     }
+    },
+    "model_median_by_family": {
+     "Brake & Safety Systems": {
+      "wape": 0.2938,
+      "bias": -0.0234,
+      "rows": 7871
+     },
+     "Chassis & Structural": {
+      "wape": 0.3281,
+      "bias": 0.0451,
+      "rows": 8211
+     },
+     "Electrical Assemblies": {
+      "wape": 0.3855,
+      "bias": 0.1527,
+      "rows": 8103
+     },
+     "Hydraulic Systems": {
+      "wape": 0.3334,
+      "bias": 0.1015,
+      "rows": 8686
+     },
+     "Powertrain Components": {
+      "wape": 0.3383,
+      "bias": 0.0759,
+      "rows": 8175
+     },
+     "Precision Machined Parts": {
+      "wape": 0.3335,
+      "bias": 0.0919,
+      "rows": 8227
+     },
+     "Thermal Management": {
+      "wape": 0.3222,
+      "bias": 0.0531,
+      "rows": 7536
+     }
+    },
+    "cycle_baseline_by_family": {
+     "Brake & Safety Systems": {
+      "wape": 0.3182,
+      "bias": -0.0212,
+      "rows": 7871
+     },
+     "Chassis & Structural": {
+      "wape": 0.3387,
+      "bias": 0.0086,
+      "rows": 8211
+     },
+     "Electrical Assemblies": {
+      "wape": 0.3744,
+      "bias": 0.1232,
+      "rows": 8103
+     },
+     "Hydraulic Systems": {
+      "wape": 0.3948,
+      "bias": 0.148,
+      "rows": 8686
+     },
+     "Powertrain Components": {
+      "wape": 0.3645,
+      "bias": 0.0938,
+      "rows": 8175
+     },
+     "Precision Machined Parts": {
+      "wape": 0.3513,
+      "bias": 0.1144,
+      "rows": 8227
+     },
+     "Thermal Management": {
+      "wape": 0.3295,
+      "bias": 0.0583,
+      "rows": 7536
+     }
+    },
+    "model_median_by_region": {
+     "Asia Pacific": {
+      "wape": 0.314,
+      "bias": 0.0685,
+      "rows": 9484
+     },
+     "Europe": {
+      "wape": 0.3054,
+      "bias": 0.068,
+      "rows": 9519
+     },
+     "India": {
+      "wape": 0.3531,
+      "bias": 0.0693,
+      "rows": 9585
+     },
+     "Latin America": {
+      "wape": 0.351,
+      "bias": 0.0283,
+      "rows": 9425
+     },
+     "Middle East & Africa": {
+      "wape": 0.3923,
+      "bias": 0.0829,
+      "rows": 9585
+     },
+     "North America": {
+      "wape": 0.2959,
+      "bias": 0.0632,
+      "rows": 9211
+     }
+    },
+    "model_median_by_demand_class": {
+     "erratic": {
+      "wape": 0.3065,
+      "bias": 0.0817,
+      "rows": 1080
+     },
+     "intermittent": {
+      "wape": 0.402,
+      "bias": 0.0495,
+      "rows": 13953
+     },
+     "lumpy": {
+      "wape": 0.5392,
+      "bias": 0.176,
+      "rows": 170
+     },
+     "smooth": {
+      "wape": 0.3041,
+      "bias": 0.0658,
+      "rows": 41606
+     }
+    },
+    "monthly_totals_wape": {
+     "model_median": 0.0622,
+     "cycle_baseline": 0.0694
+    },
+    "p10_p90_coverage": 0.7437
+   },
+   "average_wape": {
+    "cycle_baseline": 0.3447,
+    "seasonal_naive": 0.3589,
+    "model_median": 0.3209,
+    "model_mean": 0.3282
+   },
+   "average_bias": {
+    "cycle_baseline": -0.0006,
+    "seasonal_naive": -0.0166,
+    "model_median": -0.0154,
+    "model_mean": 0.0407
+   },
+   "range_calibration": {
+    "target": 0.8,
+    "widening_factor": 1.15,
+    "set_on": "2024-09",
+    "checked_on": "2025-03",
+    "coverage_before": {
+     "2024-09": 0.7492,
+     "2025-03": 0.7437
+    },
+    "coverage_after": {
+     "2024-09": 0.8132,
+     "2025-03": 0.8222
+    }
+   }
+  },
+  "best_method_by_average_wape": "model_median",
+  "model_beats_cycle_baseline": true,
+  "forecast": {
+   "rows": 58219,
+   "rows_equal_test": true,
+   "all_rows_matched": true,
+   "non_negative_integers": true,
+   "keys_unique": true,
+   "rows_by_source": {
+    "own_history": 57927,
+    "after_eol": 156,
+    "predecessor_same_region": 117,
+    "family_region_median": 19
+   },
+   "total_units_19_months": 2733752,
+   "total_p10_p90": [
+    1445164,
+    4358390
+   ],
+   "zero_share": 0.1008,
+   "units_by_month": {
+    "2026-11": 154038,
+    "2026-12": 139865,
+    "2027-01": 146053,
+    "2027-02": 130110,
+    "2027-03": 149027,
+    "2027-04": 154391,
+    "2027-05": 152263,
+    "2027-06": 145342,
+    "2027-07": 144017,
+    "2027-08": 128567,
+    "2027-09": 148534,
+    "2027-10": 153241,
+    "2027-11": 148489,
+    "2027-12": 132869,
+    "2028-01": 136710,
+    "2028-02": 130531,
+    "2028-03": 145271,
+    "2028-04": 148604,
+    "2028-05": 145830
+   },
+   "receipt_max_gap_units": 3.5083751953813224e-12,
+   "share_of_movement_by_group": {
+    "Order pattern": 0.5778,
+    "Demand history": 0.1847,
+    "Macro": 0.0951,
+    "Product and region": 0.0785,
+    "Events": 0.0367,
+    "Customer and channel": 0.0145,
+    "Lifecycle": 0.0127
+   },
+   "top_features": {
+    "on": 0.2757,
+    "base_norm": 0.2026,
+    "yoy": 0.0625,
+    "rate": 0.0484,
+    "Powertrain_Application": 0.0481,
+    "History_Months": 0.0351,
+    "last_rel": 0.0327,
+    "holiday": 0.031,
+    "moy": 0.0302,
+    "m3_Industrial_Util_Rate_Pct": 0.0223,
+    "Region": 0.0195,
+    "m3_EV_Adoption_Index": 0.0191,
+    "zero12": 0.0182,
+    "d_EV_Adoption_Index": 0.0147,
+    "since_last": 0.013
+   },
+   "series_by_demand_class": {
+    "smooth": 2240,
+    "intermittent": 757,
+    "erratic": 49,
+    "lumpy": 47
+   },
+   "objective": "l1"
+  },
+  "macro_range": {
+   "ISM_Manufacturing_PMI": [
+    41.1,
+    63.6
+   ],
+   "Auto_Production_YoY_Pct": [
+    -45.4,
+    36.9
+   ],
+   "Vehicle_Inventory_Days": [
+    24.6,
+    85.7
+   ],
+   "Raw_Material_Cost_Index": [
+    82.8,
+    149.3
+   ],
+   "New_Vehicle_Orders_Index": [
+    60.1,
+    116.4
+   ],
+   "Industrial_Util_Rate_Pct": [
+    64.9,
+    83.8
+   ],
+   "Fuel_Price_Index": [
+    56.6,
+    142.8
+   ],
+   "EV_Adoption_Index": [
+    40.0,
+    94.6
+   ]
+  }
+ },
+ "insights": {
+  "findings": [
+   {
+    "title": "Cleaning checked against an independent answer key",
+    "value": "99.4%",
+    "detail": "5,767 of 5,803 listed stockout rows equal Shipped_Units before that file is used. The misses are entries rounded to packs of ten.",
+    "evidence": "run_report.json: clean.checks"
+   },
+   {
+    "title": "Record_ID order recovers what the extract lost",
+    "value": "982 rows",
+    "detail": "IDs run in SKU, region, month order, so a gap pins down a missing transaction. The same order restored 737 blank regions.",
+    "evidence": "issues.csv, demand_ledger.csv"
+   },
+   {
+    "title": "Shipments understate demand; the correction is measured",
+    "value": "0.338 to 0.112",
+    "detail": "On 3,672 months where requested units are known, estimating demand from the month's fill rate cuts the error by this much, with +0.7% bias.",
+    "evidence": "run_report.json: ledger.hide_and_recover"
+   },
+   {
+    "title": "The chip shortage hid demand in Electrical Assemblies",
+    "value": "79,676 units",
+    "detail": "34% of that family's demand from 2021-03 to 2022-09 never appeared as shipments. A forecast trained on shipments would carry that shortfall forward.",
+    "evidence": "demand_ledger.csv"
+   },
+   {
+    "title": "Stockouts cost real sales",
+    "value": "$82.1M",
+    "detail": "81,827 units were never shipped in listed stockout months, valued at list price. A further 16,886 were only delayed.",
+    "evidence": "demand_ledger.csv: Lost_Units, Backordered_Units"
+   },
+   {
+    "title": "Many zero months are scheduled, not random",
+    "value": "17% of series",
+    "detail": "294 series order every second month and 238 quarterly. Forecasting the cycle beats averaging across it.",
+    "evidence": "series_profile.csv"
+   },
+   {
+    "title": "Customers bought early before the announced 2023 price rise",
+    "value": "+18% then -13%",
+    "detail": "December 2022 against the Decembers either side, then January 2023 against the Januaries either side. It is the only rise the calendar shows as announced ahead.",
+    "evidence": "demand_ledger.csv, events calendar"
+   },
+   {
+    "title": "Demand is moving from combustion to electric parts",
+    "value": "EV +246%, Universal +7%, ICE -23%",
+    "detail": "Change in units from 2022 to 2025 by powertrain application, existing regions only.",
+    "evidence": "demand_ledger.csv, sku_master.csv"
+   },
+   {
+    "title": "Strongest macro link that holds in both halves of the history",
+    "value": "New_Vehicle_Orders_Index leads Electrical Assemblies by 1 months",
+    "detail": "Correlation +0.94 overall, +0.96 and +0.74 in the two halves. 18 of 56 family-indicator pairs pass. With that many pairs tried at 13 lags each, some pass by chance, so this is a lead to check and not a rule.",
+    "evidence": "lead_lag.csv"
+   },
+   {
+    "title": "The trained model beats both benchmarks in every backtest",
+    "value": "0.321 WAPE",
+    "detail": "Against 0.345 for the cycle baseline and 0.359 for seasonal naive, 19 months ahead from 3 origins. Monthly totals are off by 5% to 10%.",
+    "evidence": "run_report.json: model.backtest"
+   },
+   {
+    "title": "Ordering behaviour, not the economy, drives the forecast",
+    "value": "Order pattern 58%, Macro 10%",
+    "detail": "Share of forecast movement by driver group: Order pattern 58%, Demand history 18%, Macro 10%, Product and region 8%, Events 4%, Customer and channel 1%, Lifecycle 1%.",
+    "evidence": "forecast.csv receipts"
+   }
+  ],
+  "value_at_stake": {
+   "lost_units_listed": 81827.0,
+   "lost_sales_usd_listed": 82107988.84,
+   "delayed_units_listed": 16886.0,
+   "unmet_units_unlisted_estimate": 24599.0,
+   "unmet_usd_unlisted_estimate": 27368568.150000002,
+   "shortage_demand_hidden_units": 79676.0,
+   "shortage_demand_hidden_share": 0.33788505903107613,
+   "revenue_misreported_usd": 340450710.45,
+   "revenue_rows_corrected": 1955
+  },
+  "early_buying": {
+   "dec_2022_vs_neighbouring_decembers": 0.1834606910130796,
+   "jan_2023_vs_neighbouring_januaries": -0.13488669622671268
+  },
+  "powertrain_change_2022_to_2025": {
+   "EV": 2.4587101079128413,
+   "ICE": -0.229095270733379,
+   "Universal": 0.07239420889911874
+  },
+  "mea_share_of_2026_demand": 0.08991096290694077,
+  "lead_lag_pairs": 56,
+  "lead_lag_stable_pairs": 18
+ }
+}

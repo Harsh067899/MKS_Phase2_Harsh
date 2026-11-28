@@ -1,0 +1,642 @@
+    {
+    "stage": "clean",
+    "issues_by_type": [
+    {
+    "file": "train.csv",
+    "field": "row",
+    "issue": "exact_duplicate_row",
+    "grade": "Proven",
+    "rows": 2946,
+    "evidence": "Rule 2: the same row loaded twice"
+    },
+    {
+    "file": "train.csv",
+    "field": "row",
+    "issue": "superseded_by_later_load",
+    "grade": "Proven",
+    "rows": 736,
+    "evidence": "Rule 2: repeated Record_ID, latest Load_Timestamp kept"
+    },
+    {
+    "file": "train.csv",
+    "field": "Date",
+    "issue": "date_format",
+    "grade": "Proven",
+    "rows": 9821,
+    "evidence": "Same month written in another format"
+    },
+    {
+    "file": "train.csv",
+    "field": "Date",
+    "issue": "date_year_typo",
+    "grade": "Confirmed",
+    "rows": 30,
+    "evidence": "Date is outside the extract; Load_Timestamp and the Year column agree on the real month"
+    },
+    {
+    "file": "train.csv",
+    "field": "Month",
+    "issue": "month_column_mismatch",
+    "grade": "Proven",
+    "rows": 246,
+    "evidence": "Rule 1: Date is authoritative"
+    },
+    {
+    "file": "train.csv",
+    "field": "SKU_ID",
+    "issue": "sku_format",
+    "grade": "Confirmed",
+    "rows": 3683,
+    "evidence": "Case, spacing, separator or lost leading zeros; result exists in sku_master"
+    },
+    {
+    "file": "train.csv",
+    "field": "Region",
+    "issue": "region_label",
+    "grade": "Proven",
+    "rows": 6117,
+    "evidence": "Alias, case or spacing of one of the six regions"
+    },
+    {
+    "file": "train.csv",
+    "field": "Region",
+    "issue": "region_blank_recovered",
+    "grade": "Confirmed",
+    "rows": 737,
+    "evidence": "Record_ID position and month sequence place the row in one series"
+    },
+    {
+    "file": "train.csv",
+    "field": "Sales_Channel",
+    "issue": "channel_label",
+    "grade": "Proven",
+    "rows": 3683,
+    "evidence": "Alias, case or spacing of one of the four channels"
+    },
+    {
+    "file": "train.csv",
+    "field": "Customer_Name",
+    "issue": "customer_label",
+    "grade": "Proven",
+    "rows": 1895,
+    "evidence": "Case, spacing or 'Inc.' suffix of a known customer"
+    },
+    {
+    "file": "train.csv",
+    "field": "Customer_Name",
+    "issue": "customer_typo",
+    "grade": "Inferred",
+    "rows": 560,
+    "evidence": "Closest known customer name"
+    },
+    {
+    "file": "train.csv",
+    "field": "Product_Family",
+    "issue": "family_blank_filled",
+    "grade": "Confirmed",
+    "rows": 1228,
+    "evidence": "Taken from sku_master"
+    },
+    {
+    "file": "train.csv",
+    "field": "SKU_Description",
+    "issue": "description_blank_filled",
+    "grade": "Confirmed",
+    "rows": 982,
+    "evidence": "Taken from sku_master"
+    },
+    {
+    "file": "train.csv",
+    "field": "Units_Sold",
+    "issue": "thousands_separator",
+    "grade": "Proven",
+    "rows": 44,
+    "evidence": "Comma removed"
+    },
+    {
+    "file": "train.csv",
+    "field": "Units_Sold",
+    "issue": "sign_error",
+    "grade": "Inferred",
+    "rows": 491,
+    "evidence": "Negative units and revenue; where the stockouts file lists the month it shows the same quantity positive"
+    },
+    {
+    "file": "train.csv",
+    "field": "Unit_Price_USD",
+    "issue": "price_decimal_shift",
+    "grade": "Proven",
+    "rows": 999,
+    "evidence": "Rule 4: price differs from the SKU-year list price by a power of ten"
+    },
+    {
+    "file": "train.csv",
+    "field": "Unit_Price_USD",
+    "issue": "price_off_list",
+    "grade": "Proven",
+    "rows": 498,
+    "evidence": "Rule 4: price differs from the single SKU-year list price used in every region"
+    },
+    {
+    "file": "train.csv",
+    "field": "Revenue_USD",
+    "issue": "revenue_scale_error",
+    "grade": "Inferred",
+    "rows": 425,
+    "evidence": "Revenue is exactly ten times units x list price; units match the series, revenue does not"
+    },
+    {
+    "file": "train.csv",
+    "field": "Units_Sold",
+    "issue": "dash_as_zero",
+    "grade": "Inferred",
+    "rows": 217,
+    "evidence": "Price and revenue are 0, as on every no-order row"
+    },
+    {
+    "file": "train.csv",
+    "field": "Units_Sold",
+    "issue": "blank_units_no_order",
+    "grade": "Inferred",
+    "rows": 450,
+    "evidence": "Price and revenue are 0, as on every no-order row"
+    },
+    {
+    "file": "train.csv",
+    "field": "Unit_Price_USD",
+    "issue": "price_and_revenue_missing",
+    "grade": "Inferred",
+    "rows": 295,
+    "evidence": "Units present but price and revenue are 0; units kept, list price applied"
+    },
+    {
+    "file": "train.csv",
+    "field": "Units_Sold",
+    "issue": "units_blank_recovered",
+    "grade": "Proven",
+    "rows": 2545,
+    "evidence": "Units = revenue / list price, a whole number"
+    },
+    {
+    "file": "train.csv",
+    "field": "Units_Sold",
+    "issue": "units_scale_error",
+    "grade": "Proven",
+    "rows": 358,
+    "evidence": "Units off by a power of ten against revenue / list price and the series' usual order size"
+    },
+    {
+    "file": "train.csv",
+    "field": "Units_Sold",
+    "issue": "units_pack_of_ten",
+    "grade": "Inferred",
+    "rows": 385,
+    "evidence": "Units entered per pack of ten at ten times the list price and rounded; true value is within 5 of ten times the entry"
+    },
+    {
+    "file": "train.csv",
+    "field": "Units_Sold",
+    "issue": "units_revenue_conflict",
+    "grade": "Inferred",
+    "rows": 4,
+    "evidence": "Units and revenue disagree; value nearer the series' usual order size kept"
+    },
+    {
+    "file": "train.csv",
+    "field": "Units_Sold",
+    "issue": "units_missing",
+    "grade": "Unknown",
+    "rows": 332,
+    "evidence": "Units and revenue both blank on a priced row"
+    },
+    {
+    "file": "train.csv",
+    "field": "Revenue_USD",
+    "issue": "revenue_recomputed",
+    "grade": "Proven",
+    "rows": 1530,
+    "evidence": "Revenue = units x list price"
+    },
+    {
+    "file": "train.csv",
+    "field": "row",
+    "issue": "lost_row_identified",
+    "grade": "Confirmed",
+    "rows": 982,
+    "evidence": "Gap in the Record_ID sequence matches a gap in the series' months"
+    },
+    {
+    "file": "train.csv",
+    "field": "Units_Sold",
+    "issue": "units_from_stockouts_file",
+    "grade": "Confirmed",
+    "rows": 63,
+    "evidence": "Shipped_Units in inventory_stockouts.csv is what train.csv should show"
+    }
+    ],
+    "issues_checked_and_not_found": [
+    "year_column_mismatch",
+    "quarantined",
+    "family_differs_from_master",
+    "business_unit_fixed",
+    "units_decimal_noise",
+    "units_rounded",
+    "key_clash_after_cleaning",
+    "lost_row_position_unclear"
+    ],
+    "macro_fixes": [
+    {
+    "file": "macro_indicators.csv",
+    "field": "row",
+    "month": "2022-06",
+    "issue": "duplicate_month_dropped",
+    "raw": null,
+    "clean": null,
+    "grade": "Inferred",
+    "evidence": "Two rows for one month; kept the one nearer the months either side"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-01",
+    "issue": "unit_scale_year",
+    "raw": -0.015,
+    "clean": -1.5,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-02",
+    "issue": "unit_scale_year",
+    "raw": -0.023,
+    "clean": -2.3,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-03",
+    "issue": "unit_scale_year",
+    "raw": -0.032,
+    "clean": -3.2,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-04",
+    "issue": "unit_scale_year",
+    "raw": -0.019,
+    "clean": -1.9,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-05",
+    "issue": "unit_scale_year",
+    "raw": -0.014,
+    "clean": -1.4000000000000001,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-06",
+    "issue": "unit_scale_year",
+    "raw": -0.018,
+    "clean": -1.7999999999999998,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-07",
+    "issue": "unit_scale_year",
+    "raw": -0.013,
+    "clean": -1.3,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-08",
+    "issue": "unit_scale_year",
+    "raw": -0.043,
+    "clean": -4.3,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-09",
+    "issue": "unit_scale_year",
+    "raw": -0.057,
+    "clean": -5.7,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-10",
+    "issue": "unit_scale_year",
+    "raw": -0.035,
+    "clean": -3.5000000000000004,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-11",
+    "issue": "unit_scale_year",
+    "raw": -0.033,
+    "clean": -3.3000000000000003,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Auto_Production_YoY_Pct",
+    "month": "2019-12",
+    "issue": "unit_scale_year",
+    "raw": -0.049,
+    "clean": -4.9,
+    "grade": "Confirmed",
+    "evidence": "All 2019 values are fractions while later years are percentages; x100 joins the series smoothly"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "ISM_Manufacturing_PMI",
+    "month": "2023-05",
+    "issue": "decimal_shift",
+    "raw": 4.79,
+    "clean": 47.9,
+    "grade": "Inferred",
+    "evidence": "Value is a power of ten away from the months either side"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Vehicle_Inventory_Days",
+    "month": "2019-07",
+    "issue": "blank_interpolated",
+    "raw": null,
+    "clean": 69.69999999999999,
+    "grade": "Inferred",
+    "evidence": "Blank cell; straight line between the months either side"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "New_Vehicle_Orders_Index",
+    "month": "2023-08",
+    "issue": "blank_interpolated",
+    "raw": null,
+    "clean": 100.0,
+    "grade": "Inferred",
+    "evidence": "Blank cell; straight line between the months either side"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Industrial_Util_Rate_Pct",
+    "month": "2021-02",
+    "issue": "blank_interpolated",
+    "raw": null,
+    "clean": 74.9,
+    "grade": "Inferred",
+    "evidence": "Blank cell; straight line between the months either side"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "Fuel_Price_Index",
+    "month": "2020-09",
+    "issue": "blank_interpolated",
+    "raw": null,
+    "clean": 70.9,
+    "grade": "Inferred",
+    "evidence": "Blank cell; straight line between the months either side"
+    },
+    {
+    "file": "macro_indicators.csv",
+    "field": "EV_Adoption_Index",
+    "month": "2024-11",
+    "issue": "blank_interpolated",
+    "raw": null,
+    "clean": 92.0,
+    "grade": "Inferred",
+    "evidence": "Blank cell; straight line between the months either side"
+    }
+    ],
+    "checks": {
+    "rows_in": 248248,
+    "rows_out": 245548,
+    "observed": 244566,
+    "lost_rows_added": 982,
+    "quarantined": 0,
+    "key_unique": true,
+    "series": 3083,
+    "skus": 598,
+    "regions": [
+    "Asia Pacific",
+    "Europe",
+    "India",
+    "Latin America",
+    "Middle East & Africa",
+    "North America"
+    ],
+    "customers": 12,
+    "channels": [
+    "Aftermarket",
+    "Direct OEM",
+    "Export",
+    "Tier-1 Distributor"
+    ],
+    "date_range": [
+    "2019-01",
+    "2026-10"
+    ],
+    "units_missing": 1287,
+    "units_not_whole_or_negative": 0,
+    "date_matches_load_month_share": 1.0,
+    "answer_key_stockout_rows_matched": 5803,
+    "answer_key_units_equal_shipped": 5767,
+    "answer_key_mismatches_by_fix": {
+    "price_decimal_shift;units_pack_of_ten;": 33,
+    "sku_format;price_decimal_shift;units_pack_of_ten;": 2,
+    "description_blank_filled;price_decimal_shift;units_pack_of_ten;": 1
+    },
+    "stockout_rows_set_from_shipped_units": 63,
+    "rows_by_grade": {
+    "Observed": 210837,
+    "Proven": 24074,
+    "Confirmed": 6566,
+    "Inferred": 2784,
+    "Unknown": 1287
+    },
+    "units_total_by_year": {
+    "2019": 1329168.0,
+    "2020": 1065247.0,
+    "2021": 1544446.0,
+    "2022": 1447552.0,
+    "2023": 1511581.0,
+    "2024": 1706503.0,
+    "2025": 1675201.0,
+    "2026": 1444416.0
+    },
+    "price_and_revenue_missing_rows_vs_series_median": {
+    "count": 295.0,
+    "mean": 1.059,
+    "std": 0.455,
+    "min": 0.098,
+    "25%": 0.75,
+    "50%": 1.016,
+    "75%": 1.282,
+    "max": 3.7
+    },
+    "price_off_list_ratio_top": {
+    "0.89": 498
+    },
+    "decimal_noise_size_quantiles": {
+    "0.5": NaN,
+    "0.9": NaN,
+    "1.0": NaN
+    },
+    "units_revenue_conflict_examples": [
+    {
+        "Record_ID": "CEL-0172431",
+        "Date": "2021-05",
+        "Year": "2021",
+        "Month": "5",
+        "Product_Family": "Precision Machined Parts",
+        "Business_Unit": "Advanced Manufacturing",
+        "SKU_ID": "PMP-077",
+        "SKU_Description": "Heavy-Duty 70 mm Threaded Insert Kit",
+        "Customer_Name": "Crestline Manufacturing",
+        "Sales_Channel": "Direct OEM",
+        "Region": "Asia Pacific",
+        "Units_Sold": "76",
+        "Unit_Price_USD": "890.51",
+        "Revenue_USD": "66778.76",
+        "Load_Timestamp": "2021-06-01 05:10:25"
+    },
+    {
+        "Record_ID": "CEL-0109105",
+        "Date": "2025-04",
+        "Year": "2025",
+        "Month": "4",
+        "Product_Family": "Hydraulic Systems",
+        "Business_Unit": "Fluid Control Group",
+        "SKU_ID": "HYD-011",
+        "SKU_Description": "Standard 25 mm Hydraulic Cylinder Assembly",
+        "Customer_Name": "Nexon Motor Group",
+        "Sales_Channel": "Direct OEM",
+        "Region": "Latin America",
+        "Units_Sold": "30",
+        "Unit_Price_USD": "599.3",
+        "Revenue_USD": "19779.0",
+        "Load_Timestamp": "2025-05-01 03:33:03"
+    },
+    {
+        "Record_ID": "CEL-0018662",
+        "Date": "2026-06",
+        "Year": "2026",
+        "Month": "6",
+        "Product_Family": "Brake & Safety Systems",
+        "Business_Unit": "Safety & Compliance",
+        "SKU_ID": "BSS-045",
+        "SKU_Description": "Standard 25 mm Brake Booster Unit",
+        "Customer_Name": "Nexon Motor Group",
+        "Sales_Channel": "Tier-1 Distributor",
+        "Region": "Europe",
+        "Units_Sold": "43",
+        "Unit_Price_USD": "362.64",
+        "Revenue_USD": "15953.52",
+        "Load_Timestamp": "2026-07-02 04:04:31"
+    },
+    {
+        "Record_ID": "CEL-0011791",
+        "Date": "2026-10",
+        "Year": "2026",
+        "Month": "10",
+        "Product_Family": "Brake & Safety Systems",
+        "Business_Unit": "Safety & Compliance",
+        "SKU_ID": "BSS-028",
+        "SKU_Description": "Compact 12 mm Parking Brake Actuator",
+        "Customer_Name": "Atlas Mideast Components",
+        "Sales_Channel": "Tier-1 Distributor",
+        "Region": "Middle East & Africa",
+        "Units_Sold": "44",
+        "Unit_Price_USD": "226.12",
+        "Revenue_USD": "9499.28",
+        "Load_Timestamp": "2026-11-01 03:10:57"
+    }
+    ],
+    "superseded_examples": [
+    {
+        "Record_ID": "CEL-0000068",
+        "Date": "2024-08",
+        "Year": "2024",
+        "Month": "8",
+        "Product_Family": "Brake & Safety Systems",
+        "Business_Unit": "Safety & Compliance",
+        "SKU_ID": "BSS-001",
+        "SKU_Description": "Industrial 100 mm Disc Brake Caliper Assembly",
+        "Customer_Name": "Solaris Automotive",
+        "Sales_Channel": "Tier-1 Distributor",
+        "Region": "North America",
+        "Units_Sold": "131",
+        "Unit_Price_USD": "734.86",
+        "Revenue_USD": "96266.66",
+        "Load_Timestamp": "2024-09-01 05:52:30",
+        "_row": 166529
+    },
+    {
+        "Record_ID": "CEL-0000260",
+        "Date": "2024-12",
+        "Year": "2024",
+        "Month": "12",
+        "Product_Family": "Brake & Safety Systems",
+        "Business_Unit": "Safety & Compliance",
+        "SKU_ID": "BSS-001",
+        "SKU_Description": "Industrial 100 mm Disc Brake Caliper Assembly",
+        "Customer_Name": "Crestline Manufacturing",
+        "Sales_Channel": "Direct OEM",
+        "Region": "Asia Pacific",
+        "Units_Sold": "58",
+        "Unit_Price_USD": "734.86",
+        "Revenue_USD": "42621.88",
+        "Load_Timestamp": "2025-01-03 03:29:51",
+        "_row": 180124
+    }
+    ],
+    "skus_selling_before_master_launch": {
+    "BSS-018": [
+        "2025-02",
+        "2025-06"
+    ]
+    },
+    "master_rows_with_wrong_business_unit": [
+    {
+        "_sku": "PMP-004",
+        "Product_Family": "Precision Machined Parts",
+        "Business_Unit": "Power & Drive Systems"
+    }
+    ]
+    },
+    "events": {
+    "rows": 68,
+    "known_in_advance": 51,
+    "open_ended": [
+    "EV-052"
+    ]
+    }
+    }

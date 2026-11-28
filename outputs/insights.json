@@ -1,0 +1,93 @@
+{
+ "findings": [
+  {
+   "title": "Cleaning checked against an independent answer key",
+   "value": "99.4%",
+   "detail": "5,767 of 5,803 listed stockout rows equal Shipped_Units before that file is used. The misses are entries rounded to packs of ten.",
+   "evidence": "run_report.json: clean.checks"
+  },
+  {
+   "title": "Record_ID order recovers what the extract lost",
+   "value": "982 rows",
+   "detail": "IDs run in SKU, region, month order, so a gap pins down a missing transaction. The same order restored 737 blank regions.",
+   "evidence": "issues.csv, demand_ledger.csv"
+  },
+  {
+   "title": "Shipments understate demand; the correction is measured",
+   "value": "0.338 to 0.112",
+   "detail": "On 3,672 months where requested units are known, estimating demand from the month's fill rate cuts the error by this much, with +0.7% bias.",
+   "evidence": "run_report.json: ledger.hide_and_recover"
+  },
+  {
+   "title": "The chip shortage hid demand in Electrical Assemblies",
+   "value": "79,676 units",
+   "detail": "34% of that family's demand from 2021-03 to 2022-09 never appeared as shipments. A forecast trained on shipments would carry that shortfall forward.",
+   "evidence": "demand_ledger.csv"
+  },
+  {
+   "title": "Stockouts cost real sales",
+   "value": "$82.1M",
+   "detail": "81,827 units were never shipped in listed stockout months, valued at list price. A further 16,886 were only delayed.",
+   "evidence": "demand_ledger.csv: Lost_Units, Backordered_Units"
+  },
+  {
+   "title": "Many zero months are scheduled, not random",
+   "value": "17% of series",
+   "detail": "294 series order every second month and 238 quarterly. Forecasting the cycle beats averaging across it.",
+   "evidence": "series_profile.csv"
+  },
+  {
+   "title": "Customers bought early before the announced 2023 price rise",
+   "value": "+18% then -13%",
+   "detail": "December 2022 against the Decembers either side, then January 2023 against the Januaries either side. It is the only rise the calendar shows as announced ahead.",
+   "evidence": "demand_ledger.csv, events calendar"
+  },
+  {
+   "title": "Demand is moving from combustion to electric parts",
+   "value": "EV +246%, Universal +7%, ICE -23%",
+   "detail": "Change in units from 2022 to 2025 by powertrain application, existing regions only.",
+   "evidence": "demand_ledger.csv, sku_master.csv"
+  },
+  {
+   "title": "Strongest macro link that holds in both halves of the history",
+   "value": "New_Vehicle_Orders_Index leads Electrical Assemblies by 1 months",
+   "detail": "Correlation +0.94 overall, +0.96 and +0.74 in the two halves. 18 of 56 family-indicator pairs pass. With that many pairs tried at 13 lags each, some pass by chance, so this is a lead to check and not a rule.",
+   "evidence": "lead_lag.csv"
+  },
+  {
+   "title": "The trained model beats both benchmarks in every backtest",
+   "value": "0.321 WAPE",
+   "detail": "Against 0.345 for the cycle baseline and 0.359 for seasonal naive, 19 months ahead from 3 origins. Monthly totals are off by 5% to 10%.",
+   "evidence": "run_report.json: model.backtest"
+  },
+  {
+   "title": "Ordering behaviour, not the economy, drives the forecast",
+   "value": "Order pattern 58%, Macro 10%",
+   "detail": "Share of forecast movement by driver group: Order pattern 58%, Demand history 18%, Macro 10%, Product and region 8%, Events 4%, Customer and channel 1%, Lifecycle 1%.",
+   "evidence": "forecast.csv receipts"
+  }
+ ],
+ "value_at_stake": {
+  "lost_units_listed": 81827.0,
+  "lost_sales_usd_listed": 82107988.84,
+  "delayed_units_listed": 16886.0,
+  "unmet_units_unlisted_estimate": 24599.0,
+  "unmet_usd_unlisted_estimate": 27368568.150000002,
+  "shortage_demand_hidden_units": 79676.0,
+  "shortage_demand_hidden_share": 0.33788505903107613,
+  "revenue_misreported_usd": 340450710.45,
+  "revenue_rows_corrected": 1955
+ },
+ "early_buying": {
+  "dec_2022_vs_neighbouring_decembers": 0.1834606910130796,
+  "jan_2023_vs_neighbouring_januaries": -0.13488669622671268
+ },
+ "powertrain_change_2022_to_2025": {
+  "EV": 2.4587101079128413,
+  "ICE": -0.229095270733379,
+  "Universal": 0.07239420889911874
+ },
+ "mea_share_of_2026_demand": 0.08991096290694077,
+ "lead_lag_pairs": 56,
+ "lead_lag_stable_pairs": 18
+}
