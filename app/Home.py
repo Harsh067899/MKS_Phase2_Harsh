@@ -14,46 +14,43 @@ import streamlit as st
 
 OUT = Path(os.environ.get("CELERIS_OUT", "outputs"))
 FC_START = pd.Timestamp("2026-11-01")
-NAVY, ORANGE, GREY, TEAL, VIOLET = "#38bdf8", "#f59e0b", "#64748b", "#10b981", "#818cf8"
-px.defaults.color_discrete_sequence = [NAVY, ORANGE, TEAL, VIOLET, "#fb7185", "#2dd4bf", "#a78bfa"]
-px.defaults.template = "plotly_dark"
+NAVY, ORANGE, GREY, TEAL, VIOLET = "#1f4e79", "#e8590c", "#9aa5b1", "#0f9d8a", "#7c3aed"
+px.defaults.color_discrete_sequence = [NAVY, ORANGE, TEAL, VIOLET, "#d4a017", "#2563eb", "#be3144"]
 st.set_page_config(page_title="Celeris Demand Control Tower", page_icon="🧭", layout="wide")
 st.markdown("""<style>
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes drift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,.45)}50%{box-shadow:0 0 0 8px rgba(56,189,248,0)}}
-.stApp{background:radial-gradient(1100px 550px at 95% -5%,rgba(56,189,248,.09),transparent 60%),radial-gradient(950px 550px at 0% 5%,rgba(129,140,248,.09),transparent 55%),#0b1120;color:#f1f5f9}
-.block-container{padding-top:1.35rem;max-width:1500px}
-[data-testid="stSidebar"]{background:linear-gradient(180deg,#0f172a 0%,#111a2e 60%,#0d1526 100%);border-right:1px solid rgba(148,163,184,.14)}
-h1,h2,h3{letter-spacing:-.015em;color:#f8fafc}
-h2{background:linear-gradient(90deg,#38bdf8,#818cf8 55%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
-[data-testid="stMetric"]{background:linear-gradient(180deg,#152036 0%,#111a2e 100%);border:1px solid rgba(148,163,184,.14);border-top:3px solid #38bdf8;border-radius:14px;padding:14px 16px;box-shadow:0 8px 24px rgba(2,6,23,.35);animation:rise .5s ease both;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-[data-testid="stMetric"]:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(56,189,248,.14);border-color:rgba(56,189,248,.35)}
-[data-testid="stHorizontalBlock"]>div:nth-child(2) [data-testid="stMetric"]{border-top-color:#f59e0b;animation-delay:.05s}
-[data-testid="stHorizontalBlock"]>div:nth-child(3) [data-testid="stMetric"]{border-top-color:#10b981;animation-delay:.10s}
-[data-testid="stHorizontalBlock"]>div:nth-child(4) [data-testid="stMetric"]{border-top-color:#818cf8;animation-delay:.15s}
-[data-testid="stHorizontalBlock"]>div:nth-child(5) [data-testid="stMetric"]{border-top-color:#fb7185;animation-delay:.20s}
-[data-testid="stMetricLabel"]{color:#94a3b8 !important;font-weight:500}
-[data-testid="stMetricValue"]{font-size:1.55rem;font-weight:700;color:#f8fafc}
-[data-testid="stPlotlyChart"],[data-testid="stDataFrame"]{background:#111a2e;border:1px solid rgba(148,163,184,.12);border-radius:14px;padding:8px;box-shadow:0 8px 24px rgba(2,6,23,.32);animation:rise .55s ease both}
-.stTabs [data-baseweb="tab-list"]{gap:6px;background:rgba(15,23,42,.6);padding:6px;border-radius:999px;border:1px solid rgba(148,163,184,.12)}
-.stTabs [data-baseweb="tab"]{border-radius:999px;padding:6px 16px;color:#94a3b8;background:transparent;transition:all .18s ease}
-.stTabs [aria-selected="true"]{background:linear-gradient(90deg,#0284c7,#6366f1);color:#fff !important;box-shadow:0 4px 14px rgba(56,189,248,.25)}
-.stTabs [aria-selected="true"] p{color:#fff !important;font-weight:600}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(232,89,12,.35)}50%{box-shadow:0 0 0 9px rgba(232,89,12,0)}}
+.stApp{background:radial-gradient(1200px 600px at 100% -10%,rgba(232,89,12,.10),transparent 60%),radial-gradient(1000px 600px at -10% 0%,rgba(37,99,235,.10),transparent 55%),#f4f7fc}
+.block-container{padding-top:1.4rem;max-width:1500px}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#dfe9f7 0%,#eef3fb 45%,#fde7d6 100%);border-right:1px solid rgba(31,78,121,.15)}
+h1,h2,h3{letter-spacing:-.01em}
+h2{background:linear-gradient(90deg,#1f4e79,#7c3aed 55%,#e8590c);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+[data-testid="stMetric"]{background:#fff;border:1px solid rgba(31,78,121,.12);border-top:4px solid #1f4e79;border-radius:14px;padding:14px 16px;box-shadow:0 6px 18px rgba(20,33,61,.06);animation:rise .55s ease both;transition:transform .18s ease,box-shadow .18s ease}
+[data-testid="stMetric"]:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,33,61,.12)}
+[data-testid="stHorizontalBlock"]>div:nth-child(2) [data-testid="stMetric"]{border-top-color:#e8590c;animation-delay:.06s}
+[data-testid="stHorizontalBlock"]>div:nth-child(3) [data-testid="stMetric"]{border-top-color:#0f9d8a;animation-delay:.12s}
+[data-testid="stHorizontalBlock"]>div:nth-child(4) [data-testid="stMetric"]{border-top-color:#7c3aed;animation-delay:.18s}
+[data-testid="stHorizontalBlock"]>div:nth-child(5) [data-testid="stMetric"]{border-top-color:#d4a017;animation-delay:.24s}
+[data-testid="stMetricValue"]{font-size:1.55rem;font-weight:700}
+[data-testid="stPlotlyChart"],[data-testid="stDataFrame"]{background:#fff;border-radius:14px;padding:6px;box-shadow:0 6px 18px rgba(20,33,61,.05);animation:rise .6s ease both}
+.stTabs [data-baseweb="tab"]{border-radius:999px;padding:6px 16px;margin-right:6px;background:rgba(31,78,121,.07);transition:all .18s ease}
+.stTabs [aria-selected="true"]{background:linear-gradient(90deg,#1f4e79,#7c3aed);color:#fff !important}
+.stTabs [aria-selected="true"] p{color:#fff !important}
 .stTabs [data-baseweb="tab-highlight"],.stTabs [data-baseweb="tab-border"]{display:none}
-.hero{background:linear-gradient(120deg,#0f172a 0%,#172554 40%,#1e1b4b 72%,#0f3f4c 100%);background-size:220% 220%;animation:drift 16s ease infinite,rise .55s ease both;color:#f8fafc;border:1px solid rgba(56,189,248,.22);border-radius:20px;padding:28px 32px;margin-bottom:16px;box-shadow:0 16px 40px rgba(2,6,23,.5)}
-.hero h1{color:#f8fafc;margin:0;font-size:2.05rem;font-weight:800}.hero p{margin:.45rem 0 0;color:#cbd5e1;font-size:1.01rem;max-width:64rem;line-height:1.5}
-.card{border:1px solid rgba(148,163,184,.14);border-left:4px solid #38bdf8;border-radius:14px;padding:15px 17px;margin-bottom:12px;background:linear-gradient(180deg,#152036 0%,#111a2e 100%);box-shadow:0 8px 22px rgba(2,6,23,.32);animation:rise .55s ease both;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(56,189,248,.12);border-color:rgba(56,189,248,.3)}
-.card .n{font-size:1.45rem;font-weight:800;line-height:1.25;background:linear-gradient(90deg,#38bdf8,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card .t{font-weight:650;margin-bottom:2px;color:#f1f5f9}.card .d{color:#94a3b8;font-size:.9rem;margin-top:4px}.card .e{color:#64748b;font-size:.76rem;margin-top:6px}
-.step{border-left:4px solid #f59e0b;padding:9px 14px;margin:0 0 12px;background:linear-gradient(90deg,rgba(245,158,11,.10),rgba(17,26,46,.6) 75%);border-radius:0 10px 10px 0;color:#e2e8f0;animation:rise .55s ease both}
-.step b{color:#38bdf8}
-.who{background:linear-gradient(90deg,rgba(56,189,248,.10),rgba(129,140,248,.08));border:1px solid rgba(56,189,248,.16);color:#cbd5e1;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.93rem;animation:rise .45s ease both}
-.say{background:linear-gradient(180deg,#152036 0%,#111a2e 100%);border-radius:16px;padding:18px 20px;border:1px solid rgba(148,163,184,.16);box-shadow:0 8px 24px rgba(2,6,23,.35);font-size:1.01rem;line-height:1.6;color:#e2e8f0;animation:rise .55s ease both}
-.say .big{font-size:2rem;font-weight:800;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pill{display:inline-block;border-radius:999px;padding:3px 11px;margin:2px 4px 2px 0;font-size:.84rem;font-weight:600}
-.up{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.25)}.down{background:rgba(244,63,94,.16);color:#fb7185;border:1px solid rgba(244,63,94,.25)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#38bdf8;margin-right:8px;animation:glow 1.8s infinite}
+.hero{background:linear-gradient(115deg,#0f2742,#1f4e79,#7c3aed,#e8590c);background-size:260% 260%;animation:drift 14s ease infinite,rise .6s ease both;color:#fff;border-radius:20px;padding:28px 32px;margin-bottom:16px;box-shadow:0 14px 34px rgba(31,78,121,.28)}
+.hero h1{color:#fff;margin:0;font-size:2.1rem}.hero p{margin:.45rem 0 0;opacity:.94;font-size:1.03rem;max-width:64rem}
+.card{border:1px solid rgba(31,78,121,.12);border-left:5px solid #7c3aed;border-radius:14px;padding:15px 17px;margin-bottom:12px;background:#fff;box-shadow:0 6px 18px rgba(20,33,61,.05);animation:rise .6s ease both;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,33,61,.12)}
+.card .n{font-size:1.45rem;font-weight:800;line-height:1.25;background:linear-gradient(90deg,#e8590c,#d4a017);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .t{font-weight:650;margin-bottom:2px;color:#14213d}.card .d{opacity:.8;font-size:.9rem;margin-top:4px}.card .e{opacity:.5;font-size:.76rem;margin-top:6px}
+.step{border-left:4px solid #e8590c;padding:8px 0 8px 14px;margin:0 0 12px;background:linear-gradient(90deg,rgba(232,89,12,.07),transparent 70%);border-radius:0 10px 10px 0;animation:rise .6s ease both}
+.step b{color:#1f4e79}
+.who{background:linear-gradient(90deg,rgba(124,58,237,.10),rgba(232,89,12,.08));border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.93rem;animation:rise .5s ease both}
+.say{background:#fff;border-radius:16px;padding:18px 20px;border:1px solid rgba(31,78,121,.12);box-shadow:0 8px 22px rgba(20,33,61,.07);font-size:1.02rem;line-height:1.6;animation:rise .6s ease both}
+.say .big{font-size:2rem;font-weight:800;background:linear-gradient(90deg,#1f4e79,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:.85rem;font-weight:600}
+.up{background:rgba(15,157,138,.14);color:#0b7a6b}.down{background:rgba(190,49,68,.12);color:#a3283a}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e8590c;margin-right:8px;animation:glow 1.8s infinite}
 </style>""", unsafe_allow_html=True)
 
 
@@ -140,21 +137,7 @@ st.sidebar.caption(f"{n_hist:,} series in history · {n_fc:,} in the forecast")
 
 
 def show(fig, key, height=360, **layout):
-    fig.update_layout(
-        template="plotly_dark",
-        height=height,
-        margin=dict(l=10, r=10, t=38, b=10),
-        legend=dict(orientation="h", y=-0.16, font=dict(color="#cbd5e1")),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#cbd5e1", size=12),
-        title_font=dict(color="#f8fafc", size=15),
-        hoverlabel=dict(bgcolor="#0f172a", bordercolor="#334155", font=dict(color="#f8fafc")),
-        xaxis=dict(gridcolor="rgba(148,163,184,0.10)", zerolinecolor="rgba(148,163,184,0.16)"),
-        yaxis=dict(gridcolor="rgba(148,163,184,0.10)", zerolinecolor="rgba(148,163,184,0.16)"),
-        transition_duration=450,
-        **layout,
-    )
+    fig.update_layout(height=height, margin=dict(l=10, r=10, t=34, b=10), legend=dict(orientation="h", y=-0.16), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", transition_duration=450, **layout)
     st.plotly_chart(fig, use_container_width=True, key=key)
 
 
@@ -167,17 +150,17 @@ def timeline(hist, fc, value="units", band=False):
     f = fc.groupby("Month").agg(P50=("P50", "sum"), P10=("P10", "sum"), P90=("P90", "sum"), Revenue=("Revenue", "sum"))
     fig = go.Figure()
     if value == "units":
-        fig.add_scatter(x=h.index, y=h["Shipments"], name="Shipments (recorded)", line=dict(color=GREY, width=1.2))
-        fig.add_scatter(x=h.index, y=h["Demand"], name="Demand (rebuilt)", line=dict(color=NAVY, width=2.4), fill="tozeroy", fillcolor="rgba(56,189,248,0.12)")
+        fig.add_scatter(x=h.index, y=h["Shipments"], name="Shipments (recorded)", line=dict(color=GREY, width=1))
+        fig.add_scatter(x=h.index, y=h["Demand"], name="Demand (rebuilt)", line=dict(color=NAVY, width=2.4), fill="tozeroy", fillcolor="rgba(37,99,235,0.08)")
         if band and len(f):
-            fig.add_scatter(x=list(f.index) + list(f.index[::-1]), y=list(f["P90"]) + list(f["P10"][::-1]), fill="toself", fillcolor="rgba(245,158,11,0.18)", line=dict(width=0), name="P10 to P90", hoverinfo="skip")
-        fig.add_scatter(x=f.index, y=f["P50"], name="Forecast (P50)", line=dict(color=ORANGE, width=2.5, dash="dash"))
+            fig.add_scatter(x=list(f.index) + list(f.index[::-1]), y=list(f["P90"]) + list(f["P10"][::-1]), fill="toself", fillcolor="rgba(232,89,12,0.20)", line=dict(width=0), name="P10 to P90", hoverinfo="skip")
+        fig.add_scatter(x=f.index, y=f["P50"], name="Forecast (P50)", line=dict(color=ORANGE, width=2.4, dash="dash"))
     else:
         fig.add_scatter(x=h.index, y=h["Revenue"], name="Demand × list price", line=dict(color=NAVY, width=2.2))
-        fig.add_scatter(x=f.index, y=f["Revenue"], name="Forecast × planned list price", line=dict(color=ORANGE, width=2.5, dash="dash"))
-    fig.add_vrect(x0=FC_START, x1=FC_START + pd.DateOffset(months=19), fillcolor="rgba(56,189,248,0.05)", line_width=0)
-    fig.add_vline(x=FC_START, line_dash="dot", line_color="#64748b")
-    fig.add_annotation(x=FC_START, y=1.07, yref="paper", text="forecast starts", showarrow=False, font=dict(size=11, color="#94a3b8"))
+        fig.add_scatter(x=f.index, y=f["Revenue"], name="Forecast × planned list price", line=dict(color=ORANGE, width=2.4, dash="dash"))
+    fig.add_vrect(x0=FC_START, x1=FC_START + pd.DateOffset(months=19), fillcolor="rgba(214,96,26,0.05)", line_width=0)
+    fig.add_vline(x=FC_START, line_dash="dot", line_color="#555")
+    fig.add_annotation(x=FC_START, y=1.07, yref="paper", text="forecast starts", showarrow=False, font=dict(size=11))
     fig.update_layout(yaxis_title="Units" if value == "units" else "USD", hovermode="x unified")
     return fig
 
@@ -331,7 +314,7 @@ elif SECTION == "What happened":
         if one and len(dated):
             pts = dated.merge(h.rename("y").reset_index(), on="Month")
             for x, g in pts.groupby("Type"):
-                fig.add_scatter(x=g["Month"], y=g["y"], mode="markers", name=x, marker=dict(size=11, symbol="diamond", line=dict(width=1, color="#0b1120")), text=g["Subtype"] + ": " + g["Reason"], hovertemplate="%{x|%b %Y}<br>%{text}<extra></extra>")
+                fig.add_scatter(x=g["Month"], y=g["y"], mode="markers", name=x, marker=dict(size=11, symbol="diamond", line=dict(width=1, color="#fff")), text=g["Subtype"] + ": " + g["Reason"], hovertemplate="%{x|%b %Y}<br>%{text}<extra></extra>")
         elif len(dated):
             cnt = dated.groupby(["Month", "Type"]).size().rename("n").reset_index()
             for x, g in cnt.groupby("Type"):
@@ -404,7 +387,7 @@ elif SECTION == "What will happen":
             parts = ["Model offset", "Order pattern", "Demand history", "Macro", "Events", "Lifecycle", "Customer and channel", "Product and region", "Other"]
             vals = [float(r[p]) for p in parts]
             fig = go.Figure(go.Waterfall(x=parts + ["Forecast (P50)"], y=vals + [0], measure=["relative"] * len(parts) + ["total"], connector=dict(line=dict(color="#bbb")),
-                                         increasing=dict(marker=dict(color=NAVY)), decreasing=dict(marker=dict(color="#fb7185")), totals=dict(marker=dict(color=ORANGE)), text=[f"{v:+,.1f}" for v in vals] + [f"{sum(vals):,.1f}"]))
+                                         increasing=dict(marker=dict(color=NAVY)), decreasing=dict(marker=dict(color="#b0413e")), totals=dict(marker=dict(color=ORANGE)), text=[f"{v:+,.1f}" for v in vals] + [f"{sum(vals):,.1f}"]))
             show(fig, "receipt", 340, yaxis_title="Units")
             st.caption(f"Parts add up to {sum(vals):,.1f}; published forecast {int(r['P50'])}, range {r['P10']:,.0f} to {r['P90']:,.0f}. These are what the model used, not proven causes. Source: {r['Source']}.")
         elif len(Fs):
@@ -454,7 +437,7 @@ elif SECTION == "Why this forecast":
                         f'This customer {cyc}; a usual order is about <b>{r["Level"]:,.0f}</b> units. The model starts from <b>{vals["Model offset"]:,.1f}</b> units and then adjusts:<br>{pills}<br><br>'
                         f'The biggest push is <b>{moves.index[0]}</b> ({moves.iloc[0]:+,.1f} units): {MEAN[moves.index[0]]}{note}</div>', unsafe_allow_html=True)
             fig = go.Figure(go.Waterfall(x=PARTS + ["Forecast"], y=list(vals) + [0], measure=["absolute"] + ["relative"] * (len(PARTS) - 1) + ["total"], connector=dict(line=dict(color="#c7d2e3")),
-                                         increasing=dict(marker=dict(color=TEAL)), decreasing=dict(marker=dict(color="#fb7185")), totals=dict(marker=dict(color=ORANGE)),
+                                         increasing=dict(marker=dict(color=TEAL)), decreasing=dict(marker=dict(color="#be3144")), totals=dict(marker=dict(color=ORANGE)),
                                          text=[f"{v:,.1f}" if i == 0 else f"{v:+,.1f}" for i, v in enumerate(vals)] + [f"{vals.sum():,.1f}"], textposition="outside"))
             show(fig, "why_waterfall", 380, title="From starting point to forecast (units)", yaxis_title="Units")
             st.caption(f"The parts add up to {vals.sum():,.1f}, published as {int(r['P50']):,} after rounding. These show what the model used to reach its number. They are not proof of what causes demand.")
@@ -486,7 +469,7 @@ elif SECTION == "Why this forecast":
                 tb = tb.reindex(tb["Effect (units)"].abs().sort_values(ascending=False).index).head(12)
                 x1, x2 = st.columns([3, 2])
                 with x1:
-                    fig3 = px.bar(tb.iloc[::-1], x="Effect (units)", y="What the model looked at", orientation="h", color=tb.iloc[::-1]["Effect (units)"] >= 0, color_discrete_map={True: TEAL, False: "#fb7185"})
+                    fig3 = px.bar(tb.iloc[::-1], x="Effect (units)", y="What the model looked at", orientation="h", color=tb.iloc[::-1]["Effect (units)"] >= 0, color_discrete_map={True: TEAL, False: "#be3144"})
                     show(fig3, "why_features", 420, showlegend=False, title="Twelve strongest pushes", yaxis_title=None)
                 x2.dataframe(tb.style.format({"Effect (units)": "{:+,.2f}"}), use_container_width=True, hide_index=True, height=420)
         st.subheader("What each part means")
