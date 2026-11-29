@@ -246,13 +246,6 @@ None of this is a new algorithm. The contribution is in how standard methods are
 - Bias moved from -10% to +6% across the three backtests. The model does not foresee turns in overall demand.
 - Three backtest origins overlap in time, so they are not three independent tests.
 - The what-if view shows how the model responds. It is not a causal estimate, and the response to an indicator is not always one-directional.
-- Lead/lag links are associations. Many pairs were tested. The global model uses a fixed 3-month macro lag across indicators rather than family-specific lags from the lead/lag scan.
 - The planned customer shutdown in 2027 is cut by about two-thirds. That rests on one earlier customer event, a strike, so the cut may be too deep.
-- **AI-use disclosure:** AI coding assistants were used to help structure, refactor, debug, and test the pipeline and Streamlit dashboard; all modelling choices, business-rule checks, backtest validations, and reported figures were verified directly on the data and test suite.
-- The model reads every indicator three months before the delivery month. The lead/lag study finds that the best lag differs by family (most often one month, sometimes twelve). Feeding family-specific lags into the model is the next step; it was not done because it needs retraining and a fresh backtest.
-- The hand-over split for planned launches is learned from six past replacements.
-- 2,696 low months in the anomaly register have no explanation and are flagged for review.
-- Level shifts and lost accounts are detected with fixed thresholds, set in `celeris/config.py`.
-- The cover planner is demand-side only: the data has no stock on hand, lead times or order minimums.
-- Forecast revenue assumes the 2026 list price plus the calendar's planned rises.
+
  
