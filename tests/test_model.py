@@ -53,7 +53,7 @@ def test_training_never_uses_a_month_after_the_cut_off(m):
 
 def test_receipt_adds_up_to_the_forecast(m):
     assert m["rep"]["forecast"]["receipt_max_gap_units"] < 1e-6
-    fc = m["fc"][m["fc"]["Source"] != "after_eol"]
+    fc = m["fc"][~m["fc"]["Source"].isin(["after_eol", "silent_account"])]
     parts = fc[list(M.GROUPS) + ["Other", "Model offset"]].sum(axis=1)
     assert (np.maximum(parts, 0) - fc["P50_raw"]).abs().max() < 1e-6
     assert (fc["P10"] <= fc["P50_raw"] + 1e-9).all() and (fc["P50_raw"] <= fc["P90"] + 1e-9).all()
@@ -65,7 +65,7 @@ def test_submission_is_valid_and_model_is_checked_against_baselines(m):
     assert (sub["Units_Sold_Forecast"] >= 0).all() and sub["Units_Sold_Forecast"].dtype.kind == "i"
     assert m["rep"]["forecast"]["rows_by_source"].get("family_region_median", 0) > 0 and m["fc"]["P50_raw"].notna().all()
     bt = m["rep"]["backtest"]
-    assert set(bt["average_wape"]) == {"cycle_baseline", "seasonal_naive", "model_median", "model_mean"}
+    assert set(bt["average_wape"]) == {"cycle_baseline", "seasonal_naive", "croston_sba", "tsb", "model_median", "model_mean"}
     assert bt["average_wape"]["model_median"] < bt["average_wape"]["cycle_baseline"]
     assert 0.6 < bt["2025-03"]["p10_p90_coverage"] < 0.95
 
@@ -78,5 +78,16 @@ def test_saved_model_reproduces_the_forecast(m):
     again = np.clip(b.predict(X[b.feature_name()]), 0, None) * X["Key_Level"].to_numpy()
     keys = X[["Key_SKU_ID", "Key_Region", "Key_Date"]].set_axis(["SKU_ID", "Region", "Date"], axis=1).assign(again=again)
     fc = m["fc"].merge(keys, on=["SKU_ID", "Region", "Date"])
-    live = fc[fc["Source"] != "after_eol"]
-    assert len(live) > 0 and (live["again"] - live["P50_raw"]).abs().max() < 1e-6
+    assert len(fc) > 0 and (fc["again"] * fc["Rule_Factor"] - fc["P50_raw"]).abs().max() < 1e-6      # zero after EOL and for silent accounts, shared in hand-over months
+
+
+def test_benchmarks_overlap_split_silent_rule_and_hierarchy(m):
+    rep, fc = m["rep"], m["fc"]
+    bt = rep["backtest"]
+    assert {"croston_sba", "tsb"} <= set(bt["average_wape"]) and "irregular_series_only" in bt["2025-03"]
+    ov = rep["forecast"]["launch_overlap"]
+    assert ov["applied"] and ov["units_after"] < ov["units_before"] and 0.6 < ov["combined_demand_in_overlap_vs_before"] < 1.4
+    assert rep["forecast"]["hierarchy"]["adds_up"]
+    rule, quiet = bt["silent_account_rule"]["forecast_zero"], fc[fc["Source"] == "silent_account"]
+    assert rule and len(quiet) > 0 and (quiet["P50"] == 0).all()
+    assert rep["forecast"]["silent_accounts"]["forecast_zero_applied"]

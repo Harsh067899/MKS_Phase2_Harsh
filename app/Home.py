@@ -145,15 +145,37 @@ def who(text):
     st.markdown(f'<div class="who">{text}</div>', unsafe_allow_html=True)
 
 
-def timeline(hist, fc, value="units", band=False):
+def total_error():
+    """Largest error on monthly totals seen in the backtests; the shared part of the range when series are added up."""
+    return max((BT[o]["monthly_totals_wape"]["model_median"] for o in ORIGINS), default=0.10) if BT else 0.10
+
+
+def with_range(fc, by):
+    """P10, P50 and P90 for any selection. One series: the model's own range. Several series: each series' range
+    combined as if they miss independently, plus the shared error seen on totals in the backtests."""
+    shared = 0.0 if fc.groupby(["SKU_ID", "Region"]).ngroups <= 1 else total_error()
+    g = fc.assign(_up=(fc["P90"] - fc["P50_raw"]).clip(lower=0) ** 2, _dn=(fc["P50_raw"] - fc["P10"]).clip(lower=0) ** 2)
+    g = g.groupby(by).agg(P50=("P50", "sum"), _up=("_up", "sum"), _dn=("_dn", "sum"), Revenue=("Revenue", "sum")) if by else g.assign(_k=0).groupby("_k").agg(P50=("P50", "sum"), _up=("_up", "sum"), _dn=("_dn", "sum"), Revenue=("Revenue", "sum"))
+    g["P90"] = g["P50"] + np.sqrt(g["_up"] + (shared * g["P50"]) ** 2)
+    g["P10"] = (g["P50"] - np.sqrt(g["_dn"] + (shared * g["P50"]) ** 2)).clip(lower=0)
+    return g
+
+
+RANGE_NOTE = ("P50 is the forecast; P10 and P90 are the low and high ends of the likely range. For one SKU-region they are the model's own. "
+              "For totals, each series' range is combined as if series miss independently, plus the largest error on monthly totals seen in the backtests.")
+
+
+def timeline(hist, fc, value="units", band=True):
     h = hist.groupby("Month").agg(Demand=("Demand", "sum"), Shipments=("Shipments", "sum"), Revenue=("Demand_Revenue", "sum"))
-    f = fc.groupby("Month").agg(P50=("P50", "sum"), P10=("P10", "sum"), P90=("P90", "sum"), Revenue=("Revenue", "sum"))
+    f = with_range(fc, "Month") if len(fc) else pd.DataFrame(columns=["P50", "P10", "P90", "Revenue"])
     fig = go.Figure()
     if value == "units":
         fig.add_scatter(x=h.index, y=h["Shipments"], name="Shipments (recorded)", line=dict(color=GREY, width=1))
         fig.add_scatter(x=h.index, y=h["Demand"], name="Demand (rebuilt)", line=dict(color=NAVY, width=2.4), fill="tozeroy", fillcolor="rgba(37,99,235,0.08)")
         if band and len(f):
-            fig.add_scatter(x=list(f.index) + list(f.index[::-1]), y=list(f["P90"]) + list(f["P10"][::-1]), fill="toself", fillcolor="rgba(232,89,12,0.20)", line=dict(width=0), name="P10 to P90", hoverinfo="skip")
+            fig.add_scatter(x=list(f.index) + list(f.index[::-1]), y=list(f["P90"]) + list(f["P10"][::-1]), fill="toself", fillcolor="rgba(232,89,12,0.20)", line=dict(width=0), name="Likely range (P10 to P90)", hoverinfo="skip")
+            fig.add_scatter(x=f.index, y=f["P90"], name="P90 (high)", line=dict(color=ORANGE, width=1, dash="dot"))
+            fig.add_scatter(x=f.index, y=f["P10"], name="P10 (low)", line=dict(color=ORANGE, width=1, dash="dot"))
         fig.add_scatter(x=f.index, y=f["P50"], name="Forecast (P50)", line=dict(color=ORANGE, width=2.4, dash="dash"))
     else:
         fig.add_scatter(x=h.index, y=h["Revenue"], name="Demand × list price", line=dict(color=NAVY, width=2.2))
@@ -227,10 +249,9 @@ elif SECTION == "Executive overview":
     c[1].metric("Forecast revenue at planned list prices", f"${Fs['Revenue'].sum() / 1e6:,.1f}M")
     c[2].metric("Demand, last 12 months (units)", f"{Ls[Ls['Month'] > Ls['Month'].max() - pd.DateOffset(months=12)]['Demand'].sum():,.0f}" if len(Ls) else "0")
     c[3].metric("Series forecast", f"{n_fc:,}")
-    show(timeline(Ls, Fs, "units", band=one), "exec_units")
+    show(timeline(Ls, Fs, "units"), "exec_units")
     show(timeline(Ls, Fs, "revenue"), "exec_rev", 300)
-    st.caption(("" if one else "Ranges appear when one SKU-region is selected; monthly ranges of separate series cannot simply be added up. ")
-               + "Forecast revenue uses the 2026 list price with the calendar's planned rises for 2027 and 2028. That is an assumption, not a price forecast.")
+    st.caption(RANGE_NOTE + " Forecast revenue uses the 2026 list price with the calendar's planned rises for 2027 and 2028. That is an assumption, not a price forecast.")
     cols = st.columns(3)
     for col, by in zip(cols, ("Product_Family", "Region", "Sales_Channel")):
         h = Ls[Ls["Month"] > Ls["Month"].max() - pd.DateOffset(months=12)].groupby(by)["Demand"].sum().rename("Last 12 months") if len(Ls) else pd.Series(dtype=float, name="Last 12 months")
@@ -265,6 +286,12 @@ elif SECTION == "What happened":
             show(px.bar(g, x="Grade", y="Rows", log_y=True, text="Rows"), "grades", 250)
             st.caption("Proven: a business rule settles it. Confirmed: a second field or file agrees. Inferred: statistical judgement. Unknown: left missing.")
             st.dataframe(pd.DataFrame(REP["ledger"]["units_by_year"]).T.rename(columns={"shipments": "Clean shipments", "demand": "Rebuilt demand"}).style.format("{:,.0f}"), use_container_width=True, height=240)
+        ba = REP["clean"]["checks"].get("before_after")
+        if ba:
+            st.subheader("Before and after cleaning")
+            t_ba = pd.DataFrame(ba, index=["Raw extract", "After cleaning"]).T
+            st.dataframe(t_ba.style.format("{:,.0f}"), use_container_width=True)
+            st.caption("Raw figures are read straight from train.csv with no fixes. The largest single quantity and the total fall because unit errors of 10 and 100 times are corrected; totals also exclude duplicate rows.")
         st.subheader("Data detective: see the fix on real rows")
         I = D["issues"]
         if len(I):
@@ -285,10 +312,16 @@ elif SECTION == "What happened":
             st.dataframe(tb.style.format({"Demand": "{:,.0f}", "Shipments": "{:,.0f}"}), use_container_width=True, height=250)
             a, b = st.columns([3, 2])
             with a:
-                show(timeline(Ls, Fs.iloc[0:0], "units"), "explorer_line")
+                show(timeline(Ls, Fs.iloc[0:0], "units", band=False), "explorer_line")
             with b:
                 sea = Ls.assign(m=Ls["Month"].dt.month).groupby("m")["Demand"].mean()
                 show(px.bar(x=sea.index, y=sea / sea.mean(), labels={"x": "Calendar month", "y": "Index (1 = average)"}, title="Seasonality"), "explorer_season")
+            mm = D["master"][D["master"]["SKU_ID"].isin(Ls["SKU_ID"].unique())]
+            st.markdown("**Lifecycle of the SKUs in this selection:** " + " · ".join(f"{k}: {v}" for k, v in mm["Lifecycle_Status"].value_counts().items())
+                        + f" · launched since 2024: {int((mm['Launch_Date'] >= '2024-01').sum())} · with an end-of-life date: {int((mm['EOL_Date'] != '').sum())}")
+            moving = mm[(mm["Lifecycle_Status"] != "Active") | (mm["Launch_Date"] >= "2024-01") | (mm["Replaces_SKU"] != "")]
+            if len(moving) and not one:
+                st.dataframe(moving[["SKU_ID", "SKU_Description", "Lifecycle_Status", "Launch_Date", "EOL_Date", "Replaces_SKU"]].sort_values("Launch_Date", ascending=False).head(60), use_container_width=True, hide_index=True, height=210)
             c = st.columns(4)
             c[0].metric("Months with no order", f"{(Ls['Demand'] == 0).mean():.1%}")
             if one:
@@ -364,11 +397,18 @@ elif SECTION == "What will happen":
     t = st.tabs(["Forecast & accuracy", "Lifecycle"])
     with t[0]:
         who("<b>For planners.</b> The forecast continuing the history, how accurate this method has been when replayed on the past, and a receipt for any single number.")
-        show(timeline(Ls, Fs, "units", band=one), "fc_timeline")
+        if len(Fs):
+            tot = with_range(Fs, None).iloc[0]
+            c = st.columns(3)
+            c[0].metric("P10 · low end, 19 months", f"{tot['P10']:,.0f} units")
+            c[1].metric("P50 · forecast, 19 months", f"{tot['P50']:,.0f} units")
+            c[2].metric("P90 · high end, 19 months", f"{tot['P90']:,.0f} units")
+        show(timeline(Ls, Fs, "units"), "fc_timeline")
+        st.caption(RANGE_NOTE)
         if BT:
             st.subheader("Replayed on the past: 19 months ahead from " + ", ".join(ORIGINS))
             a, b = st.columns([3, 2])
-            comp = pd.DataFrame({"WAPE": BT["average_wape"], "Bias": BT["average_bias"]}).rename(index={"cycle_baseline": "Cycle baseline", "seasonal_naive": "Seasonal naive", "model_median": "Trained model (used)", "model_mean": "Trained model, mean variant"})
+            comp = pd.DataFrame({"WAPE": BT["average_wape"], "Bias": BT["average_bias"]}).rename(index={"cycle_baseline": "Cycle baseline", "seasonal_naive": "Seasonal naive", "model_median": "Trained model (used)", "model_mean": "Trained model, mean variant", "croston_sba": "Croston-SBA", "tsb": "TSB"})
             with a:
                 show(px.bar(comp.reset_index(), x="WAPE", y="index", orientation="h", text_auto=".3f", title="Error by method (lower is better)", labels={"index": ""}), "methods", 260)
             rc = BT["range_calibration"]
@@ -376,6 +416,16 @@ elif SECTION == "What will happen":
             tw = [BT[o]["monthly_totals_wape"]["model_median"] for o in ORIGINS]
             b.metric("Error on monthly totals", f"{min(tw):.0%} to {max(tw):.0%}", "single rows are noisier than totals", delta_color="off")
             st.caption("WAPE is total error divided by total demand. Truth is the rebuilt demand. Each replay is trained only on months up to its origin; a test alters the later months and confirms the forecasts do not change.")
+            if "irregular_series_only" in BT[ORIGINS[0]]:
+                irr = avg_table("irregular_series_only").rename(index={"model_median": "Trained model", "cycle_baseline": "Cycle baseline", "croston_sba": "Croston-SBA", "tsb": "TSB"})
+                h = REP["model"]["forecast"].get("hierarchy", {})
+                i1, i2 = st.columns(2)
+                i1.markdown("**Irregular buyers only (intermittent and lumpy series)**")
+                i1.dataframe(irr.style.format("{:.3f}"), use_container_width=True)
+                if h:
+                    i2.markdown("**Forecasts add up across the hierarchy**")
+                    i2.dataframe(pd.DataFrame({"Units, 19 months": {"Sum of 7 families": sum(h["by_family"].values()), "Sum of 6 regions": sum(h["by_region"].values()), "Sum of all rows": h["total"]}}).style.format("{:,.0f}"), use_container_width=True)
+                    i2.caption("Every total is the sum of the same SKU-region forecasts, so family, region and company figures always agree." if h["adds_up"] else "Totals do not agree; check the run report.")
             x = st.columns(3)
             for col, key, title in zip(x, ("model_median_by_family", "model_median_by_region", "horizon"), ("By family", "By region", "By months ahead")):
                 col.markdown(f"**{title}**")
@@ -430,7 +480,7 @@ elif SECTION == "Why this forecast":
         pills = "".join(f'<span class="pill {"up" if v >= 0 else "down"}">{k} {v:+,.1f}</span>' for k, v in moves.items() if abs(v) >= 0.05)
         prof = D["profile"][(D["profile"]["SKU_ID"] == s_sku) & (D["profile"]["Region"] == s_reg)]
         cyc = (f"orders every {int(prof['Period'].iloc[0])} month(s)" if bool(prof["Regular"].iloc[0]) else "orders irregularly") if len(prof) else "has no history of its own"
-        note = " This month is after the SKU’s end of life, so the published forecast is 0." if r["Source"] == "after_eol" else (" This series has no usable history, so its starting point is borrowed (" + str(r["Source"]).replace("_", " ") + ")." if r["Source"] != "own_history" else "")
+        note = " This month is after the SKU’s end of life, so the published forecast is 0." if r["Source"] == "after_eol" else " This customer has stopped ordering, and in the backtests a zero forecast beat the model for such series, so the published forecast is 0." if r["Source"] == "silent_account" else (" This series has no usable history, so its starting point is borrowed (" + str(r["Source"]).replace("_", " ") + ")." if r["Source"] != "own_history" else "")
         left, right = st.columns([5, 4])
         with left:
             st.markdown(f'<div class="say"><span class="dot"></span><b>{s_sku} · {s_reg} · {s_month}</b><br><span class="big">{int(r["P50"]):,} units</span> &nbsp; likely between {r["P10"]:,.0f} and {r["P90"]:,.0f}<br><br>'
@@ -454,7 +504,7 @@ elif SECTION == "Why this forecast":
             if len(row):
                 bst = booster()
                 feats = bst.feature_name()
-                contrib = bst.predict(row[feats], pred_contrib=True)[0][:-1] * float(row["Key_Level"].iloc[0])
+                contrib = bst.predict(row[feats], pred_contrib=True)[0][:-1] * float(row["Key_Level"].iloc[0]) * (float(r["Rule_Factor"]) if "Rule_Factor" in r and r["Rule_Factor"] > 0 else 1.0)
                 mrow = D["master"][D["master"]["SKU_ID"] == s_sku]
                 label = {"Product_Family": r["Product_Family"], "Region": s_reg, "Sales_Channel": r["Sales_Channel"], "Customer_Name": r["Customer_Name"],
                          "Powertrain_Application": mrow["Powertrain_Application"].iloc[0] if len(mrow) else "", "Size_Class": mrow["Size_Class"].iloc[0] if len(mrow) else ""}
@@ -495,22 +545,23 @@ elif SECTION == "Decisions":
     with t[0]:
         who("<b>For demand planners.</b> The forecasts that need a human decision, ranked by units at risk. Everything else is on track.")
         fw = Fs.assign(dn=(Fs["P50_raw"] - Fs["P10"]).clip(lower=0) ** 2, up=(Fs["P90"] - Fs["P50_raw"]).clip(lower=0) ** 2)
-        g = fw.groupby(["SKU_ID", "Region"]).agg(Units=("P50", "sum"), dn=("dn", "sum"), up=("up", "sum"), Zero_after_EOL=("Source", lambda s: int((s == "after_eol").sum())),
+        g = fw.groupby(["SKU_ID", "Region"]).agg(Units=("P50", "sum"), dn=("dn", "sum"), up=("up", "sum"), Zero_after_EOL=("Source", lambda s: int((s == "after_eol").sum())), Silent=("Source", lambda s: bool((s == "silent_account").any())),
                                                  Borrowed=("Source", lambda s: s.isin(["predecessor_same_region", "predecessor_other_region", "family_region_median"]).any())).reset_index()
         g["Low"], g["High"] = (g["Units"] - np.sqrt(g["dn"])).clip(lower=0), g["Units"] + np.sqrt(g["up"])
-        g = g.merge(D["profile"][["SKU_ID", "Region", "History_Months", "Demand_Class"]], how="left", on=["SKU_ID", "Region"])
+        g = g.merge(D["profile"][["SKU_ID", "Region", "History_Months", "Demand_Class", "since_last"]], how="left", on=["SKU_ID", "Region"])
         XF = D["features"]
         shut = set(zip(XF.loc[XF["cust_event"] > 0, "Key_SKU_ID"], XF.loc[XF["cust_event"] > 0, "Key_Region"])) if len(XF) and "cust_event" in XF else set()
         width = ((g["High"] - g["Low"]) / g["Units"].clip(lower=1)).clip(upper=2)
         big = g["Units"] >= g["Units"].median()
         why = pd.Series("", index=g.index)
         why += (g["Zero_after_EOL"] > 0).map({True: "Reaches end of life in the window. ", False: ""})
+        why += (g["Silent"] | (g["since_last"].fillna(0) >= 6)).map({True: "Customer has stopped ordering. ", False: ""})
         why += g["Borrowed"].map({True: "No usable history: forecast borrowed from a predecessor or its family. ", False: ""})
         why += ((g["History_Months"].fillna(99) < 12) & ~g["Borrowed"]).map({True: "Under 12 months of history. ", False: ""})
         why += pd.Series([k in shut for k in zip(g["SKU_ID"], g["Region"])], index=g.index).map({True: "Customer shutdown planned in the window. ", False: ""})
         why += (big & (width > width[big].quantile(0.9))).map({True: "Wide range for a high-volume series. ", False: ""})
         g["Why"], g["Priority"] = why, g["Units"] * (1 + width) * (why != "").map({True: 2, False: 1})
-        g["Action"] = g["Why"].map(lambda w: "Plan run-down with the successor" if "end of life" in w else "Confirm volume with sales" if "borrowed" in w or "Under 12" in w
+        g["Action"] = g["Why"].map(lambda w: "Plan run-down with the successor" if "end of life" in w else "Ask the account manager whether the account is lost" if "stopped ordering" in w else "Confirm volume with sales" if "borrowed" in w or "Under 12" in w
                                    else "Check timing with the account manager" if "shutdown" in w else "Review cover level" if w else "None")
         c = st.columns(3)
         c[0].metric("Need a decision", f"{int((g['Why'] != '').sum()):,}")
@@ -570,9 +621,10 @@ elif SECTION == "Decisions":
                         out_of_range.append(ind.replace("_", " "))
             moved = any(shift.values())
             lvl = X["Key_Level"].to_numpy()[base["_row"]]
-            delta = (np.clip(b.predict(Xs), 0, None) - np.clip(b.predict(X.iloc[base["_row"]][b.feature_name()]), 0, None)) * lvl if moved else np.zeros(len(base))
+            factor = base["Rule_Factor"].to_numpy() if "Rule_Factor" in base else 1.0
+            delta = (np.clip(b.predict(Xs), 0, None) - np.clip(b.predict(X.iloc[base["_row"]][b.feature_name()]), 0, None)) * lvl * factor if moved else np.zeros(len(base))
             new = np.clip(base["P50_raw"].to_numpy() + delta, 0, None)
-            new = np.where(base["Source"] == "after_eol", 0.0, new)
+            new = np.where(base["Source"].isin(["after_eol", "silent_account"]), 0.0, new)
             base = base.assign(Scenario=new, Delta=new - base["P50_raw"], Delta_Value=(new - base["P50_raw"]) * base["Price"].fillna(0))
             c = st.columns(4)
             c[0].metric("Base forecast (units)", f"{base['P50_raw'].sum():,.0f}")

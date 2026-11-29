@@ -17,7 +17,7 @@
    "thousands_separator": 44,
    "sign_error": 491,
    "price_decimal_shift": 999,
-   "price_off_list": 498,
+   "price_other_currency": 498,
    "revenue_scale_error": 425,
    "dash_as_zero": 217,
    "blank_units_no_order": 450,
@@ -97,13 +97,55 @@
     "75%": 1.282,
     "max": 3.7
    },
-   "price_off_list_ratio_top": {
+   "price_other_currency_ratio_top": {
     "0.89": 498
    },
    "decimal_noise_size_quantiles": {
     "0.5": NaN,
     "0.9": NaN,
     "1.0": NaN
+   },
+   "before_after": {
+    "Rows": [
+     248248,
+     245548
+    ],
+    "Distinct region spellings": [
+     31,
+     6
+    ],
+    "Distinct channel spellings": [
+     17,
+     4
+    ],
+    "Distinct customer spellings": [
+     220,
+     12
+    ],
+    "Distinct SKU spellings": [
+     2659,
+     598
+    ],
+    "Distinct date formats": [
+     6,
+     1
+    ],
+    "Rows with blank or unreadable units": [
+     3580,
+     1287
+    ],
+    "Rows with negative units": [
+     497,
+     0
+    ],
+    "Largest single quantity": [
+     16300.0,
+     2002.0
+    ],
+    "Total units as recorded": [
+     12217326.0,
+     11724114.0
+    ]
    },
    "skus_selling_before_master_launch": {
     "BSS-018": [
@@ -197,13 +239,13 @@
   }
  },
  "anomalies": {
-  "rows": 25577,
+  "rows": 26514,
   "by_type": {
    "Data error": 10322,
    "Supply limit": 8521,
    "Demand event": 3921,
    "Unexplained": 2696,
-   "Structural change": 115,
+   "Structural change": 1052,
    "Master data conflict": 2
   },
   "by_subtype": {
@@ -213,7 +255,7 @@
     "price_decimal_shift": 999,
     "lost_row": 982,
     "region_blank_recovered": 737,
-    "price_off_list": 498,
+    "price_other_currency": 498,
     "sign_error": 491,
     "blank_units_no_order": 450,
     "revenue_scale_error": 425,
@@ -235,9 +277,11 @@
     "Wrong business unit": 1
    },
    "Structural change": {
+    "Level shift in order size": 921,
     "Permanent level change": 65,
     "Ordering cycle change": 27,
-    "Customer switch": 23
+    "Customer switch": 23,
+    "Lost account (customer stopped ordering)": 16
    },
    "Supply limit": {
     "Semiconductor allocation": 4314,
@@ -263,9 +307,9 @@
    "Kept as real demand": 1229,
    "Last month's backorder removed from this month's demand": 1034,
    "Estimated for display, not used for training": 982,
+   "Kept; order size is taken from the most recent months": 921,
    "Kept; holiday feature in the model": 594,
-   "Kept; price-rise features in the model": 389,
-   "Left unknown": 332
+   "Kept; price-rise features in the model": 389
   },
   "order_months_checked": 208064,
   "thresholds": {
@@ -696,6 +740,54 @@
        }
       }
      },
+     "croston_sba": {
+      "all": {
+       "wape": 0.5038,
+       "bias": -0.148,
+       "rows": 55871
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.504,
+        "bias": -0.1546,
+        "rows": 17676
+       },
+       "7-12": {
+        "wape": 0.5049,
+        "bias": -0.1758,
+        "rows": 17623
+       },
+       "13-19": {
+        "wape": 0.5027,
+        "bias": -0.1167,
+        "rows": 20572
+       }
+      }
+     },
+     "tsb": {
+      "all": {
+       "wape": 0.4997,
+       "bias": -0.1092,
+       "rows": 55871
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.4979,
+        "bias": -0.1161,
+        "rows": 17676
+       },
+       "7-12": {
+        "wape": 0.498,
+        "bias": -0.1383,
+        "rows": 17623
+       },
+       "13-19": {
+        "wape": 0.5028,
+        "bias": -0.0765,
+        "rows": 20572
+       }
+      }
+     },
      "model_median": {
       "all": {
        "wape": 0.3161,
@@ -873,6 +965,35 @@
       "rows": 40620
      }
     },
+    "irregular_series_only": {
+     "model_median": {
+      "wape": 0.4078,
+      "bias": -0.1329,
+      "rows": 13815
+     },
+     "cycle_baseline": {
+      "wape": 0.4369,
+      "bias": -0.0735,
+      "rows": 13815
+     },
+     "croston_sba": {
+      "wape": 1.011,
+      "bias": -0.1823,
+      "rows": 14097
+     },
+     "tsb": {
+      "wape": 1.0117,
+      "bias": -0.17,
+      "rows": 14097
+     }
+    },
+    "silent_accounts": {
+     "series": 0,
+     "rows": 0,
+     "actual_units": 0.0,
+     "model_abs_error": 0.0,
+     "zero_forecast_abs_error": 0.0
+    },
     "monthly_totals_wape": {
      "model_median": 0.1006,
      "cycle_baseline": 0.0704
@@ -926,6 +1047,54 @@
         "wape": 0.3558,
         "bias": 0.003,
         "rows": 20657
+       }
+      }
+     },
+     "croston_sba": {
+      "all": {
+       "wape": 0.4948,
+       "bias": -0.0797,
+       "rows": 56413
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.4892,
+        "bias": -0.1367,
+        "rows": 17809
+       },
+       "7-12": {
+        "wape": 0.4958,
+        "bias": -0.0768,
+        "rows": 17824
+       },
+       "13-19": {
+        "wape": 0.4991,
+        "bias": -0.0273,
+        "rows": 20780
+       }
+      }
+     },
+     "tsb": {
+      "all": {
+       "wape": 0.4959,
+       "bias": -0.0366,
+       "rows": 56413
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.4842,
+        "bias": -0.0963,
+        "rows": 17809
+       },
+       "7-12": {
+        "wape": 0.496,
+        "bias": -0.0336,
+        "rows": 17824
+       },
+       "13-19": {
+        "wape": 0.507,
+        "bias": 0.0182,
+        "rows": 20780
        }
       }
      },
@@ -1106,6 +1275,35 @@
       "rows": 41009
      }
     },
+    "irregular_series_only": {
+     "model_median": {
+      "wape": 0.3865,
+      "bias": -0.0512,
+      "rows": 13982
+     },
+     "cycle_baseline": {
+      "wape": 0.4223,
+      "bias": -0.0223,
+      "rows": 13982
+     },
+     "croston_sba": {
+      "wape": 1.0261,
+      "bias": -0.121,
+      "rows": 14020
+     },
+     "tsb": {
+      "wape": 1.0276,
+      "bias": -0.1043,
+      "rows": 14020
+     }
+    },
+    "silent_accounts": {
+     "series": 0,
+     "rows": 0,
+     "actual_units": 0.0,
+     "model_abs_error": 0.0,
+     "zero_forecast_abs_error": 0.0
+    },
     "monthly_totals_wape": {
      "model_median": 0.0484,
      "cycle_baseline": 0.0604
@@ -1160,6 +1358,54 @@
         "wape": 0.3527,
         "bias": -0.0132,
         "rows": 20935
+       }
+      }
+     },
+     "croston_sba": {
+      "all": {
+       "wape": 0.4957,
+       "bias": -0.0549,
+       "rows": 57319
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.4893,
+        "bias": -0.0495,
+        "rows": 18112
+       },
+       "7-12": {
+        "wape": 0.5027,
+        "bias": 0.0183,
+        "rows": 18093
+       },
+       "13-19": {
+        "wape": 0.4955,
+        "bias": -0.1138,
+        "rows": 21114
+       }
+      }
+     },
+     "tsb": {
+      "all": {
+       "wape": 0.4988,
+       "bias": -0.0098,
+       "rows": 57319
+      },
+      "by_horizon": {
+       "1-6": {
+        "wape": 0.4917,
+        "bias": -0.0042,
+        "rows": 18112
+       },
+       "7-12": {
+        "wape": 0.5132,
+        "bias": 0.0668,
+        "rows": 18093
+       },
+       "13-19": {
+        "wape": 0.4939,
+        "bias": -0.0715,
+        "rows": 21114
        }
       }
      },
@@ -1340,6 +1586,35 @@
       "rows": 41606
      }
     },
+    "irregular_series_only": {
+     "model_median": {
+      "wape": 0.4034,
+      "bias": 0.0508,
+      "rows": 14123
+     },
+     "cycle_baseline": {
+      "wape": 0.434,
+      "bias": 0.0717,
+      "rows": 14123
+     },
+     "croston_sba": {
+      "wape": 1.0325,
+      "bias": -0.0926,
+      "rows": 14292
+     },
+     "tsb": {
+      "wape": 1.0355,
+      "bias": -0.071,
+      "rows": 14292
+     }
+    },
+    "silent_accounts": {
+     "series": 0,
+     "rows": 0,
+     "actual_units": 0.0,
+     "model_abs_error": 0.0,
+     "zero_forecast_abs_error": 0.0
+    },
     "monthly_totals_wape": {
      "model_median": 0.0622,
      "cycle_baseline": 0.0694
@@ -1349,12 +1624,16 @@
    "average_wape": {
     "cycle_baseline": 0.3447,
     "seasonal_naive": 0.3589,
+    "croston_sba": 0.4981,
+    "tsb": 0.4981,
     "model_median": 0.3209,
     "model_mean": 0.3282
    },
    "average_bias": {
     "cycle_baseline": -0.0006,
     "seasonal_naive": -0.0166,
+    "croston_sba": -0.0942,
+    "tsb": -0.0519,
     "model_median": -0.0154,
     "model_mean": 0.0407
    },
@@ -1371,6 +1650,10 @@
      "2024-09": 0.8132,
      "2025-03": 0.8222
     }
+   },
+   "silent_account_rule": {
+    "forecast_zero": false,
+    "rule": "Forecast zero for silent series only if that beats the model on those series in every backtest that has any"
    }
   },
   "best_method_by_average_wape": "model_median",
@@ -1387,10 +1670,10 @@
     "predecessor_same_region": 117,
     "family_region_median": 19
    },
-   "total_units_19_months": 2733752,
+   "total_units_19_months": 2732098,
    "total_p10_p90": [
-    1445164,
-    4358390
+    1444652,
+    4355160
    ],
    "zero_share": 0.1008,
    "units_by_month": {
@@ -1398,16 +1681,16 @@
     "2026-12": 139865,
     "2027-01": 146053,
     "2027-02": 130110,
-    "2027-03": 149027,
-    "2027-04": 154391,
-    "2027-05": 152263,
-    "2027-06": 145342,
-    "2027-07": 144017,
-    "2027-08": 128567,
+    "2027-03": 148895,
+    "2027-04": 154275,
+    "2027-05": 152158,
+    "2027-06": 145101,
+    "2027-07": 143845,
+    "2027-08": 128386,
     "2027-09": 148534,
-    "2027-10": 153241,
-    "2027-11": 148489,
-    "2027-12": 132869,
+    "2027-10": 152946,
+    "2027-11": 148258,
+    "2027-12": 132688,
     "2028-01": 136710,
     "2028-02": 130531,
     "2028-03": 145271,
@@ -1447,7 +1730,46 @@
     "erratic": 49,
     "lumpy": 47
    },
-   "objective": "l1"
+   "objective": "l1",
+   "launch_overlap": {
+    "past_replacement_series": 21,
+    "successor_share_by_month_since_launch": {
+     "0": 0.267,
+     "1": 0.455,
+     "2": 0.565,
+     "3": 0.631
+    },
+    "combined_demand_in_overlap_vs_before": 1.087,
+    "applied": true,
+    "units_before": 3122.960366947238,
+    "units_after": 1469.204386166176
+   },
+   "silent_accounts": {
+    "series": 16,
+    "forecast_zero_applied": false,
+    "units_removed": 0.0
+   },
+   "hierarchy": {
+    "total": 2732098,
+    "by_family": {
+     "Brake & Safety Systems": 519728,
+     "Chassis & Structural": 419468,
+     "Electrical Assemblies": 276150,
+     "Hydraulic Systems": 326699,
+     "Powertrain Components": 353658,
+     "Precision Machined Parts": 425311,
+     "Thermal Management": 411084
+    },
+    "by_region": {
+     "Asia Pacific": 489467,
+     "Europe": 533661,
+     "India": 498019,
+     "Latin America": 437583,
+     "Middle East & Africa": 246917,
+     "North America": 526451
+    },
+    "adds_up": true
+   }
   },
   "macro_range": {
    "ISM_Manufacturing_PMI": [

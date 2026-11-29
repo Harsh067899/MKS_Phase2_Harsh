@@ -12,7 +12,7 @@ import pandas as pd
 
 from . import config as C
 from . import normalize as N
-from .forecast import H0, H1, fit, seasonal_naive
+from .forecast import H0, H1, croston_sba, fit, seasonal_naive, tsb
 
 HORIZON = 19
 BASE = H0 - 24                                   # first month held in the lookup arrays
@@ -164,6 +164,63 @@ def metrics(f, a, mask=None):
     return {"wape": round(float(np.abs(f[ok] - a[ok]).sum() / tot), 4), "bias": round(float((f[ok] - a[ok]).sum() / tot), 4), "rows": int(ok.sum())} if tot > 0 else None
 
 
+def silent_series(D: pd.DataFrame, origin: int) -> np.ndarray:
+    """True for a series that ordered often enough and then went quiet up to the origin."""
+    X = D.to_numpy(dtype=float)[:, D.columns.to_numpy() <= origin]
+    out = np.zeros(len(X), dtype=bool)
+    for i, row in enumerate(X):
+        r = row[~np.isnan(row)]
+        pos = np.where(r > 0)[0]
+        out[i] = len(pos) >= C.LOST_ACCOUNT["min_orders"] and len(r) - 1 - pos[-1] >= C.LOST_ACCOUNT["silent_months"]
+    return out
+
+
+def launch_overlap(out: pd.DataFrame, D: pd.DataFrame, ctx: dict, parts: list) -> dict:
+    """A successor launches a few months before its predecessor ends. In those months the two share one stream of
+    demand, so the forecast is split between them using the share successors took in past replacements."""
+    rep_of = ctx["sku"]["Replaces_SKU"]
+    pairs = {s: N.canon_sku(pd.Series([p])).iloc[0] for s, p in rep_of.items() if str(p).strip()}
+    shares, ratios, X, cols = {}, [], D.to_numpy(dtype=float), {c: j for j, c in enumerate(D.columns)}
+    row = {k: i for i, k in enumerate(D.index)}
+    for s, p in pairs.items():
+        la, eo = ctx["launch"].get(s), ctx["eol"].get(p)
+        if pd.isna(la) or pd.isna(eo) or la > H1:
+            continue
+        for reg in {r for (k, r) in D.index if k == s}:
+            if (p, reg) not in row:
+                continue
+            both, before = [], [X[row[(p, reg)], cols[m]] for m in range(int(la) - 6, int(la)) if m in cols]
+            for m in range(int(la), int(min(eo, H1)) + 1):
+                if m not in cols:
+                    continue
+                a, b = X[row[(s, reg)], cols[m]], X[row[(p, reg)], cols[m]]
+                if not np.isnan(a) and not np.isnan(b) and a + b > 0:
+                    shares.setdefault(m - int(la), []).append(a / (a + b))
+                    both.append(a + b)
+            if both and np.nanmean(before) > 0:
+                ratios.append(float(np.mean(both) / np.nanmean(before)))
+    ramp = {k: float(np.median(v)) for k, v in sorted(shares.items())}
+    info = {"past_replacement_series": len(ratios), "successor_share_by_month_since_launch": {str(k): round(v, 3) for k, v in ramp.items()},
+            "combined_demand_in_overlap_vs_before": round(float(np.median(ratios)), 3) if ratios else None, "applied": False, "units_before": 0.0, "units_after": 0.0}
+    if not ramp or not ratios or np.median(ratios) >= 1.5:
+        return info                                           # no evidence that the two share one stream: leave the forecast alone
+    num = ["P50_raw", "P10", "P90"] + parts
+    for s, p in pairs.items():
+        la, eo = ctx["launch"].get(s), ctx["eol"].get(p)
+        if pd.isna(la) or pd.isna(eo) or la <= H1:
+            continue
+        for k in range(0, int(eo) - int(la) + 1):
+            share = ramp.get(k, ramp[max(ramp)] if k > max(ramp) else 0.5)
+            new, old = (out["SKU_ID"] == s) & (out["_mi"] == la + k), (out["SKU_ID"] == p) & (out["_mi"] == la + k)
+            old &= out["Region"].isin(out.loc[new, "Region"])
+            info["units_before"] += float(out.loc[new | old, "P50_raw"].sum())
+            out.loc[new, num] = out.loc[new, num] * share
+            out.loc[old, num] = out.loc[old, num] * (1 - share)
+            info["units_after"] += float(out.loc[new | old, "P50_raw"].sum())
+    info["applied"] = True
+    return info
+
+
 def widen(lo, mid, hi, k):
     lo, hi = np.minimum(lo, mid), np.maximum(hi, mid)
     return np.clip(mid - k * (mid - lo), 0, None), mid + k * (hi - mid)
@@ -189,6 +246,8 @@ def backtest(D, meta, ctx, X, info, eval_origins, with_ranges_at: int) -> dict:
         Dm.loc[:, D.columns[D.columns > o]] = np.nan
         sn = seasonal_naive(Dm, o, np.arange(o + 1, o + HORIZON + 1)).to_numpy()
         preds["seasonal_naive"] = np.where(np.isnan(sn.ravel()), preds["cycle_baseline"], sn.ravel())
+        fut = np.arange(o + 1, o + HORIZON + 1)
+        preds["croston_sba"], preds["tsb"] = croston_sba(Dm, o, fut).to_numpy().ravel(), tsb(Dm, o, fut).to_numpy().ravel()
         for name, obj in (("model_median", "l1"), ("model_mean", "l2")):
             mdl, n = train(X[tr], info[tr], o, obj)
             res["training_rows"] = n
@@ -202,6 +261,11 @@ def backtest(D, meta, ctx, X, info, eval_origins, with_ranges_at: int) -> dict:
         res["model_median_by_region"] = {k: metrics(preds["model_median"], a, regn == k) for k in sorted(set(regn))}
         cls = P["Demand_Class"].to_numpy()[info.loc[te, "_s"].to_numpy()]
         res["model_median_by_demand_class"] = {k: metrics(preds["model_median"], a, cls == k) for k in sorted(set(cls))}
+        irregular = np.isin(cls, ["intermittent", "lumpy"])
+        res["irregular_series_only"] = {k: metrics(preds[k], a, irregular) for k in ("model_median", "cycle_baseline", "croston_sba", "tsb")}
+        quiet = silent_series(D, o)[info.loc[te, "_s"].to_numpy()] & ~np.isnan(a)
+        res["silent_accounts"] = {"series": int(silent_series(D, o).sum()), "rows": int(quiet.sum()), "actual_units": float(a[quiet].sum()),
+                                  "model_abs_error": float(np.abs(preds["model_median"][quiet] - a[quiet]).sum()), "zero_forecast_abs_error": float(a[quiet].sum())}
         tot = pd.DataFrame({"mi": info.loc[te, "_mi"].to_numpy(), "a": a, "f": preds["model_median"], "b": preds["cycle_baseline"]}).dropna().groupby("mi").sum()
         res["monthly_totals_wape"] = {"model_median": round(float((tot["f"] - tot["a"]).abs().sum() / tot["a"].sum()), 4), "cycle_baseline": round(float((tot["b"] - tot["a"]).abs().sum() / tot["a"].sum()), 4)}
         if o in eval_origins[-2:]:
@@ -220,10 +284,13 @@ def backtest(D, meta, ctx, X, info, eval_origins, with_ranges_at: int) -> dict:
     out["average_wape"] = {k: round(float(np.mean([out[o]["methods"][k]["all"]["wape"] for o in out if o[:2] == "20"])), 4) for k in names}
     out["average_bias"] = {k: round(float(np.mean([out[o]["methods"][k]["all"]["bias"] for o in out if o[:2] == "20"])), 4) for k in names}
     out["range_calibration"] = calibration
+    sa = [out[o]["silent_accounts"] for o in out if o[:2] == "20"]
+    out["silent_account_rule"] = {"forecast_zero": bool(any(x["rows"] for x in sa) and all(x["zero_forecast_abs_error"] < x["model_abs_error"] for x in sa if x["rows"])),
+                                  "rule": "Forecast zero for silent series only if that beats the model on those series in every backtest that has any"}
     return out
 
 
-def final_forecast(D, meta, ctx, X, info, test, objective: str, k: float = 1.0):
+def final_forecast(D, meta, ctx, X, info, test, objective: str, k: float = 1.0, silent_zero: bool = False):
     """Train on everything, forecast the 19 months after the last month of history, attach ranges and receipts."""
     P, Smat = origin_table(D, meta, H1)
     want = ctx["test_attrs"].index
@@ -269,10 +336,20 @@ def final_forecast(D, meta, ctx, X, info, test, objective: str, k: float = 1.0):
                                    "_mi": inf["_mi"], "Level": lvl, "Baseline": inf["Baseline"], "P50_raw": raw["P50"],
                                    "P10": widen(raw["P10"], raw["P50"], raw["P90"], k)[0], "P90": widen(raw["P10"], raw["P50"], raw["P90"], k)[1]}), rec], axis=1)
     out["Source"] = P["Source"].to_numpy()[inf["_s"]]
+    out["Rule_Factor"] = 1.0                               # 1 = the model's own number; below 1 = scaled by a business rule
+    overlap = launch_overlap(out, D, ctx, list(GROUPS) + ["Other", "Model offset", "Rule_Factor"])
     eol = out["SKU_ID"].map(ctx["eol"])
     after = eol.notna() & (out["_mi"] > eol)
     out.loc[after, ["P50_raw", "P10", "P90"]] = 0.0
     out.loc[after, "Source"] = "after_eol"
+    out.loc[after, "Rule_Factor"] = 0.0
+    quiet_keys = set(D.index[silent_series(D, H1)])
+    quiet = np.array([k in quiet_keys for k in zip(out["SKU_ID"], out["Region"])]) & ~after.to_numpy()
+    removed = float(out.loc[quiet, "P50_raw"].sum()) if silent_zero else 0.0
+    if silent_zero:
+        out.loc[quiet, ["P50_raw", "P10"]] = 0.0
+        out.loc[quiet, "Source"] = "silent_account"
+        out.loc[quiet, "Rule_Factor"] = 0.0
     out[["P50_raw", "P10", "P90"]] = out[["P50_raw", "P10", "P90"]].fillna(0.0)
     out["P50"] = np.floor(out["P50_raw"] + 0.5).astype("int64")
     t = pd.DataFrame({"SKU_ID": N.canon_sku(test["SKU_ID"]), "Region": N.canon_region(test["Region"]), "_mi": N.month_index(test["Date"])[0].astype("int64")})
@@ -287,7 +364,12 @@ def final_forecast(D, meta, ctx, X, info, test, objective: str, k: float = 1.0):
               "units_by_month": sub.groupby("Date")["Units_Sold_Forecast"].sum().to_dict(), "receipt_max_gap_units": gap,
               "share_of_movement_by_group": (imp.groupby(imp.index.map(group_of)).sum() / imp.sum()).round(4).sort_values(ascending=False).to_dict(),
               "top_features": (imp / imp.sum()).round(4).sort_values(ascending=False).head(15).to_dict(),
-              "series_by_demand_class": P["Demand_Class"].value_counts().to_dict(), "objective": objective}
+              "series_by_demand_class": P["Demand_Class"].value_counts().to_dict(), "objective": objective,
+              "launch_overlap": overlap, "silent_accounts": {"series": int(len(quiet_keys)), "forecast_zero_applied": bool(silent_zero), "units_removed": round(removed, 1)}}
+    fam = j["SKU_ID"].map(ctx["sku"]["Product_Family"])
+    checks["hierarchy"] = {"total": int(sub["Units_Sold_Forecast"].sum()), "by_family": sub.groupby(fam.to_numpy())["Units_Sold_Forecast"].sum().astype(int).to_dict(),
+                           "by_region": sub.groupby("Region")["Units_Sold_Forecast"].sum().astype(int).to_dict()}
+    checks["hierarchy"]["adds_up"] = bool(sum(checks["hierarchy"]["by_family"].values()) == sum(checks["hierarchy"]["by_region"].values()) == checks["hierarchy"]["total"])
     feats = Xf.copy()
     feats.insert(0, "Key_Level", lvl)                       # key columns are prefixed: "Region" is also a model feature
     feats.insert(0, "Key_Date", [N.mi_to_ym(v) for v in inf["_mi"]])
@@ -305,9 +387,9 @@ def run_model(ledger, D, meta, master, macro, events, event_months, test):
     print(f"  building features for {len(origins)} origins", flush=True)
     X, info = build(D, meta, ctx, origins)
     bt = backtest(D, meta, ctx, X, info, evals, evals[-1])
-    best = min(bt["average_wape"], key=bt["average_wape"].get)
+    best = min(("model_median", "model_mean"), key=bt["average_wape"].get)
     objective = "l2" if best == "model_mean" else "l1"
-    sub, fc, params, checks, artifacts = final_forecast(D, meta, ctx, X, info, test, objective, bt["range_calibration"]["widening_factor"])
+    sub, fc, params, checks, artifacts = final_forecast(D, meta, ctx, X, info, test, objective, bt["range_calibration"]["widening_factor"], bt["silent_account_rule"]["forecast_zero"])
     report = {"origins_used": [N.mi_to_ym(o) for o in origins], "feature_rows": int(len(X)), "features": list(X.columns), "backtest": bt,
               "best_method_by_average_wape": best, "model_beats_cycle_baseline": bool(min(bt["average_wape"]["model_median"], bt["average_wape"]["model_mean"]) < bt["average_wape"]["cycle_baseline"]),
               "forecast": checks}

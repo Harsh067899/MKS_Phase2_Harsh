@@ -20,18 +20,23 @@ def make(out: Path, n_sku: int = 14, seed: int = 3):
     out.mkdir(parents=True, exist_ok=True)
     months = pd.period_range("2019-01", "2026-10", freq="M")
     rows, truth, master, test, stock = [], [], [], [], []
-    rid = 0
+    rid, levels = 0, {}
     for pre, (fam, bu) in FAMS.items():
         for i in range(1, n_sku + 1):
             sku = f"{pre}-{i:03d}"
-            launch = "2014-05" if i % 7 else "2021-04"
-            eol = "2024-09" if i == 5 else ""
-            master.append([sku, fam, bu, f"Standard 25 mm Part {i}", "Standard 25", "Universal", launch, eol, "", "Discontinued" if eol else "Active"])
+            launch = "2024-07" if i == 6 else "2027-03" if i == 13 else "2014-05" if i % 7 else "2021-04"
+            eol = "2024-09" if i == 5 else "2027-05" if i == 4 else ""
+            status = "Discontinued" if i == 5 else "EOL Announced" if i == 4 else "Planned Launch" if i == 13 else "Active"
+            master.append([sku, fam, bu, f"Standard 25 mm Part {i}", "Standard 25", "Universal", launch, eol, f"{pre}-005" if i == 6 else f"{pre}-004" if i == 13 else "", status])
             price = {2019: round(rng.uniform(200, 1500), 2)}
             for y in range(2020, 2027):
                 price[y] = round(price[y - 1] * (1 + RISE[y] + rng.uniform(-.004, .004)), 2)
             for reg in list(REG)[: 4 + i % 3]:
                 cyc, lvl, pend = [1, 1, 1, 2, 3][i % 5], rng.uniform(15, 140), 0
+                if i == 5:
+                    levels[(pre, reg)] = lvl
+                if i == 6:
+                    cyc, lvl = 1, levels.get((pre, reg), lvl)                  # the successor inherits its predecessor's stream
                 phase, cust, chan = rng.integers(0, cyc), CUST[4] if reg.startswith("Middle") else CUST[i % 4], list(CHAN)[i % 4]
                 for k, m in enumerate(months):
                     ym = str(m)
@@ -39,6 +44,11 @@ def make(out: Path, n_sku: int = 14, seed: int = 3):
                         continue
                     rid += 1
                     u = int(max(1, rng.normal(lvl, lvl * .12))) if k % cyc == phase else 0
+                    if i in (5, 6) and "2024-07" <= ym <= "2024-09":               # hand-over months: one stream, shared
+                        share = {"2024-07": 0.3, "2024-08": 0.6, "2024-09": 0.9}[ym]
+                        u = int(u * (share if i == 6 else 1 - share))
+                    if i == 8 and reg == "North America" and ym >= "2024-01":
+                        u = 0                                                       # a customer who stops ordering
                     fam_tag = "none"
                     if u and rng.random() < .004:
                         u, fam_tag = u * 6, "bulk_order"
@@ -94,8 +104,8 @@ def make(out: Path, n_sku: int = 14, seed: int = 3):
                         old = dict(rec); old["Units_Sold"] = str(u + 7); old["Revenue_USD"] = round((u + 7) * p, 2) if u else 0.0
                         old["Load_Timestamp"] = rec["Load_Timestamp"]; rec["Load_Timestamp"] = rec["Load_Timestamp"][:8] + "11" + rec["Load_Timestamp"][10:]
                         rows.append(old)
-                if not eol:
-                    for m in pd.period_range("2026-11", "2028-05", freq="M"):
+                if eol != "2024-09":
+                    for m in pd.period_range(max("2026-11", launch), "2028-05", freq="M"):
                         test.append([str(m), m.year, m.month, fam, bu, sku, f"Standard 25 mm Part {i}", cust, chan, reg])
     pd.DataFrame(rows)[COLS].sample(frac=1, random_state=1).to_csv(out / "train.csv", index=False)
     pd.DataFrame(test, columns=COLS[1:11]).to_csv(out / "test.csv", index=False)

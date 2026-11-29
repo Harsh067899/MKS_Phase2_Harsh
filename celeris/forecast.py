@@ -170,3 +170,37 @@ def make_submission(ledger: pd.DataFrame, test: pd.DataFrame, master: pd.DataFra
     params = P.reset_index()
     params.attrs = {}
     return sub, params, checks
+
+
+def croston_sba(D, origin, future, alpha: float = 0.1):
+    """Croston's method with the Syntetos-Boylan correction: smoothed order size over smoothed gap between orders."""
+    X = D[[c for c in D.columns if c <= origin]].to_numpy(dtype=float)
+    out = np.full(len(X), np.nan)
+    for i, row in enumerate(X):
+        z = p = None
+        gap = 1
+        for v in row[~np.isnan(row)]:
+            if v > 0:
+                z, p = (v, gap) if z is None else (z + alpha * (v - z), p + alpha * (gap - p))
+                gap = 1
+            else:
+                gap += 1
+        if z is not None:
+            out[i] = (1 - alpha / 2) * z / p
+    return pd.DataFrame(np.repeat(out[:, None], len(future), axis=1), index=D.index, columns=future)
+
+
+def tsb(D, origin, future, alpha: float = 0.1, beta: float = 0.1):
+    """Teunter-Syntetos-Babai: smoothed chance of an order each month times smoothed order size."""
+    X = D[[c for c in D.columns if c <= origin]].to_numpy(dtype=float)
+    out = np.full(len(X), np.nan)
+    for i, row in enumerate(X):
+        z = b = None
+        for v in row[~np.isnan(row)]:
+            hit = float(v > 0)
+            b = hit if b is None else b + beta * (hit - b)
+            if v > 0:
+                z = v if z is None else z + alpha * (v - z)
+        if z is not None:
+            out[i] = b * z
+    return pd.DataFrame(np.repeat(out[:, None], len(future), axis=1), index=D.index, columns=future)

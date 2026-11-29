@@ -1,0 +1,3979 @@
+{
+ "files": {
+  "train": {
+   "path": "train.csv",
+   "bytes": 48834690,
+   "rows": 248248,
+   "columns": [
+    "Record_ID",
+    "Date",
+    "Year",
+    "Month",
+    "Product_Family",
+    "Business_Unit",
+    "SKU_ID",
+    "SKU_Description",
+    "Customer_Name",
+    "Sales_Channel",
+    "Region",
+    "Units_Sold",
+    "Unit_Price_USD",
+    "Revenue_USD",
+    "Load_Timestamp"
+   ],
+   "blank_cells": {
+    "Product_Family": 1252,
+    "SKU_Description": 996,
+    "Region": 745,
+    "Units_Sold": 3362,
+    "Revenue_USD": 383
+   },
+   "padded_cells": {
+    "SKU_ID": 749,
+    "Sales_Channel": 161,
+    "Region": 1315
+   },
+   "exact_duplicate_rows": 2946
+  },
+  "test": {
+   "path": "test.csv",
+   "bytes": 8619404,
+   "rows": 58219,
+   "columns": [
+    "Date",
+    "Year",
+    "Month",
+    "Product_Family",
+    "Business_Unit",
+    "SKU_ID",
+    "SKU_Description",
+    "Customer_Name",
+    "Sales_Channel",
+    "Region"
+   ],
+   "blank_cells": {},
+   "padded_cells": {},
+   "exact_duplicate_rows": 0
+  },
+  "macro": {
+   "path": "macro_indicators.csv",
+   "bytes": 6709,
+   "rows": 114,
+   "columns": [
+    "Date",
+    "Year",
+    "Month",
+    "ISM_Manufacturing_PMI",
+    "Auto_Production_YoY_Pct",
+    "Vehicle_Inventory_Days",
+    "Raw_Material_Cost_Index",
+    "New_Vehicle_Orders_Index",
+    "Industrial_Util_Rate_Pct",
+    "Fuel_Price_Index",
+    "EV_Adoption_Index"
+   ],
+   "blank_cells": {
+    "Vehicle_Inventory_Days": 1,
+    "New_Vehicle_Orders_Index": 1,
+    "Industrial_Util_Rate_Pct": 1,
+    "Fuel_Price_Index": 1,
+    "EV_Adoption_Index": 1
+   },
+   "padded_cells": {},
+   "exact_duplicate_rows": 0
+  },
+  "master": {
+   "path": "sku_master.csv",
+   "bytes": 76253,
+   "rows": 601,
+   "columns": [
+    "SKU_ID",
+    "Product_Family",
+    "Business_Unit",
+    "SKU_Description",
+    "Size_Class",
+    "Powertrain_Application",
+    "Launch_Date",
+    "EOL_Date",
+    "Replaces_SKU",
+    "Lifecycle_Status"
+   ],
+   "blank_cells": {
+    "EOL_Date": 592,
+    "Replaces_SKU": 592
+   },
+   "padded_cells": {},
+   "exact_duplicate_rows": 0
+  },
+  "events": {
+   "path": "events_calendar.csv",
+   "bytes": 6406,
+   "rows": 68,
+   "columns": [
+    "Event_ID",
+    "Start_Date",
+    "End_Date",
+    "Scope_Type",
+    "Scope_Value",
+    "Event_Type",
+    "Description"
+   ],
+   "blank_cells": {
+    "End_Date": 1
+   },
+   "padded_cells": {},
+   "exact_duplicate_rows": 0
+  },
+  "stockouts": {
+   "path": "inventory_stockouts.csv",
+   "bytes": 419781,
+   "rows": 5830,
+   "columns": [
+    "Date",
+    "SKU_ID",
+    "Region",
+    "Requested_Units",
+    "Carried_In_Units",
+    "Shipped_Units",
+    "Backordered_Units",
+    "Lost_Units",
+    "Fill_Rate_Pct",
+    "Stockout_Days",
+    "Reason"
+   ],
+   "blank_cells": {},
+   "padded_cells": {},
+   "exact_duplicate_rows": 0
+  },
+  "sample": {
+   "path": "sample_submission.csv",
+   "bytes": 210,
+   "rows": 5,
+   "columns": [
+    "Date",
+    "SKU_ID",
+    "Region",
+    "Units_Sold_Forecast"
+   ],
+   "blank_cells": {},
+   "padded_cells": {},
+   "exact_duplicate_rows": 0
+  }
+ },
+ "test": {
+  "structure": {
+   "date_formats": {
+    "YYYY-MM": {
+     "rows": 58219,
+     "examples": [
+      "2026-11",
+      "2026-12",
+      "2027-01"
+     ]
+    }
+   },
+   "date_range": [
+    "2026-11",
+    "2028-05"
+   ],
+   "distinct_date_sku_region": 58219,
+   "keys_with_more_than_one_row": 0,
+   "rows_per_month": {
+    "2026-11": 3058,
+    "2026-12": 3058,
+    "2027-01": 3058,
+    "2027-02": 3058,
+    "2027-03": 3061,
+    "2027-04": 3061,
+    "2027-05": 3061,
+    "2027-06": 3065,
+    "2027-07": 3065,
+    "2027-08": 3065,
+    "2027-09": 3065,
+    "2027-10": 3068,
+    "2027-11": 3068,
+    "2027-12": 3068,
+    "2028-01": 3068,
+    "2028-02": 3068,
+    "2028-03": 3068,
+    "2028-04": 3068,
+    "2028-05": 3068
+   },
+   "skus": 595,
+   "raw_sku_pattern_fail": 0,
+   "rows_by_region": {
+    "Middle East & Africa": 9831,
+    "India": 9816,
+    "Europe": 9755,
+    "Asia Pacific": 9705,
+    "Latin America": 9668,
+    "North America": 9444
+   },
+   "rows_by_channel": {
+    "Direct OEM": 21627,
+    "Tier-1 Distributor": 18507,
+    "Aftermarket": 9421,
+    "Export": 8664
+   }
+  },
+  "labels": {
+   "Product_Family": {
+    "distinct_raw": 7,
+    "distinct_after_trim_and_case": 7,
+    "values": {
+     "Hydraulic Systems": 8873,
+     "Chassis & Structural": 8531,
+     "Precision Machined Parts": 8370,
+     "Electrical Assemblies": 8341,
+     "Powertrain Components": 8253,
+     "Brake & Safety Systems": 8132,
+     "Thermal Management": 7719
+    },
+    "case_or_space_variants": {}
+   },
+   "Business_Unit": {
+    "distinct_raw": 5,
+    "distinct_after_trim_and_case": 5,
+    "values": {
+     "Advanced Manufacturing": 16901,
+     "Fluid Control Group": 16592,
+     "Electronics & Controls": 8341,
+     "Power & Drive Systems": 8253,
+     "Safety & Compliance": 8132
+    },
+    "case_or_space_variants": {}
+   },
+   "Sales_Channel": {
+    "distinct_raw": 4,
+    "distinct_after_trim_and_case": 4,
+    "values": {
+     "Direct OEM": 21627,
+     "Tier-1 Distributor": 18507,
+     "Aftermarket": 9421,
+     "Export": 8664
+    },
+    "case_or_space_variants": {}
+   },
+   "Region": {
+    "distinct_raw": 6,
+    "distinct_after_trim_and_case": 6,
+    "values": {
+     "Middle East & Africa": 9831,
+     "India": 9816,
+     "Europe": 9755,
+     "Asia Pacific": 9705,
+     "Latin America": 9668,
+     "North America": 9444
+    },
+    "case_or_space_variants": {}
+   },
+   "Customer_Name": {
+    "distinct_raw": 12,
+    "distinct_after_trim_and_case": 12,
+    "values": {
+     "Vantara Auto": 5986,
+     "Helios Auto Parts": 5871,
+     "Orion Driveline": 5548,
+     "Quantum Drive Systems": 5472,
+     "Meridian Assembly": 5396,
+     "Apex Tier One": 5259,
+     "Solaris Automotive": 5184,
+     "Nexon Motor Group": 4865,
+     "Crestline Manufacturing": 4807,
+     "Atlas Mideast Components": 3416,
+     "Falcon Gulf Motors": 3268,
+     "Kestrel Mobility": 3147
+    },
+    "case_or_space_variants": {}
+   }
+  }
+ },
+ "train": {
+  "record_id": {
+   "blank_ids": 0,
+   "distinct_ids": 244566,
+   "ids_repeated": 3682,
+   "rows_in_repeated_ids": 7364,
+   "max_repeats": 2,
+   "pattern_counts": {
+    "CEL-9999999": 248248
+   },
+   "repeats_where_units_differ": 732,
+   "repeats_where_timestamp_differs": 736,
+   "repeats_where_date_sku_region_differ": 0,
+   "repeats_fully_identical_rows": 2946,
+   "examples": [
+    {
+     "Record_ID": "CEL-0209047",
+     "Date": "2023-11",
+     "Year": "2023",
+     "Month": "11",
+     "Product_Family": "Powertrain Components",
+     "Business_Unit": "Power & Drive Systems",
+     "SKU_ID": "PTC-076",
+     "SKU_Description": "Large 45 mm Turbocharger Bearing Housing",
+     "Customer_Name": "Nexon Motor Group",
+     "Sales_Channel": "Direct OEM",
+     "Region": "Asia Pacific",
+     "Units_Sold": "30",
+     "Unit_Price_USD": "1090.24",
+     "Revenue_USD": "32707.2",
+     "Load_Timestamp": "2023-12-03 01:53:09"
+    },
+    {
+     "Record_ID": "CEL-0209047",
+     "Date": "2023-11",
+     "Year": "2023",
+     "Month": "11",
+     "Product_Family": "Powertrain Components",
+     "Business_Unit": "Power & Drive Systems",
+     "SKU_ID": "PTC-076",
+     "SKU_Description": "Large 45 mm Turbocharger Bearing Housing",
+     "Customer_Name": "Nexon Motor Group",
+     "Sales_Channel": "Direct OEM",
+     "Region": "Asia Pacific",
+     "Units_Sold": "30",
+     "Unit_Price_USD": "1090.24",
+     "Revenue_USD": "32707.2",
+     "Load_Timestamp": "2023-12-03 01:53:09"
+    },
+    {
+     "Record_ID": "CEL-0096004",
+     "Date": "2026-02",
+     "Year": "2026",
+     "Month": "2",
+     "Product_Family": "Electrical Assemblies",
+     "Business_Unit": "Electronics & Controls",
+     "SKU_ID": "ELA-067",
+     "SKU_Description": "Large 45 mm Inverter Gate Driver",
+     "Customer_Name": "Orion Driveline",
+     "Sales_Channel": "Direct OEM",
+     "Region": "Europe",
+     "Units_Sold": "59",
+     "Unit_Price_USD": "1627.02",
+     "Revenue_USD": "95994.18",
+     "Load_Timestamp": "2026-03-03 02:31:11"
+    },
+    {
+     "Record_ID": "CEL-0096004",
+     "Date": "2026-02",
+     "Year": "2026",
+     "Month": "2",
+     "Product_Family": "Electrical Assemblies",
+     "Business_Unit": "Electronics & Controls",
+     "SKU_ID": "ELA-067",
+     "SKU_Description": "Large 45 mm Inverter Gate Driver",
+     "Customer_Name": "Orion Driveline",
+     "Sales_Channel": "Direct OEM",
+     "Region": "Europe",
+     "Units_Sold": "73",
+     "Unit_Price_USD": "1627.02",
+     "Revenue_USD": "118772.46",
+     "Load_Timestamp": "2026-03-16 02:31:11"
+    }
+   ]
+  },
+  "dates": {
+   "formats": {
+    "YYYY-MM": {
+     "rows": 238281,
+     "examples": [
+      "2019-01",
+      "2019-02",
+      "2019-03"
+     ]
+    },
+    "Mon-YY": {
+     "rows": 3348,
+     "examples": [
+      "Jan 2019",
+      "Jan-2019",
+      "Feb-2019"
+     ]
+    },
+    "YYYY/MM": {
+     "rows": 1703,
+     "examples": [
+      "2019/01",
+      "2019/02",
+      "2019/03"
+     ]
+    },
+    "YYYY-MM-DD": {
+     "rows": 1672,
+     "examples": [
+      "2019-01-01",
+      "2019-02-01",
+      "2019-03-01"
+     ]
+    },
+    "MM/YYYY": {
+     "rows": 1623,
+     "examples": [
+      "01/2019",
+      "02/2019",
+      "03/2019"
+     ]
+    },
+    "MM-YYYY": {
+     "rows": 1621,
+     "examples": [
+      "01-2019",
+      "02-2019",
+      "03-2019"
+     ]
+    }
+   },
+   "unparsed_rows": 0,
+   "year_disagrees_with_date": 30,
+   "month_disagrees_with_date": 246,
+   "year_values": {
+    "2025": 36809,
+    "2024": 36054,
+    "2023": 34861,
+    "2022": 33588,
+    "2026": 30798,
+    "2021": 26776,
+    "2020": 25105,
+    "2019": 24257
+   },
+   "month_values": {
+    "10": 21348,
+    "9": 21325,
+    "8": 21255,
+    "7": 21249,
+    "6": 21153,
+    "5": 21098,
+    "4": 21091,
+    "3": 21029,
+    "2": 21018,
+    "1": 20961,
+    "12": 18425,
+    "11": 18296
+   },
+   "date_range": [
+    "2019-01",
+    "2062-10"
+   ],
+   "rows_outside_2019_01_to_2026_10": 30,
+   "disagreement_examples": [
+    {
+     "Date": "2019-01",
+     "Year": "2019",
+     "Month": "2"
+    },
+    {
+     "Date": "2019-01",
+     "Year": "2019",
+     "Month": "2"
+    },
+    {
+     "Date": "2019-02",
+     "Year": "2019",
+     "Month": "3"
+    },
+    {
+     "Date": "2019-02",
+     "Year": "2019",
+     "Month": "3"
+    },
+    {
+     "Date": "2019-02",
+     "Year": "2019",
+     "Month": "3"
+    }
+   ]
+  },
+  "labels": {
+   "Product_Family": {
+    "distinct_raw": 8,
+    "distinct_after_trim_and_case": 8,
+    "values": {
+     "Hydraulic Systems": 37953,
+     "Powertrain Components": 36174,
+     "Precision Machined Parts": 36162,
+     "Chassis & Structural": 35454,
+     "Brake & Safety Systems": 35045,
+     "Electrical Assemblies": 33531,
+     "Thermal Management": 32677,
+     "": 1252
+    },
+    "case_or_space_variants": {}
+   },
+   "Business_Unit": {
+    "distinct_raw": 5,
+    "distinct_after_trim_and_case": 5,
+    "values": {
+     "Advanced Manufacturing": 71981,
+     "Fluid Control Group": 70987,
+     "Power & Drive Systems": 36360,
+     "Safety & Compliance": 35225,
+     "Electronics & Controls": 33695
+    },
+    "case_or_space_variants": {}
+   },
+   "Sales_Channel": {
+    "distinct_raw": 17,
+    "distinct_after_trim_and_case": 9,
+    "values": {
+     "Direct OEM": 94492,
+     "Tier-1 Distributor": 77693,
+     "Aftermarket": 40907,
+     "Export": 31411,
+     "tier-1 distributor": 413,
+     "Tier 1 Distributor": 412,
+     "T1 Distributor": 403,
+     "Direct-OEM": 373,
+     "OEM Direct": 370,
+     "direct oem": 353,
+     "DIRECT OEM": 333,
+     "After-market": 226,
+     "AfterMarket": 189,
+     "aftermarket": 183,
+     "export": 170,
+     "Export ": 161,
+     "EXPORT": 159
+    },
+    "case_or_space_variants": {
+     "aftermarket": [
+      "AfterMarket",
+      "Aftermarket",
+      "aftermarket"
+     ],
+     "direct oem": [
+      "DIRECT OEM",
+      "Direct OEM",
+      "direct oem"
+     ],
+     "export": [
+      "EXPORT",
+      "Export",
+      "Export ",
+      "export"
+     ],
+     "tier-1 distributor": [
+      "Tier-1 Distributor",
+      "tier-1 distributor"
+     ]
+    }
+   },
+   "Region": {
+    "distinct_raw": 31,
+    "distinct_after_trim_and_case": 17,
+    "values": {
+     "India": 43070,
+     "Asia Pacific": 42887,
+     "Europe": 42859,
+     "Latin America": 42748,
+     "North America": 41413,
+     "Middle East & Africa": 28327,
+     "": 745,
+     "India ": 369,
+     "INDIA": 362,
+     "india": 352,
+     "APAC": 324,
+     "EU": 310,
+     "Europe ": 301,
+     "EUROPE": 291,
+     "Latin america": 281,
+     "Asia Pacific ": 279,
+     "LATAM": 273,
+     "LatAm": 262,
+     "asia pacific": 259,
+     "Asia-Pacific": 257,
+     "europe": 256,
+     "Latin-America": 247,
+     "NORTH AMERICA": 236,
+     "North America ": 220,
+     "N. America": 218,
+     "north america": 207,
+     "NA": 207,
+     "Middle East and Africa": 188,
+     "ME&A": 180,
+     "MEA": 174,
+     "Middle East & Africa ": 146
+    },
+    "case_or_space_variants": {
+     "asia pacific": [
+      "Asia Pacific",
+      "Asia Pacific ",
+      "asia pacific"
+     ],
+     "europe": [
+      "EUROPE",
+      "Europe",
+      "Europe ",
+      "europe"
+     ],
+     "india": [
+      "INDIA",
+      "India",
+      "India ",
+      "india"
+     ],
+     "latam": [
+      "LATAM",
+      "LatAm"
+     ],
+     "latin america": [
+      "Latin America",
+      "Latin america"
+     ],
+     "middle east & africa": [
+      "Middle East & Africa",
+      "Middle East & Africa "
+     ],
+     "north america": [
+      "NORTH AMERICA",
+      "North America",
+      "North America ",
+      "north america"
+     ]
+    }
+   },
+   "Customer_Name": {
+    "distinct_raw": 220,
+    "distinct_after_trim_and_case": 196,
+    "values": {
+     "Vantara Auto": 26756,
+     "Helios Auto Parts": 26282,
+     "Orion Driveline": 25282,
+     "Quantum Drive Systems": 24383,
+     "Meridian Assembly": 24055,
+     "Apex Tier One": 23581,
+     "Solaris Automotive": 23274,
+     "Nexon Motor Group": 21718,
+     "Crestline Manufacturing": 21627,
+     "Atlas Mideast Components": 9990,
+     "Falcon Gulf Motors": 9601,
+     "Kestrel Mobility": 9209,
+     "Vantara Auto Inc.": 74,
+     "Apex Tier One Inc.": 73,
+     "Quantum  Drive Systems": 69,
+     "HELIOS AUTO PARTS": 69,
+     "Nexon Motor Group Inc.": 69,
+     "Helios Auto Parts Inc.": 68,
+     "Helios  Auto Parts": 67,
+     "Meridian Assembly Inc.": 67,
+     "Apex  Tier One": 67,
+     "Quantum Drive Systems Inc.": 65,
+     "Vantara  Auto": 65,
+     "Orion  Driveline": 64,
+     "MERIDIAN ASSEMBLY": 63,
+     "VANTARA AUTO": 63,
+     "ORION DRIVELINE": 62,
+     "CRESTLINE MANUFACTURING": 60,
+     "SOLARIS AUTOMOTIVE": 59,
+     "Meridian  Assembly": 57,
+     "NEXON MOTOR GROUP": 56,
+     "Crestline  Manufacturing": 55,
+     "Solaris Automotive Inc.": 54,
+     "Nexon  Motor Group": 53,
+     "APEX TIER ONE": 51,
+     "Solaris  Automotive": 51,
+     "Orion Driveline Inc.": 49,
+     "Crestline Manufacturing Inc.": 48,
+     "QUANTUM DRIVE SYSTEMS": 48,
+     "Falcon  Gulf Motors": 30,
+     "Atlas  Mideast Components": 29,
+     "FALCON GULF MOTORS": 28,
+     "KESTREL MOBILITY": 27,
+     "Atlas Mideast Components Inc.": 24,
+     "ATLAS MIDEAST COMPONENTS": 23,
+     "Kestrel  Mobility": 22,
+     "Falcon Gulf Motors Inc.": 22,
+     "Kestrel Mobility Inc.": 18,
+     "Orion Drveline": 10,
+     "Solaris Autmotive": 10,
+     "Slaris Automotive": 10,
+     "Vanara Auto": 9,
+     "Apex Tier Oe": 9,
+     "Vantara Auo": 9,
+     "Aex Tier One": 9,
+     "Vntara Auto": 8,
+     "Vatara Auto": 8,
+     "Ape Tier One": 8,
+     "Helis Auto Parts": 8,
+     "Vantaa Auto": 8,
+     "Vantra Auto": 8,
+     "Quantum Drive Sysems": 8,
+     "Quantum Drve Systems": 7,
+     "Mridian Assembly": 7,
+     "HeliosAuto Parts": 7,
+     "Solaris Automotve": 7,
+     "VantaraAuto": 7,
+     "Meridan Assembly": 6,
+     "Apx Tier One": 6,
+     "Helios Auto Pats": 6,
+     "Solars Automotive": 6,
+     "Meridia Assembly": 6,
+     "Nexon Motor Goup": 6,
+     "Nexon MotorGroup": 6,
+     "Oron Driveline": 6,
+     "Orion Driveine": 6,
+     "Meridian Asembly": 6,
+     "Orion Diveline": 6,
+     "Nexon Motor roup": 6,
+     "Crestlie Manufacturing": 6
+    },
+    "case_or_space_variants": {
+     "apex tier one": [
+      "APEX TIER ONE",
+      "Apex  Tier One",
+      "Apex Tier One"
+     ],
+     "atlas mideast components": [
+      "ATLAS MIDEAST COMPONENTS",
+      "Atlas  Mideast Components",
+      "Atlas Mideast Components"
+     ],
+     "crestline manufacturing": [
+      "CRESTLINE MANUFACTURING",
+      "Crestline  Manufacturing",
+      "Crestline Manufacturing"
+     ],
+     "falcon gulf motors": [
+      "FALCON GULF MOTORS",
+      "Falcon  Gulf Motors",
+      "Falcon Gulf Motors"
+     ],
+     "helios auto parts": [
+      "HELIOS AUTO PARTS",
+      "Helios  Auto Parts",
+      "Helios Auto Parts"
+     ],
+     "kestrel mobility": [
+      "KESTREL MOBILITY",
+      "Kestrel  Mobility",
+      "Kestrel Mobility"
+     ],
+     "meridian assembly": [
+      "MERIDIAN ASSEMBLY",
+      "Meridian  Assembly",
+      "Meridian Assembly"
+     ],
+     "nexon motor group": [
+      "NEXON MOTOR GROUP",
+      "Nexon  Motor Group",
+      "Nexon Motor Group"
+     ],
+     "orion driveline": [
+      "ORION DRIVELINE",
+      "Orion  Driveline",
+      "Orion Driveline"
+     ],
+     "quantum drive systems": [
+      "QUANTUM DRIVE SYSTEMS",
+      "Quantum  Drive Systems",
+      "Quantum Drive Systems"
+     ],
+     "solaris automotive": [
+      "SOLARIS AUTOMOTIVE",
+      "Solaris  Automotive",
+      "Solaris Automotive"
+     ],
+     "vantara auto": [
+      "VANTARA AUTO",
+      "Vantara  Auto",
+      "Vantara Auto"
+     ]
+    }
+   }
+  },
+  "sku": {
+   "distinct_raw": 2659,
+   "distinct_normalised": 1012,
+   "rows_not_matching_AAA-999": 3741,
+   "bad_pattern_examples": {
+    "thm-007": 8,
+    "BSS032": 7,
+    "CSS-31": 6,
+    "PMP085": 6,
+    " BSS-002": 6,
+    " CSS-003": 6,
+    "PMP_001": 6,
+    "css-007": 6,
+    "PMP_023": 6,
+    " PTC-017": 6,
+    "HYD-24": 5,
+    "ptc-014": 5,
+    "css-003": 5,
+    "PTC-77": 5,
+    "BSS056": 5
+   },
+   "still_bad_after_normalising": {
+    "CSS-31": 6,
+    "THM-43": 5,
+    "HYD-24": 5,
+    "BSS-48": 5,
+    "PTC-77": 5,
+    "PMP-77": 5,
+    "ELA-24": 5,
+    "PMP-13": 5,
+    "PMP-87": 4,
+    "HYD-78": 4
+   },
+   "skus_per_prefix": {
+    "PMP": 152,
+    "CSS": 150,
+    "HYD": 148,
+    "PTC": 147,
+    "BSS": 146,
+    "ELA": 142,
+    "THM": 127
+   },
+   "skus_with_more_than_one_description": 464,
+   "description_examples_first_last_rows": {
+    "BSS-002": {
+     "": [
+      "2022-06",
+      "2023-04",
+      2
+     ],
+     "Compact 12 mm ABS Actuator Module": [
+      "2019-01",
+      "2026-10",
+      530
+     ]
+    },
+    "BSS-003": {
+     "": [
+      "2024-11",
+      "2026-03",
+      2
+     ],
+     "Standard 25 mm Brake Pad Set": [
+      "2019-01",
+      "2026-10",
+      534
+     ]
+    },
+    "BSS-004": {
+     "": [
+      "2020-07",
+      "2022-11",
+      5
+     ],
+     "Large 45 mm Electronic Stability Sensor": [
+      "2019-01",
+      "2026-10",
+      521
+     ]
+    },
+    "BSS-005": {
+     "": [
+      "2020-09",
+      "2026-10",
+      4
+     ],
+     "Heavy-Duty 70 mm Parking Brake Actuator": [
+      "2019-01",
+      "2062-09",
+      526
+     ]
+    }
+   },
+   "skus_with_more_than_one_family_label": 505
+  },
+  "values": {
+   "Units_Sold": {
+    "blank": 3362,
+    "non_numeric": 218,
+    "non_numeric_examples": {
+     "-": 218
+    },
+    "contains_comma": 44,
+    "negative": 497,
+    "zero": 35805,
+    "non_integer": 3580,
+    "positive_quantiles": {
+     "p01": 4.0,
+     "p50": 43.0,
+     "p90": 110.0,
+     "p99": 278.0,
+     "p999": 686.2700000000186,
+     "max": 16300.0
+    }
+   },
+   "Unit_Price_USD": {
+    "blank": 0,
+    "non_numeric": 0,
+    "non_numeric_examples": {},
+    "contains_comma": 0,
+    "negative": 0,
+    "zero": 36777,
+    "non_integer": null,
+    "positive_quantiles": {
+     "p01": 189.14,
+     "p50": 710.11,
+     "p90": 1499.97,
+     "p99": 3202.43,
+     "p999": 88168.13000001176,
+     "max": 646712.0
+    }
+   },
+   "Revenue_USD": {
+    "blank": 383,
+    "non_numeric": 0,
+    "non_numeric_examples": {},
+    "contains_comma": 0,
+    "negative": 497,
+    "zero": 36729,
+    "non_integer": null,
+    "positive_quantiles": {
+     "p01": 2619.6688000000004,
+     "p50": 29875.32,
+     "p90": 85103.53200000002,
+     "p99": 205780.58779999995,
+     "p999": 504795.8203200106,
+     "max": 3337436.9
+    }
+   },
+   "units | price | revenue state": {
+    "pos | pos | pos": 208067,
+    "0 | 0 | 0": 35805,
+    "blank | pos | pos": 2572,
+    "neg | pos | neg": 497,
+    "blank | 0 | 0": 407,
+    "blank | pos | blank": 335,
+    "pos | 0 | 0": 299,
+    "bad | 0 | 0": 218,
+    "blank | 0 | blank": 48
+   }
+  },
+  "units_x_price_vs_revenue": {
+   "rows_checked": 208067,
+   "rows_reconciling_within_half_pct": 206432,
+   "rows_not_reconciling": 1635,
+   "ratio_revenue_over_units_x_price (top values)": {
+    "0.01": 696,
+    "10.0": 437,
+    "0.1": 295,
+    "1.01": 15,
+    "1.02": 13,
+    "1.04": 6,
+    "0.991": 5,
+    "1.07": 4,
+    "0.987": 4,
+    "1.12": 3,
+    "0.992": 3,
+    "1.05": 3,
+    "2.18": 3,
+    "0.985": 3,
+    "0.975": 3,
+    "1.1": 3,
+    "0.835": 3,
+    "1.26": 3,
+    "1.03": 3,
+    "0.847": 2,
+    "0.217": 2,
+    "0.898": 2,
+    "1.13": 2,
+    "1.09": 2,
+    "1.08": 2
+   },
+   "not_reconciling_by_year": {
+    "2025": 254,
+    "2024": 248,
+    "2023": 244,
+    "2022": 211,
+    "2021": 182,
+    "2026": 181,
+    "2020": 170,
+    "2019": 145
+   },
+   "not_reconciling_by_region": {
+    "Europe": 299,
+    "India": 287,
+    "Latin America": 282,
+    "Asia Pacific": 277,
+    "North America": 257,
+    "Middle East & Africa": 186,
+    "EU": 6,
+    "india": 5,
+    "": 5,
+    "APAC": 4,
+    "LATAM": 3,
+    "asia pacific": 2
+   },
+   "blank_units_with_price_and_revenue": 2572,
+   "of_which_revenue_over_price_is_whole_number": 2572,
+   "blank_revenue_with_units_and_price": 0,
+   "blank_price_with_units_and_revenue": 0
+  },
+  "price_rule": {
+   "rows_checked": 208067,
+   "rows_at_sku_year_modal_price": 193449,
+   "rows_off_modal_price": 14618,
+   "sku_years": 4971,
+   "sku_years_with_under_80pct_at_mode": 538,
+   "price_over_modal_price (top values)": {
+    "1.06": 6667,
+    "0.943": 6447,
+    "100.0": 561,
+    "0.84": 414,
+    "10.0": 389,
+    "0.89": 82,
+    "94.3": 29,
+    "106.0": 28,
+    "1.19": 1
+   },
+   "off_price_by_region": {
+    "India": 2682,
+    "Europe": 2365,
+    "Asia Pacific": 2323,
+    "Latin America": 2303,
+    "Middle East & Africa": 2257,
+    "North America": 2257,
+    "": 40,
+    "INDIA": 29,
+    "India ": 28,
+    "india": 22,
+    "Europe ": 21,
+    "APAC": 20
+   },
+   "off_price_by_month": {
+    "2022-05": 1203,
+    "2022-03": 1194,
+    "2022-04": 1184,
+    "2022-02": 1179,
+    "2022-10": 1174,
+    "2022-09": 1171,
+    "2022-11": 1142,
+    "2022-06": 1119,
+    "2022-01": 1107,
+    "2022-07": 1098,
+    "2022-08": 1077,
+    "2022-12": 1053
+   },
+   "yoy_modal_price_change_pct": {
+    "2020": {
+     "median": 2.02,
+     "p10": 1.26,
+     "p90": 2.74,
+     "skus": 470
+    },
+    "2021": {
+     "median": 2.48,
+     "p10": 1.76,
+     "p90": 3.28,
+     "skus": 504
+    },
+    "2022": {
+     "median": 9.99,
+     "p10": 4.5,
+     "p90": 11.86,
+     "skus": 532
+    },
+    "2023": {
+     "median": 3.8,
+     "p10": 2.35,
+     "p90": 9.61,
+     "skus": 560
+    },
+    "2024": {
+     "median": 4.49,
+     "p10": 3.72,
+     "p90": 5.24,
+     "skus": 579
+    },
+    "2025": {
+     "median": 3.71,
+     "p10": 2.96,
+     "p90": 4.52,
+     "skus": 594
+    },
+    "2026": {
+     "median": 3.75,
+     "p10": 2.98,
+     "p90": 4.54,
+     "skus": 597
+    },
+    "2062": {
+     "median": 0.0,
+     "p10": 0.0,
+     "p90": 0.0,
+     "skus": 24
+    }
+   },
+   "sku_years_with_single_price": 3881
+  },
+  "load_timestamp": {
+   "timestamp_formats": {
+    "9999-99-99 99:99:99": 248248
+   },
+   "unparsed_timestamps": 0,
+   "load_month_minus_delivery_month": {
+    "1": 248218,
+    "-431": 30
+   },
+   "rows_loaded_3_or_more_months_late": 0,
+   "late_rows_by_load_month": {}
+  },
+  "date_sku_region_key": {
+   "rows_after_record_id_dedupe": 244566,
+   "rows_with_unusable_date": 0,
+   "distinct_date_sku_region": 244563,
+   "keys_with_more_than_one_row": 3,
+   "rows_in_those_keys": 6,
+   "of_which_units_all_equal": 0,
+   "of_which_customer_differs": 3,
+   "of_which_channel_differs": 0,
+   "of_which_raw_region_or_sku_text_differs": 0,
+   "of_which_raw_date_text_differs": 1,
+   "examples": [
+    {
+     "Record_ID": "CEL-0082521",
+     "Date": "09/2022",
+     "Year": "2022",
+     "Month": "9",
+     "Product_Family": "Electrical Assemblies",
+     "Business_Unit": "Electronics & Controls",
+     "SKU_ID": "ELA-032",
+     "SKU_Description": "Standard 25 mm Position Sensor Assembly",
+     "Customer_Name": "Meridian Assembly",
+     "Sales_Channel": "Tier-1 Distributor",
+     "Region": "",
+     "Units_Sold": "40",
+     "Unit_Price_USD": "793.35",
+     "Revenue_USD": "31734.0",
+     "Load_Timestamp": "2022-10-02 05:35:54"
+    },
+    {
+     "Record_ID": "CEL-0082615",
+     "Date": "2022-09",
+     "Year": "2022",
+     "Month": "9",
+     "Product_Family": "Electrical Assemblies",
+     "Business_Unit": "Electronics & Controls",
+     "SKU_ID": "ELA-032",
+     "SKU_Description": "Standard 25 mm Position Sensor Assembly",
+     "Customer_Name": "Vantara Auto",
+     "Sales_Channel": "Tier-1 Distributor",
+     "Region": "",
+     "Units_Sold": "43",
+     "Unit_Price_USD": "793.35",
+     "Revenue_USD": "34114.05",
+     "Load_Timestamp": "2022-10-02 03:40:35"
+    },
+    {
+     "Record_ID": "CEL-0224038",
+     "Date": "2023-03",
+     "Year": "2023",
+     "Month": "3",
+     "Product_Family": "Thermal Management",
+     "Business_Unit": "Fluid Control Group",
+     "SKU_ID": "THM-028",
+     "SKU_Description": "Standard 25 mm Thermal Bypass Valve",
+     "Customer_Name": "Nexon Motor Group",
+     "Sales_Channel": "Direct OEM",
+     "Region": "",
+     "Units_Sold": "38",
+     "Unit_Price_USD": "634.31",
+     "Revenue_USD": "24103.78",
+     "Load_Timestamp": "2023-04-03 01:37:52"
+    },
+    {
+     "Record_ID": "CEL-0224226",
+     "Date": "2023-03",
+     "Year": "2023",
+     "Month": "3",
+     "Product_Family": "Thermal Management",
+     "Business_Unit": "Fluid Control Group",
+     "SKU_ID": "THM-028",
+     "SKU_Description": "Standard 25 mm Thermal Bypass Valve",
+     "Customer_Name": "Apex Tier One",
+     "Sales_Channel": "Direct OEM",
+     "Region": "",
+     "Units_Sold": "0",
+     "Unit_Price_USD": "0.0",
+     "Revenue_USD": "0.0",
+     "Load_Timestamp": "2023-04-03 01:58:17"
+    }
+   ]
+  },
+  "grid_and_missing_rows": {
+   "series_in_train": 6086,
+   "rows_expected_between_first_and_last": 286809,
+   "rows_missing_inside_spans": 42246,
+   "series_with_any_missing_month": 3103,
+   "missing_per_series_quantiles": {
+    "p50": 1.0,
+    "p90": 14.0,
+    "max": 519.0
+   },
+   "months_with_most_missing_rows": {
+    "2023-08": 483,
+    "2023-10": 477,
+    "2023-07": 473,
+    "2023-12": 471,
+    "2023-11": 470,
+    "2023-03": 467,
+    "2023-06": 466,
+    "2023-01": 466,
+    "2023-04": 465,
+    "2023-02": 464,
+    "2024-01": 463,
+    "2023-09": 463,
+    "2023-05": 461,
+    "2024-02": 460,
+    "2022-12": 458
+   },
+   "missing_rows_by_year": {
+    "2019": 1179,
+    "2020": 2984,
+    "2021": 4252,
+    "2022": 5156,
+    "2023": 5626,
+    "2024": 5141,
+    "2025": 3689,
+    "2026": 1470,
+    "2027": 360,
+    "2028": 360,
+    "2029": 360,
+    "2030": 360,
+    "2031": 360,
+    "2032": 360,
+    "2033": 360,
+    "2034": 360,
+    "2035": 360,
+    "2036": 360,
+    "2037": 360,
+    "2038": 360,
+    "2039": 360,
+    "2040": 360,
+    "2041": 360,
+    "2042": 360,
+    "2043": 360,
+    "2044": 360,
+    "2045": 360,
+    "2046": 360,
+    "2047": 360,
+    "2048": 360,
+    "2049": 360,
+    "2050": 360,
+    "2051": 360,
+    "2052": 360,
+    "2053": 360,
+    "2054": 360,
+    "2055": 360,
+    "2056": 360,
+    "2057": 360,
+    "2058": 360,
+    "2059": 360,
+    "2060": 360,
+    "2061": 360,
+    "2062": 149
+   },
+   "series_first_month_by_year": {
+    "2019": 2349,
+    "2022": 1020,
+    "2023": 571,
+    "2020": 487,
+    "2021": 468,
+    "2024": 440,
+    "2025": 410,
+    "2026": 341
+   },
+   "series_ending_at_2026_10": 3013,
+   "series_ending_earlier_by_year": {
+    "2025": 537,
+    "2026": 512,
+    "2024": 468,
+    "2023": 433,
+    "2022": 398,
+    "2021": 271,
+    "2020": 239,
+    "2019": 185
+   },
+   "first_month_by_region": {
+    "": "2019-01",
+    "apac": "2019-01",
+    "asia pacific": "2019-01",
+    "asia-pacific": "2019-01",
+    "eu": "2019-01",
+    "europe": "2019-01",
+    "india": "2019-01",
+    "latam": "2019-01",
+    "latin america": "2019-01",
+    "latin-america": "2019-01",
+    "me&a": "2022-01",
+    "mea": "2022-02",
+    "middle east & africa": "2022-01",
+    "middle east and africa": "2022-01",
+    "n. america": "2019-01",
+    "na": "2019-01",
+    "north america": "2019-01"
+   },
+   "series_by_region": {
+    "india": 632,
+    "asia pacific": 627,
+    "latin america": 625,
+    "europe": 624,
+    "north america": 611,
+    "middle east & africa": 598,
+    "": 418,
+    "latam": 313,
+    "eu": 227,
+    "apac": 226,
+    "asia-pacific": 197,
+    "latin-america": 185
+   },
+   "test": {
+    "series_in_test": 3068,
+    "in_test_and_train": 3058,
+    "in_test_not_in_train": 10,
+    "in_train_not_in_test": 3028,
+    "in_train_ending_2026_10_but_not_in_test": 49,
+    "in_test_but_train_ended_before_2026_10": 65,
+    "months_per_test_series": {
+     "19": 3058,
+     "12": 4,
+     "15": 3,
+     "8": 3
+    },
+    "test_series_first_month": {
+     "2026-11": 3058,
+     "2027-06": 4,
+     "2027-03": 3,
+     "2027-10": 3
+    },
+    "test_series_last_month": {
+     "2028-05": 3068
+    },
+    "test_series_with_gaps": 0,
+    "examples_in_test_not_in_train": [
+     [
+      "PMP-020",
+      "india"
+     ],
+     [
+      "PMP-020",
+      "latin america"
+     ],
+     [
+      "PMP-020",
+      "middle east & africa"
+     ],
+     [
+      "PMP-020",
+      "north america"
+     ],
+     [
+      "PTC-029",
+      "asia pacific"
+     ],
+     [
+      "PTC-029",
+      "latin america"
+     ],
+     [
+      "PTC-029",
+      "middle east & africa"
+     ],
+     [
+      "THM-012",
+      "europe"
+     ]
+    ]
+   }
+  },
+  "record_id_gaps": {
+   "numeric_id_min_max": [
+    1,
+    245548
+   ],
+   "distinct_ids": 244563,
+   "integers_missing_in_id_range": 985,
+   "neighbouring_ids_in_same_series_share": 0.9551,
+   "neighbouring_ids_same_series_and_next_month_share": 0.9511,
+   "id_gaps": 981,
+   "id_gaps_inside_one_series": 927,
+   "id_gaps_inside_series_where_id_gap_equals_month_gap": 925,
+   "month_gaps_inside_series_with_no_id_gap": 28,
+   "id_gap_sizes": {
+    "2": 977,
+    "3": 4
+   }
+  },
+  "zeros_and_order_cycles": {
+   "zero_share_all_rows": 0.1468,
+   "zero_share_by_channel": {
+    "after-market": 0.1488,
+    "aftermarket": 0.1481,
+    "direct oem": 0.1501,
+    "direct-oem": 0.1476,
+    "export": 0.136,
+    "oem direct": 0.1566,
+    "t1 distributor": 0.1523,
+    "tier 1 distributor": 0.1675,
+    "tier-1 distributor": 0.1464
+   },
+   "zero_share_by_year": {
+    "2019": 0.147,
+    "2020": 0.1507,
+    "2021": 0.1482,
+    "2022": 0.1477,
+    "2023": 0.1456,
+    "2024": 0.1446,
+    "2025": 0.1455,
+    "2026": 0.1471,
+    "2062": 0.1724
+   },
+   "series_with_enough_orders": 3062,
+   "series_too_sparse": 2668,
+   "series_by_usual_gap_between_orders_months": {
+    "1": 2529,
+    "2": 296,
+    "3": 237
+   },
+   "mean_share_of_gaps_equal_to_usual_gap": {
+    "1": 0.894,
+    "2": 0.929,
+    "3": 0.95
+   },
+   "series_with_regularity_over_90pct": 2100,
+   "series_with_regularity_under_60pct": 232,
+   "series_where_last_24m_gap_differs_from_earlier": 28,
+   "early_gap -> recent_gap (changes only)": {
+    "2->1": 10,
+    "1->2": 9,
+    "3->1": 6,
+    "1->3": 3
+   }
+  },
+  "customers": {
+   "series_with_more_than_one_customer_in_train": 1182,
+   "customers_per_series": {
+    "1": 4904,
+    "2": 1007,
+    "3": 158,
+    "4": 17
+   },
+   "series_with_more_than_one_channel_in_train": 1380,
+   "distinct_customers": 196,
+   "customer_change_months (top)": {
+    "2025-05": 46,
+    "2026-03": 45,
+    "2026-06": 43,
+    "2025-06": 43,
+    "2025-07": 42,
+    "2024-06": 41,
+    "2024-01": 40,
+    "2023-02": 40,
+    "2022-02": 39,
+    "2025-10": 39,
+    "2026-07": 38,
+    "2022-05": 38
+   },
+   "customer_changes_total": 2650,
+   "customer_changes_by_year": {
+    "2025": 425,
+    "2024": 405,
+    "2026": 357,
+    "2022": 343,
+    "2023": 341,
+    "2021": 281,
+    "2020": 280,
+    "2019": 218
+   },
+   "test": {
+    "series_compared": 3058,
+    "first_test_customer_differs_from_last_train": 11,
+    "first_test_channel_differs_from_last_train": 20,
+    "test_series_with_customer_change_inside_window": 0,
+    "test_series_with_channel_change_inside_window": 0,
+    "test_customers_not_seen_in_train": []
+   }
+  },
+  "lifecycle_vs_master": {
+   "train_skus_not_in_master": [
+    "BSS-10",
+    "BSS-11",
+    "BSS-14",
+    "BSS-15",
+    "BSS-17",
+    "BSS-2",
+    "BSS-20",
+    "BSS-23",
+    "BSS-25",
+    "BSS-27",
+    "BSS-28",
+    "BSS-3",
+    "BSS-30",
+    "BSS-31",
+    "BSS-32"
+   ],
+   "master_skus_not_in_train": 3,
+   "master_skus_not_in_train_by_status": {
+    "Planned Launch": 3
+   },
+   "rows_before_launch": 16,
+   "rows_before_launch_with_units": 15,
+   "skus_with_units_before_launch": 1,
+   "months_before_launch (units>0)": {
+    "4": 4,
+    "3": 4,
+    "1": 4,
+    "2": 3
+   },
+   "rows_after_eol": 0,
+   "rows_after_eol_with_units": 0,
+   "skus_with_units_after_eol": 0,
+   "months_after_eol (units>0)": {},
+   "rows_in_eol_month_with_units": 24,
+   "rows_in_eol_month_zero_units": 1,
+   "rows_where_family_differs_from_master": 1224,
+   "first_sale_minus_launch_months (launch>=2019)": {
+    "0": 137,
+    "-4": 1
+   },
+   "test": {
+    "test_skus_not_in_master": [],
+    "test_rows_after_eol": 156,
+    "test_rows_in_eol_month": 18,
+    "test_rows_before_launch": 0,
+    "test_rows_by_lifecycle_status": {
+     "Active": 57760,
+     "EOL Announced": 342,
+     "Planned Launch": 117
+    },
+    "test_skus_by_lifecycle_status": {
+     "Active": 589,
+     "EOL Announced": 3,
+     "Planned Launch": 3
+    },
+    "test_skus_with_no_train_history": 3,
+    "test_skus_with_under_12_train_months": 7
+   }
+  },
+  "outliers": {
+   "positive_rows": 205138,
+   "rows_at_5x_series_median_or_more": 609,
+   "rows_at_50x_or_more": 66,
+   "ratio_to_series_median (rounded, top)": {
+    "6": 114,
+    "5": 71,
+    "7": 69,
+    "8": 59,
+    "9": 38,
+    "11": 35,
+    "10": 30,
+    "12": 26,
+    "13": 20,
+    "16": 16,
+    "14": 15,
+    "17": 10,
+    "15": 9,
+    "20": 6,
+    "18": 5,
+    "113": 3,
+    "26": 3,
+    "106": 3,
+    "120": 3,
+    "128": 2
+   },
+   "high_rows_by_month": {
+    "2024-07": 16,
+    "2025-01": 14,
+    "2024-10": 13,
+    "2025-04": 13,
+    "2025-10": 12,
+    "2024-05": 12,
+    "2024-12": 12,
+    "2025-05": 11,
+    "2025-02": 11,
+    "2025-11": 10,
+    "2024-08": 10,
+    "2024-11": 9
+   },
+   "high_rows_by_region": {
+    "Latin America": 114,
+    "India": 110,
+    "Europe": 102,
+    "Asia Pacific": 96,
+    "North America": 95,
+    "Middle East & Africa": 80,
+    "india": 3,
+    "INDIA": 2,
+    "EUROPE": 2,
+    "asia pacific": 1
+   },
+   "rows_at_a_fifth_of_median_or_less": 3128,
+   "largest_examples": [
+    {
+     "Date": "2025-07",
+     "SKU_ID": "BSS-072",
+     "Region": "Latin America",
+     "Units_Sold": "16,300",
+     "Unit_Price_USD": "239.04",
+     "Revenue_USD": "38963.52",
+     "_med": 59.0
+    },
+    {
+     "Date": "2021-05",
+     "SKU_ID": "ELA-087",
+     "Region": "Asia Pacific",
+     "Units_Sold": "6200",
+     "Unit_Price_USD": "1953.28",
+     "Revenue_USD": "121103.36",
+     "_med": 25.0
+    },
+    {
+     "Date": "2024-07",
+     "SKU_ID": "ELA-033",
+     "Region": "Middle East & Africa",
+     "Units_Sold": "4500",
+     "Unit_Price_USD": "1087.4",
+     "Revenue_USD": "48933.0",
+     "_med": 21.0
+    },
+    {
+     "Date": "2020-01",
+     "SKU_ID": "ELA-018",
+     "Region": "India",
+     "Units_Sold": "3,100",
+     "Unit_Price_USD": "941.42",
+     "Revenue_USD": "29184.02",
+     "_med": 17.0
+    },
+    {
+     "Date": "2020-12",
+     "SKU_ID": "HYD-088",
+     "Region": "India",
+     "Units_Sold": "9000",
+     "Unit_Price_USD": "1005.76",
+     "Revenue_USD": "90518.4",
+     "_med": 51.0
+    }
+   ]
+  },
+  "totals": {
+   "by_year": {
+    "2019": {
+     "rows": 23551,
+     "units": 1343967.0,
+     "series": 2345
+    },
+    "2020": {
+     "rows": 24385,
+     "units": 1102429.0,
+     "series": 2521
+    },
+    "2021": {
+     "rows": 25969,
+     "units": 1559364.0,
+     "series": 2676
+    },
+    "2022": {
+     "rows": 32654,
+     "units": 1478591.0,
+     "series": 3372
+    },
+    "2023": {
+     "rows": 33532,
+     "units": 1534048.0,
+     "series": 3505
+    },
+    "2024": {
+     "rows": 35098,
+     "units": 1749474.0,
+     "series": 3546
+    },
+    "2025": {
+     "rows": 35832,
+     "units": 1800444.0,
+     "series": 3616
+    },
+    "2026": {
+     "rows": 29969,
+     "units": 1459992.0,
+     "series": 3549
+    },
+    "2062": {
+     "rows": 29,
+     "units": 1629.0,
+     "series": 29
+    }
+   },
+   "units_by_month": {
+    "2019-01": 103919.0,
+    "2019-02": 103173.0,
+    "2019-03": 124587.0,
+    "2019-04": 119572.0,
+    "2019-05": 122843.0,
+    "2019-06": 111535.0,
+    "2019-07": 118811.0,
+    "2019-08": 104288.0,
+    "2019-09": 115670.0,
+    "2019-10": 113871.0,
+    "2019-11": 106641.0,
+    "2019-12": 99057.0,
+    "2020-01": 102091.0,
+    "2020-02": 104704.0,
+    "2020-03": 100404.0,
+    "2020-04": 51416.0,
+    "2020-05": 53074.0,
+    "2020-06": 62852.0,
+    "2020-07": 75072.0,
+    "2020-08": 76979.0,
+    "2020-09": 107237.0,
+    "2020-10": 114588.0,
+    "2020-11": 118264.0,
+    "2020-12": 135748.0,
+    "2021-01": 127929.0,
+    "2021-02": 120065.0,
+    "2021-03": 149348.0,
+    "2021-04": 151460.0,
+    "2021-05": 156306.0,
+    "2021-06": 137673.0,
+    "2021-07": 138990.0,
+    "2021-08": 126234.0,
+    "2021-09": 125002.0,
+    "2021-10": 114974.0,
+    "2021-11": 107332.0,
+    "2021-12": 104051.0,
+    "2022-01": 106413.0,
+    "2022-02": 106768.0,
+    "2022-03": 120520.0,
+    "2022-04": 126759.0,
+    "2022-05": 124376.0,
+    "2022-06": 127508.0,
+    "2022-07": 118513.0,
+    "2022-08": 108477.0,
+    "2022-09": 133861.0,
+    "2022-10": 131022.0,
+    "2022-11": 132656.0,
+    "2022-12": 141718.0,
+    "2023-01": 107256.0,
+    "2023-02": 121218.0,
+    "2023-03": 129507.0,
+    "2023-04": 125738.0,
+    "2023-05": 138362.0,
+    "2023-06": 131511.0,
+    "2023-07": 132674.0,
+    "2023-08": 117320.0,
+    "2023-09": 137434.0,
+    "2023-10": 135354.0,
+    "2023-11": 131400.0,
+    "2023-12": 126274.0,
+    "2024-01": 133259.0,
+    "2024-02": 119603.0,
+    "2024-03": 145582.0,
+    "2024-04": 146664.0,
+    "2024-05": 150314.0,
+    "2024-06": 139910.0,
+    "2024-07": 151020.0,
+    "2024-08": 139080.0,
+    "2024-09": 163222.0,
+    "2024-10": 165506.0,
+    "2024-11": 153380.0,
+    "2024-12": 141934.0,
+    "2025-01": 161391.0,
+    "2025-02": 152099.0,
+    "2025-03": 169340.0,
+    "2025-04": 166656.0,
+    "2025-05": 170684.0,
+    "2025-06": 134658.0,
+    "2025-07": 153605.0,
+    "2025-08": 122163.0,
+    "2025-09": 155665.0,
+    "2025-10": 150229.0,
+    "2025-11": 144955.0,
+    "2025-12": 118999.0,
+    "2026-01": 127006.0,
+    "2026-02": 122546.0,
+    "2026-03": 144411.0,
+    "2026-04": 153888.0,
+    "2026-05": 156092.0,
+    "2026-06": 142620.0,
+    "2026-07": 146523.0,
+    "2026-08": 133213.0,
+    "2026-09": 169871.0,
+    "2026-10": 163822.0,
+    "2062-01": 48.0,
+    "2062-02": 113.0,
+    "2062-03": 186.0,
+    "2062-05": 378.0,
+    "2062-06": 101.0,
+    "2062-07": 113.0,
+    "2062-08": 278.0,
+    "2062-09": 278.0,
+    "2062-10": 134.0
+   },
+   "rows_by_month": {
+    "2019-01": 1960,
+    "2019-02": 1969,
+    "2019-03": 1967,
+    "2019-04": 1956,
+    "2019-05": 1962,
+    "2019-06": 1952,
+    "2019-07": 1970,
+    "2019-08": 1956,
+    "2019-09": 1959,
+    "2019-10": 1961,
+    "2019-11": 1964,
+    "2019-12": 1975,
+    "2020-01": 1980,
+    "2020-02": 1984,
+    "2020-03": 2003,
+    "2020-04": 2002,
+    "2020-05": 2008,
+    "2020-06": 2028,
+    "2020-07": 2041,
+    "2020-08": 2048,
+    "2020-09": 2047,
+    "2020-10": 2066,
+    "2020-11": 2073,
+    "2020-12": 2105,
+    "2021-01": 2107,
+    "2021-02": 2119,
+    "2021-03": 2141,
+    "2021-04": 2147,
+    "2021-05": 2146,
+    "2021-06": 2153,
+    "2021-07": 2169,
+    "2021-08": 2193,
+    "2021-09": 2188,
+    "2021-10": 2190,
+    "2021-11": 2205,
+    "2021-12": 2211,
+    "2022-01": 2690,
+    "2022-02": 2684,
+    "2022-03": 2693,
+    "2022-04": 2702,
+    "2022-05": 2705,
+    "2022-06": 2712,
+    "2022-07": 2713,
+    "2022-08": 2717,
+    "2022-09": 2729,
+    "2022-10": 2764,
+    "2022-11": 2765,
+    "2022-12": 2780,
+    "2023-01": 2776,
+    "2023-02": 2777,
+    "2023-03": 2662,
+    "2023-04": 2662,
+    "2023-05": 2686,
+    "2023-06": 2823,
+    "2023-07": 2820,
+    "2023-08": 2832,
+    "2023-09": 2856,
+    "2023-10": 2868,
+    "2023-11": 2871,
+    "2023-12": 2899,
+    "2024-01": 2894,
+    "2024-02": 2899,
+    "2024-03": 2916,
+    "2024-04": 2923,
+    "2024-05": 2914,
+    "2024-06": 2920,
+    "2024-07": 2920,
+    "2024-08": 2932,
+    "2024-09": 2943,
+    "2024-10": 2943,
+    "2024-11": 2942,
+    "2024-12": 2952,
+    "2025-01": 2965,
+    "2025-02": 2978,
+    "2025-03": 2979,
+    "2025-04": 2989,
+    "2025-05": 2981,
+    "2025-06": 3000,
+    "2025-07": 2982,
+    "2025-08": 2998,
+    "2025-09": 3006,
+    "2025-10": 2983,
+    "2025-11": 2975,
+    "2025-12": 2996,
+    "2026-01": 2991,
+    "2026-02": 2979,
+    "2026-03": 2995,
+    "2026-04": 2991,
+    "2026-05": 2988,
+    "2026-06": 3002,
+    "2026-07": 2998,
+    "2026-08": 3004,
+    "2026-09": 3010,
+    "2026-10": 3011,
+    "2062-01": 2,
+    "2062-02": 3,
+    "2062-03": 4,
+    "2062-05": 5,
+    "2062-06": 3,
+    "2062-07": 2,
+    "2062-08": 2,
+    "2062-09": 4,
+    "2062-10": 4
+   },
+   "units_by_region_year": {
+    "": {
+     "2019": 2856.0,
+     "2020": 3384.0,
+     "2021": 5729.0,
+     "2022": 3968.0,
+     "2023": 4173.0,
+     "2024": 4027.0,
+     "2025": 5836.0,
+     "2026": 4764.0
+    },
+    "apac": {
+     "2019": 1918.0,
+     "2020": 2377.0,
+     "2021": 1895.0,
+     "2022": 1687.0,
+     "2023": 2627.0,
+     "2024": 3388.0,
+     "2025": 1825.0,
+     "2026": 1495.0
+    },
+    "asia pacific": {
+     "2019": 272083.0,
+     "2020": 227684.0,
+     "2021": 309951.0,
+     "2022": 268102.0,
+     "2023": 282478.0,
+     "2024": 322772.0,
+     "2025": 335045.0,
+     "2026": 258569.0,
+     "2062": 383.0
+    },
+    "asia-pacific": {
+     "2019": 1574.0,
+     "2020": 1686.0,
+     "2021": 1869.0,
+     "2022": 1544.0,
+     "2023": 1389.0,
+     "2024": 1631.0,
+     "2025": 2011.0,
+     "2026": 1465.0
+    },
+    "eu": {
+     "2019": 1543.0,
+     "2020": 1771.0,
+     "2021": 1801.0,
+     "2022": 2486.0,
+     "2023": 1178.0,
+     "2024": 1490.0,
+     "2025": 3534.0,
+     "2026": 2091.0
+    },
+    "europe": {
+     "2019": 282159.0,
+     "2020": 227086.0,
+     "2021": 313898.0,
+     "2022": 284052.0,
+     "2023": 291357.0,
+     "2024": 328069.0,
+     "2025": 327876.0,
+     "2026": 274536.0,
+     "2062": 182.0
+    },
+    "india": {
+     "2019": 265518.0,
+     "2020": 221214.0,
+     "2021": 302125.0,
+     "2022": 280946.0,
+     "2023": 276115.0,
+     "2024": 304377.0,
+     "2025": 338684.0,
+     "2026": 261447.0,
+     "2062": 259.0
+    },
+    "latam": {
+     "2019": 2796.0,
+     "2020": 1561.0,
+     "2021": 4722.0,
+     "2022": 2518.0,
+     "2023": 2525.0,
+     "2024": 3389.0,
+     "2025": 4259.0,
+     "2026": 2626.0
+    },
+    "latin america": {
+     "2019": 228183.0,
+     "2020": 181919.0,
+     "2021": 283978.0,
+     "2022": 248658.0,
+     "2023": 242660.0,
+     "2024": 284078.0,
+     "2025": 306268.0,
+     "2026": 251251.0,
+     "2062": 74.0
+    },
+    "latin-america": {
+     "2019": 934.0,
+     "2020": 1624.0,
+     "2021": 1595.0,
+     "2022": 1681.0,
+     "2023": 1452.0,
+     "2024": 1346.0,
+     "2025": 840.0,
+     "2026": 1724.0
+    },
+    "me&a": {
+     "2022": 632.0,
+     "2023": 869.0,
+     "2024": 1216.0,
+     "2025": 659.0,
+     "2026": 1329.0
+    },
+    "mea": {
+     "2022": 892.0,
+     "2023": 955.0,
+     "2024": 694.0,
+     "2025": 1206.0,
+     "2026": 595.0
+    },
+    "middle east & africa": {
+     "2022": 81399.0,
+     "2023": 134530.0,
+     "2024": 165143.0,
+     "2025": 155734.0,
+     "2026": 129295.0,
+     "2062": 25.0
+    },
+    "middle east and africa": {
+     "2022": 388.0,
+     "2023": 909.0,
+     "2024": 2186.0,
+     "2025": 749.0,
+     "2026": 899.0
+    },
+    "n. america": {
+     "2019": 1331.0,
+     "2020": 2207.0,
+     "2021": 2116.0,
+     "2022": 1882.0,
+     "2023": 1476.0,
+     "2024": 1327.0,
+     "2025": 1139.0,
+     "2026": 1329.0,
+     "2062": 100.0
+    },
+    "na": {
+     "2019": 1231.0,
+     "2020": 1202.0,
+     "2021": 1757.0,
+     "2022": 805.0,
+     "2023": 1562.0,
+     "2024": 1268.0,
+     "2025": 1195.0,
+     "2026": 851.0
+    },
+    "north america": {
+     "2019": 281841.0,
+     "2020": 228714.0,
+     "2021": 327928.0,
+     "2022": 296951.0,
+     "2023": 287793.0,
+     "2024": 323073.0,
+     "2025": 313584.0,
+     "2026": 265726.0,
+     "2062": 606.0
+    }
+   },
+   "units_by_family_year": {
+    "": {
+     "2019": 5254.0,
+     "2020": 4995.0,
+     "2021": 9331.0,
+     "2022": 7884.0,
+     "2023": 7609.0,
+     "2024": 9488.0,
+     "2025": 7425.0,
+     "2026": 9027.0
+    },
+    "brake & safety systems": {
+     "2019": 224726.0,
+     "2020": 217620.0,
+     "2021": 292068.0,
+     "2022": 273858.0,
+     "2023": 294831.0,
+     "2024": 308513.0,
+     "2025": 347256.0,
+     "2026": 275136.0,
+     "2062": 475.0
+    },
+    "chassis & structural": {
+     "2019": 192333.0,
+     "2020": 166519.0,
+     "2021": 212518.0,
+     "2022": 187552.0,
+     "2023": 243261.0,
+     "2024": 248551.0,
+     "2025": 276232.0,
+     "2026": 217193.0,
+     "2062": 238.0
+    },
+    "electrical assemblies": {
+     "2019": 100058.0,
+     "2020": 82019.0,
+     "2021": 108015.0,
+     "2022": 111331.0,
+     "2023": 132709.0,
+     "2024": 187962.0,
+     "2025": 174138.0,
+     "2026": 155733.0,
+     "2062": 55.0
+    },
+    "hydraulic systems": {
+     "2019": 152991.0,
+     "2020": 135164.0,
+     "2021": 201069.0,
+     "2022": 202457.0,
+     "2023": 166525.0,
+     "2024": 211653.0,
+     "2025": 208338.0,
+     "2026": 170000.0,
+     "2062": 482.0
+    },
+    "powertrain components": {
+     "2019": 204353.0,
+     "2020": 138668.0,
+     "2021": 224072.0,
+     "2022": 218369.0,
+     "2023": 218140.0,
+     "2024": 236998.0,
+     "2025": 225951.0,
+     "2026": 193123.0,
+     "2062": 201.0
+    },
+    "precision machined parts": {
+     "2019": 228301.0,
+     "2020": 170909.0,
+     "2021": 251446.0,
+     "2022": 253323.0,
+     "2023": 244351.0,
+     "2024": 286979.0,
+     "2025": 278678.0,
+     "2026": 223697.0,
+     "2062": 50.0
+    },
+    "thermal management": {
+     "2019": 235951.0,
+     "2020": 186535.0,
+     "2021": 260845.0,
+     "2022": 223817.0,
+     "2023": 226622.0,
+     "2024": 259330.0,
+     "2025": 282426.0,
+     "2026": 216083.0,
+     "2062": 128.0
+    }
+   },
+   "units_by_channel_year": {
+    "after-market": {
+     "2019": 852.0,
+     "2020": 1099.0,
+     "2021": 2453.0,
+     "2022": 1155.0,
+     "2023": 1114.0,
+     "2024": 1300.0,
+     "2025": 961.0,
+     "2026": 1604.0,
+     "2062": 47.0
+    },
+    "aftermarket": {
+     "2019": 228967.0,
+     "2020": 198950.0,
+     "2021": 225053.0,
+     "2022": 223609.0,
+     "2023": 221398.0,
+     "2024": 252609.0,
+     "2025": 282046.0,
+     "2026": 221809.0,
+     "2062": 175.0
+    },
+    "direct oem": {
+     "2019": 597727.0,
+     "2020": 484954.0,
+     "2021": 702501.0,
+     "2022": 620054.0,
+     "2023": 655402.0,
+     "2024": 719577.0,
+     "2025": 733617.0,
+     "2026": 599948.0,
+     "2062": 867.0
+    },
+    "direct-oem": {
+     "2019": 1432.0,
+     "2020": 1388.0,
+     "2021": 3747.0,
+     "2022": 1782.0,
+     "2023": 2370.0,
+     "2024": 2652.0,
+     "2025": 2507.0,
+     "2026": 3346.0
+    },
+    "export": {
+     "2019": 92455.0,
+     "2020": 74069.0,
+     "2021": 114438.0,
+     "2022": 148447.0,
+     "2023": 164666.0,
+     "2024": 195128.0,
+     "2025": 204908.0,
+     "2026": 160890.0,
+     "2062": 112.0
+    },
+    "oem direct": {
+     "2019": 1965.0,
+     "2020": 1954.0,
+     "2021": 2538.0,
+     "2022": 1889.0,
+     "2023": 2431.0,
+     "2024": 3382.0,
+     "2025": 2779.0,
+     "2026": 2348.0
+    },
+    "t1 distributor": {
+     "2019": 2278.0,
+     "2020": 2147.0,
+     "2021": 2443.0,
+     "2022": 2427.0,
+     "2023": 2817.0,
+     "2024": 3046.0,
+     "2025": 2302.0,
+     "2026": 1667.0
+    },
+    "tier 1 distributor": {
+     "2019": 1552.0,
+     "2020": 2105.0,
+     "2021": 2991.0,
+     "2022": 2939.0,
+     "2023": 2277.0,
+     "2024": 2114.0,
+     "2025": 3108.0,
+     "2026": 3153.0
+    },
+    "tier-1 distributor": {
+     "2019": 416739.0,
+     "2020": 335763.0,
+     "2021": 503200.0,
+     "2022": 476289.0,
+     "2023": 481573.0,
+     "2024": 569666.0,
+     "2025": 568216.0,
+     "2026": 465227.0,
+     "2062": 428.0
+    }
+   }
+  }
+ },
+ "macro": {
+  "checks": {
+   "date_formats": {
+    "YYYY-MM": {
+     "rows": 114,
+     "examples": [
+      "2019-01",
+      "2019-02",
+      "2019-03"
+     ]
+    }
+   },
+   "date_range": [
+    "2019-01",
+    "2028-05"
+   ],
+   "duplicate_months": {
+    "2022-06": 2
+   },
+   "unparsed_dates": [],
+   "missing_months": [],
+   "year_or_month_disagrees_with_date": [],
+   "indicators": {
+    "ISM_Manufacturing_PMI": {
+     "blank_months": [],
+     "non_numeric": [],
+     "median_by_year": {
+      "2019": 49.7,
+      "2020": 52.35,
+      "2021": 61.35,
+      "2022": 52.7,
+      "2023": 47.8,
+      "2024": 53.6,
+      "2025": 49.45,
+      "2026": 51.0,
+      "2027": 51.7,
+      "2028": 50.6
+     },
+     "min_max_by_year": {
+      "2019": [
+       48.4,
+       54.0
+      ],
+      "2020": [
+       41.1,
+       60.5
+      ],
+      "2021": [
+       58.3,
+       63.6
+      ],
+      "2022": [
+       48.8,
+       57.9
+      ],
+      "2023": [
+       4.79,
+       50.8
+      ],
+      "2024": [
+       51.9,
+       54.2
+      ],
+      "2025": [
+       48.3,
+       52.8
+      ],
+      "2026": [
+       49.0,
+       53.0
+      ],
+      "2027": [
+       51.0,
+       53.1
+      ],
+      "2028": [
+       50.3,
+       51.0
+      ]
+     },
+     "typical_monthly_move_history": 0.6,
+     "typical_monthly_move_forecast_window": 0.2,
+     "blank_in_forecast_window": 0,
+     "biggest_single_month_jumps": {
+      "2023-05": -42.41,
+      "2023-06": 41.31,
+      "2020-07": 6.6,
+      "2020-03": -5.7
+     }
+    },
+    "Auto_Production_YoY_Pct": {
+     "blank_months": [],
+     "non_numeric": [],
+     "median_by_year": {
+      "2019": -0.028,
+      "2020": -6.65,
+      "2021": 0.5,
+      "2022": 3.2,
+      "2023": 5.65,
+      "2024": 3.55,
+      "2025": 0.65,
+      "2026": 2.5,
+      "2027": 1.85,
+      "2028": 2.5
+     },
+     "min_max_by_year": {
+      "2019": [
+       -0.057,
+       -0.013
+      ],
+      "2020": [
+       -45.4,
+       7.3
+      ],
+      "2021": [
+       -22.9,
+       36.9
+      ],
+      "2022": [
+       -10.6,
+       7.7
+      ],
+      "2023": [
+       3.5,
+       10.5
+      ],
+      "2024": [
+       2.7,
+       4.4
+      ],
+      "2025": [
+       0.3,
+       2.4
+      ],
+      "2026": [
+       1.8,
+       3.4
+      ],
+      "2027": [
+       1.6,
+       2.5
+      ],
+      "2028": [
+       2.3,
+       2.6
+      ]
+     },
+     "typical_monthly_move_history": 0.6,
+     "typical_monthly_move_forecast_window": 0.1,
+     "blank_in_forecast_window": 0,
+     "biggest_single_month_jumps": {
+      "2021-07": -24.0,
+      "2021-06": -21.7,
+      "2020-04": -18.8,
+      "2020-03": -16.9
+     }
+    },
+    "Vehicle_Inventory_Days": {
+     "blank_months": [
+      "2019-07"
+     ],
+     "non_numeric": [],
+     "median_by_year": {
+      "2019": 69.4,
+      "2020": 55.8,
+      "2021": 34.0,
+      "2022": 33.9,
+      "2023": 49.05,
+      "2024": 61.1,
+      "2025": 55.5,
+      "2026": 50.95,
+      "2027": 52.2,
+      "2028": 56.4
+     },
+     "min_max_by_year": {
+      "2019": [
+       67.9,
+       70.4
+      ],
+      "2020": [
+       42.9,
+       85.7
+      ],
+      "2021": [
+       24.6,
+       45.7
+      ],
+      "2022": [
+       27.4,
+       41.4
+      ],
+      "2023": [
+       43.9,
+       57.5
+      ],
+      "2024": [
+       52.7,
+       63.8
+      ],
+      "2025": [
+       51.7,
+       62.0
+      ],
+      "2026": [
+       49.4,
+       60.8
+      ],
+      "2027": [
+       50.9,
+       57.4
+      ],
+      "2028": [
+       55.8,
+       56.8
+      ]
+     },
+     "typical_monthly_move_history": 1.45,
+     "typical_monthly_move_forecast_window": 0.5,
+     "blank_in_forecast_window": 0,
+     "biggest_single_month_jumps": {
+      "2020-04": -13.9,
+      "2020-05": -12.2,
+      "2020-02": 6.3,
+      "2020-01": 5.7
+     }
+    },
+    "Raw_Material_Cost_Index": {
+     "blank_months": [],
+     "non_numeric": [],
+     "median_by_year": {
+      "2019": 89.95,
+      "2020": 89.2,
+      "2021": 142.9,
+      "2022": 123.6,
+      "2023": 104.5,
+      "2024": 104.1,
+      "2025": 95.0,
+      "2026": 103.0,
+      "2027": 93.25,
+      "2028": 97.3
+     },
+     "min_max_by_year": {
+      "2019": [
+       85.9,
+       95.0
+      ],
+      "2020": [
+       82.8,
+       98.0
+      ],
+      "2021": [
+       102.0,
+       149.3
+      ],
+      "2022": [
+       109.4,
+       134.5
+      ],
+      "2023": [
+       99.0,
+       109.4
+      ],
+      "2024": [
+       96.3,
+       107.6
+      ],
+      "2025": [
+       90.8,
+       105.5
+      ],
+      "2026": [
+       91.8,
+       110.2
+      ],
+      "2027": [
+       92.2,
+       98.2
+      ],
+      "2028": [
+       95.9,
+       97.8
+      ]
+     },
+     "typical_monthly_move_history": 1.8,
+     "typical_monthly_move_forecast_window": 0.4,
+     "blank_in_forecast_window": 0,
+     "biggest_single_month_jumps": {
+      "2022-01": -25.7,
+      "2021-02": 12.2,
+      "2021-05": 9.4,
+      "2021-06": 7.8
+     }
+    },
+    "New_Vehicle_Orders_Index": {
+     "blank_months": [
+      "2023-08"
+     ],
+     "non_numeric": [],
+     "median_by_year": {
+      "2019": 96.9,
+      "2020": 92.45,
+      "2021": 112.9,
+      "2022": 103.8,
+      "2023": 100.1,
+      "2024": 106.8,
+      "2025": 99.65,
+      "2026": 105.7,
+      "2027": 100.5,
+      "2028": 101.5
+     },
+     "min_max_by_year": {
+      "2019": [
+       94.7,
+       98.1
+      ],
+      "2020": [
+       60.1,
+       106.7
+      ],
+      "2021": [
+       109.0,
+       116.4
+      ],
+      "2022": [
+       99.2,
+       110.4
+      ],
+      "2023": [
+       98.9,
+       102.1
+      ],
+      "2024": [
+       102.3,
+       109.5
+      ],
+      "2025": [
+       97.2,
+       102.8
+      ],
+      "2026": [
+       100.0,
+       107.3
+      ],
+      "2027": [
+       98.8,
+       101.5
+      ],
+      "2028": [
+       101.4,
+       101.8
+      ]
+     },
+     "typical_monthly_move_history": 1.15,
+     "typical_monthly_move_forecast_window": 0.2,
+     "blank_in_forecast_window": 0,
+     "biggest_single_month_jumps": {
+      "2020-03": -17.5,
+      "2020-04": -16.1,
+      "2020-06": 9.8,
+      "2020-05": 9.7
+     }
+    },
+    "Industrial_Util_Rate_Pct": {
+     "blank_months": [
+      "2021-02"
+     ],
+     "non_numeric": [],
+     "median_by_year": {
+      "2019": 78.3,
+      "2020": 72.2,
+      "2021": 77.3,
+      "2022": 79.6,
+      "2023": 77.85,
+      "2024": 80.35,
+      "2025": 76.55,
+      "2026": 81.35,
+      "2027": 80.65,
+      "2028": 78.6
+     },
+     "min_max_by_year": {
+      "2019": [
+       76.8,
+       79.5
+      ],
+      "2020": [
+       64.9,
+       76.2
+      ],
+      "2021": [
+       74.2,
+       78.9
+      ],
+      "2022": [
+       78.6,
+       80.0
+      ],
+      "2023": [
+       77.3,
+       79.1
+      ],
+      "2024": [
+       77.4,
+       80.9
+      ],
+      "2025": [
+       76.0,
+       79.8
+      ],
+      "2026": [
+       77.0,
+       83.8
+      ],
+      "2027": [
+       79.1,
+       83.3
+      ],
+      "2028": [
+       78.4,
+       78.9
+      ]
+     },
+     "typical_monthly_move_history": 0.4,
+     "typical_monthly_move_forecast_window": 0.3,
+     "blank_in_forecast_window": 0,
+     "biggest_single_month_jumps": {
+      "2020-04": -10.4,
+      "2020-06": 2.0,
+      "2020-05": 1.8,
+      "2020-08": 1.4
+     }
+    },
+    "Fuel_Price_Index": {
+     "blank_months": [
+      "2020-09"
+     ],
+     "non_numeric": [],
+     "median_by_year": {
+      "2019": 86.5,
+      "2020": 69.0,
+      "2021": 95.3,
+      "2022": 129.7,
+      "2023": 101.3,
+      "2024": 99.1,
+      "2025": 99.45,
+      "2026": 90.35,
+      "2027": 94.2,
+      "2028": 95.6
+     },
+     "min_max_by_year": {
+      "2019": [
+       82.0,
+       89.0
+      ],
+      "2020": [
+       56.6,
+       80.1
+      ],
+      "2021": [
+       84.3,
+       100.5
+      ],
+      "2022": [
+       111.3,
+       142.8
+      ],
+      "2023": [
+       97.5,
+       108.4
+      ],
+      "2024": [
+       85.9,
+       106.3
+      ],
+      "2025": [
+       85.7,
+       104.8
+      ],
+      "2026": [
+       82.8,
+       97.9
+      ],
+      "2027": [
+       92.6,
+       98.7
+      ],
+      "2028": [
+       94.7,
+       97.1
+      ]
+     },
+     "typical_monthly_move_history": 2.6,
+     "typical_monthly_move_forecast_window": 0.55,
+     "blank_in_forecast_window": 0,
+     "biggest_single_month_jumps": {
+      "2022-01": 11.5,
+      "2022-02": 10.6,
+      "2022-03": 9.5,
+      "2020-04": -8.7
+     }
+    },
+    "EV_Adoption_Index": {
+     "blank_months": [
+      "2024-11"
+     ],
+     "non_numeric": [],
+     "median_by_year": {
+      "2019": 42.75,
+      "2020": 49.45,
+      "2021": 58.15,
+      "2022": 68.6,
+      "2023": 79.95,
+      "2024": 87.7,
+      "2025": 90.45,
+      "2026": 90.7,
+      "2027": 92.85,
+      "2028": 91.5
+     },
+     "min_max_by_year": {
+      "2019": [
+       40.0,
+       44.9
+      ],
+      "2020": [
+       45.4,
+       52.9
+      ],
+      "2021": [
+       53.5,
+       63.2
+      ],
+      "2022": [
+       63.7,
+       74.4
+      ],
+      "2023": [
+       75.2,
+       84.4
+      ],
+      "2024": [
+       85.0,
+       92.3
+      ],
+      "2025": [
+       89.5,
+       91.9
+      ],
+      "2026": [
+       88.7,
+       94.3
+      ],
+      "2027": [
+       90.7,
+       94.6
+      ],
+      "2028": [
+       91.1,
+       91.9
+      ]
+     },
+     "typical_monthly_move_history": 0.65,
+     "typical_monthly_move_forecast_window": 0.3,
+     "blank_in_forecast_window": 0,
+     "biggest_single_month_jumps": {
+      "2024-06": 1.5,
+      "2022-12": 1.3,
+      "2021-08": 1.3,
+      "2021-04": 1.3
+     }
+    }
+   }
+  }
+ },
+ "master": {
+  "checks": {
+   "distinct_skus": 601,
+   "duplicate_sku_rows": [],
+   "raw_sku_pattern_fail": {},
+   "launch_date_formats": {
+    "YYYY-MM": {
+     "rows": 601,
+     "examples": [
+      "2018-05",
+      "2017-01",
+      "2014-03"
+     ]
+    }
+   },
+   "eol_date_formats": {
+    "blank": {
+     "rows": 592,
+     "examples": [
+      ""
+     ]
+    },
+    "YYYY-MM": {
+     "rows": 9,
+     "examples": [
+      "2023-06",
+      "2024-09",
+      "2027-08"
+     ]
+    }
+   },
+   "by_family": {
+    "Hydraulic Systems": 89,
+    "Chassis & Structural": 87,
+    "Electrical Assemblies": 87,
+    "Precision Machined Parts": 87,
+    "Powertrain Components": 87,
+    "Brake & Safety Systems": 84,
+    "Thermal Management": 80
+   },
+   "by_business_unit": {
+    "Advanced Manufacturing": 173,
+    "Fluid Control Group": 169,
+    "Power & Drive Systems": 88,
+    "Electronics & Controls": 87,
+    "Safety & Compliance": 84
+   },
+   "family_to_business_unit_pairs": {
+    "Hydraulic Systems -> Fluid Control Group": 89,
+    "Chassis & Structural -> Advanced Manufacturing": 87,
+    "Electrical Assemblies -> Electronics & Controls": 87,
+    "Powertrain Components -> Power & Drive Systems": 87,
+    "Precision Machined Parts -> Advanced Manufacturing": 86,
+    "Brake & Safety Systems -> Safety & Compliance": 84,
+    "Thermal Management -> Fluid Control Group": 80,
+    "Precision Machined Parts -> Power & Drive Systems": 1
+   },
+   "by_powertrain": {
+    "Universal": 440,
+    "ICE": 93,
+    "EV": 68
+   },
+   "by_status": {
+    "Active": 589,
+    "Discontinued": 6,
+    "EOL Announced": 3,
+    "Planned Launch": 3
+   },
+   "by_size_class": {
+    "Large 45": 126,
+    "Standard 25": 123,
+    "Compact 12": 122,
+    "Industrial 100": 118,
+    "Heavy-Duty 70": 112
+   },
+   "powertrain_by_family": {
+    "Brake & Safety Systems": {
+     "Universal": 80,
+     "EV": 4
+    },
+    "Chassis & Structural": {
+     "Universal": 71,
+     "EV": 11,
+     "ICE": 5
+    },
+    "Electrical Assemblies": {
+     "Universal": 47,
+     "EV": 22,
+     "ICE": 18
+    },
+    "Hydraulic Systems": {
+     "Universal": 88,
+     "ICE": 1
+    },
+    "Powertrain Components": {
+     "Universal": 53,
+     "ICE": 27,
+     "EV": 7
+    },
+    "Precision Machined Parts": {
+     "Universal": 53,
+     "ICE": 23,
+     "EV": 11
+    },
+    "Thermal Management": {
+     "Universal": 48,
+     "ICE": 19,
+     "EV": 13
+    }
+   },
+   "launch_by_year": {
+    "2009": 36,
+    "2010": 48,
+    "2011": 48,
+    "2012": 46,
+    "2013": 38,
+    "2014": 56,
+    "2015": 44,
+    "2016": 51,
+    "2017": 58,
+    "2018": 35,
+    "2019": 3,
+    "2020": 33,
+    "2021": 29,
+    "2022": 23,
+    "2023": 25,
+    "2024": 14,
+    "2025": 7,
+    "2026": 4,
+    "2027": 3
+   },
+   "eol_by_year": {
+    "2021": 1,
+    "2022": 2,
+    "2023": 1,
+    "2024": 2,
+    "2027": 3
+   },
+   "status_vs_eol": {
+    "Active | eol none": 589,
+    "Discontinued | eol past": 6,
+    "EOL Announced | eol future": 3,
+    "Planned Launch | eol none": 3
+   },
+   "status_vs_launch": {
+    "Active | launch past": 589,
+    "Discontinued | launch past": 6,
+    "EOL Announced | launch past": 3,
+    "Planned Launch | launch future": 3
+   },
+   "eol_in_forecast_window": 3,
+   "launch_in_forecast_window": 3,
+   "launch_in_last_24_months_of_history": 15,
+   "eol_before_launch": 0,
+   "replaces_filled": 9,
+   "replacements": {
+    "predecessor_missing_from_master": 0,
+    "predecessor_status": {
+     "Discontinued": 6,
+     "EOL Announced": 3
+    },
+    "predecessor_has_no_eol": 0,
+    "successor_launch_minus_predecessor_eol_months": {
+     "-3": 5,
+     "-2": 4
+    },
+    "same_family_prefix": 9,
+    "successor_launch_by_year": {
+     "2021": 1,
+     "2022": 2,
+     "2023": 2,
+     "2024": 1,
+     "2027": 3
+    },
+    "successor_status": {
+     "Active": 6,
+     "Planned Launch": 3
+    },
+    "predecessors_replaced_more_than_once": 0,
+    "examples": [
+     {
+      "SKU_ID": "ELA-015",
+      "Product_Family": "Electrical Assemblies",
+      "Business_Unit": "Electronics & Controls",
+      "SKU_Description": "Compact 12 mm Battery Management Module",
+      "Size_Class": "Compact 12",
+      "Powertrain_Application": "EV",
+      "Launch_Date": "2023-03",
+      "EOL_Date": "",
+      "Replaces_SKU": "ELA-014",
+      "Lifecycle_Status": "Active"
+     },
+     {
+      "SKU_ID": "HYD-021",
+      "Product_Family": "Hydraulic Systems",
+      "Business_Unit": "Fluid Control Group",
+      "SKU_Description": "Large 45 mm Electro-Hydraulic Steering Pump",
+      "Size_Class": "Large 45",
+      "Powertrain_Application": "Universal",
+      "Launch_Date": "2024-06",
+      "EOL_Date": "",
+      "Replaces_SKU": "HYD-020",
+      "Lifecycle_Status": "Active"
+     },
+     {
+      "SKU_ID": "PMP-018",
+      "Product_Family": "Precision Machined Parts",
+      "Business_Unit": "Advanced Manufacturing",
+      "SKU_Description": "Large 45 mm Fuel Injector Body Gen-2",
+      "Size_Class": "Large 45",
+      "Powertrain_Application": "ICE",
+      "Launch_Date": "2022-01",
+      "EOL_Date": "",
+      "Replaces_SKU": "PMP-017",
+      "Lifecycle_Status": "Active"
+     },
+     {
+      "SKU_ID": "PMP-020",
+      "Product_Family": "Precision Machined Parts",
+      "Business_Unit": "Advanced Manufacturing",
+      "SKU_Description": "Industrial 100 mm Precision Rotor Shaft Gen-2",
+      "Size_Class": "Industrial 100",
+      "Powertrain_Application": "EV",
+      "Launch_Date": "2027-06",
+      "EOL_Date": "",
+      "Replaces_SKU": "PMP-003",
+      "Lifecycle_Status": "Planned Launch"
+     },
+     {
+      "SKU_ID": "PTC-027",
+      "Product_Family": "Powertrain Components",
+      "Business_Unit": "Power & Drive Systems",
+      "SKU_Description": "Heavy-Duty 70 mm E-Axle Reduction Gear",
+      "Size_Class": "Heavy-Duty 70",
+      "Powertrain_Application": "EV",
+      "Launch_Date": "2021-03",
+      "EOL_Date": "",
+      "Replaces_SKU": "PTC-025",
+      "Lifecycle_Status": "Active"
+     }
+    ]
+   }
+  }
+ },
+ "events": {
+  "checks": {
+   "start_date_formats": {
+    "YYYY-MM": {
+     "rows": 48,
+     "examples": [
+      "2019-01",
+      "2019-07",
+      "2019-08"
+     ]
+    },
+    "YYYY-MM-DD": {
+     "rows": 20,
+     "examples": [
+      "2019-02-05",
+      "2019-05-06",
+      "2020-01-25"
+     ]
+    }
+   },
+   "end_date_formats": {
+    "YYYY-MM": {
+     "rows": 47,
+     "examples": [
+      "2019-01",
+      "2019-07",
+      "2019-08"
+     ]
+    },
+    "YYYY-MM-DD": {
+     "rows": 20,
+     "examples": [
+      "2019-02-14",
+      "2019-06-04",
+      "2020-02-03"
+     ]
+    },
+    "blank": {
+     "rows": 1,
+     "examples": [
+      ""
+     ]
+    }
+   },
+   "by_type": {
+    "Holiday": 39,
+    "Price Change": 11,
+    "Disruption": 5,
+    "Customer Event": 3,
+    "Corporate": 2,
+    "System": 2,
+    "Marketing": 2,
+    "Supply Constraint": 1,
+    "Market Entry": 1,
+    "Announcement": 1,
+    "Logistics": 1
+   },
+   "by_scope_type": {
+    "Region": 48,
+    "Global": 15,
+    "Customer": 3,
+    "Product_Family": 1,
+    "Channel": 1
+   },
+   "scope_values": {
+    "All": 15,
+    "Asia Pacific": 12,
+    "Middle East & Africa": 11,
+    "Europe": 11,
+    "North America": 10,
+    "India": 2,
+    "Latin America": 2,
+    "Electrical Assemblies": 1,
+    "Nexon Motor Group | Europe": 1,
+    "Export": 1,
+    "Helios Auto Parts | India": 1,
+    "Orion Driveline | North America": 1
+   },
+   "events_starting_in_forecast_window": 10,
+   "events_overlapping_forecast_window": 10,
+   "open_ended": 1,
+   "duplicate_event_ids": {},
+   "all_events": [
+    {
+     "Event_ID": "EV-001",
+     "Start_Date": "2019-01",
+     "End_Date": "2019-01",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Annual list-price increase of about 2.0% effective 1 January"
+    },
+    {
+     "Event_ID": "EV-002",
+     "Start_Date": "2019-02-05",
+     "End_Date": "2019-02-14",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Holiday",
+     "Description": "Lunar New Year holiday period"
+    },
+    {
+     "Event_ID": "EV-003",
+     "Start_Date": "2019-05-06",
+     "End_Date": "2019-06-04",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Holiday",
+     "Description": "Ramadan"
+    },
+    {
+     "Event_ID": "EV-004",
+     "Start_Date": "2019-07",
+     "End_Date": "2019-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "North America",
+     "Event_Type": "Holiday",
+     "Description": "North American summer retooling weeks"
+    },
+    {
+     "Event_ID": "EV-005",
+     "Start_Date": "2019-08",
+     "End_Date": "2019-08",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Holiday",
+     "Description": "European summer plant shutdowns"
+    },
+    {
+     "Event_ID": "EV-006",
+     "Start_Date": "2019-10",
+     "End_Date": "2019-10",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Corporate",
+     "Description": "Celeris rebrands product catalogue"
+    },
+    {
+     "Event_ID": "EV-007",
+     "Start_Date": "2020-01",
+     "End_Date": "2020-01",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Annual list-price increase of about 2.0% effective 1 January"
+    },
+    {
+     "Event_ID": "EV-008",
+     "Start_Date": "2020-01-25",
+     "End_Date": "2020-02-03",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Holiday",
+     "Description": "Lunar New Year holiday period"
+    },
+    {
+     "Event_ID": "EV-009",
+     "Start_Date": "2020-02",
+     "End_Date": "2020-03",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Disruption",
+     "Description": "COVID-19 lockdowns and plant closures"
+    },
+    {
+     "Event_ID": "EV-010",
+     "Start_Date": "2020-03",
+     "End_Date": "2020-05",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Disruption",
+     "Description": "COVID-19 lockdowns and plant closures"
+    },
+    {
+     "Event_ID": "EV-011",
+     "Start_Date": "2020-04",
+     "End_Date": "2020-06",
+     "Scope_Type": "Region",
+     "Scope_Value": "India",
+     "Event_Type": "Disruption",
+     "Description": "COVID-19 lockdowns and plant closures"
+    },
+    {
+     "Event_ID": "EV-012",
+     "Start_Date": "2020-04",
+     "End_Date": "2020-06",
+     "Scope_Type": "Region",
+     "Scope_Value": "Latin America",
+     "Event_Type": "Disruption",
+     "Description": "COVID-19 lockdowns and plant closures"
+    },
+    {
+     "Event_ID": "EV-013",
+     "Start_Date": "2020-04",
+     "End_Date": "2020-06",
+     "Scope_Type": "Region",
+     "Scope_Value": "North America",
+     "Event_Type": "Disruption",
+     "Description": "COVID-19 lockdowns and plant closures"
+    },
+    {
+     "Event_ID": "EV-014",
+     "Start_Date": "2020-04-24",
+     "End_Date": "2020-05-23",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Holiday",
+     "Description": "Ramadan"
+    },
+    {
+     "Event_ID": "EV-015",
+     "Start_Date": "2020-07",
+     "End_Date": "2020-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "North America",
+     "Event_Type": "Holiday",
+     "Description": "North American summer retooling weeks"
+    },
+    {
+     "Event_ID": "EV-016",
+     "Start_Date": "2020-08",
+     "End_Date": "2020-08",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Holiday",
+     "Description": "European summer plant shutdowns"
+    },
+    {
+     "Event_ID": "EV-017",
+     "Start_Date": "2021-01",
+     "End_Date": "2021-01",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Annual list-price increase of about 2.5% effective 1 January"
+    },
+    {
+     "Event_ID": "EV-018",
+     "Start_Date": "2021-02-12",
+     "End_Date": "2021-02-21",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Holiday",
+     "Description": "Lunar New Year holiday period"
+    },
+    {
+     "Event_ID": "EV-019",
+     "Start_Date": "2021-03",
+     "End_Date": "2022-09",
+     "Scope_Type": "Product_Family",
+     "Scope_Value": "Electrical Assemblies",
+     "Event_Type": "Supply Constraint",
+     "Description": "Global semiconductor shortage - Celeris shipments allocated below customer demand"
+    },
+    {
+     "Event_ID": "EV-020",
+     "Start_Date": "2021-04-13",
+     "End_Date": "2021-05-12",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Holiday",
+     "Description": "Ramadan"
+    },
+    {
+     "Event_ID": "EV-021",
+     "Start_Date": "2021-07",
+     "End_Date": "2021-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "North America",
+     "Event_Type": "Holiday",
+     "Description": "North American summer retooling weeks"
+    },
+    {
+     "Event_ID": "EV-022",
+     "Start_Date": "2021-08",
+     "End_Date": "2021-08",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Holiday",
+     "Description": "European summer plant shutdowns"
+    },
+    {
+     "Event_ID": "EV-023",
+     "Start_Date": "2022-01",
+     "End_Date": "2022-01",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Annual list-price increase of about 5.0% effective 1 January"
+    },
+    {
+     "Event_ID": "EV-024",
+     "Start_Date": "2022-01",
+     "End_Date": "2022-01",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Market Entry",
+     "Description": "Celeris opens Middle East & Africa sales region"
+    },
+    {
+     "Event_ID": "EV-025",
+     "Start_Date": "2022-02-01",
+     "End_Date": "2022-02-10",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Holiday",
+     "Description": "Lunar New Year holiday period"
+    },
+    {
+     "Event_ID": "EV-026",
+     "Start_Date": "2022-04-02",
+     "End_Date": "2022-05-01",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Holiday",
+     "Description": "Ramadan"
+    },
+    {
+     "Event_ID": "EV-027",
+     "Start_Date": "2022-07",
+     "End_Date": "2022-12",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Temporary 6% raw-material surcharge on all invoices"
+    },
+    {
+     "Event_ID": "EV-028",
+     "Start_Date": "2022-07",
+     "End_Date": "2022-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "North America",
+     "Event_Type": "Holiday",
+     "Description": "North American summer retooling weeks"
+    },
+    {
+     "Event_ID": "EV-029",
+     "Start_Date": "2022-08",
+     "End_Date": "2022-08",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Holiday",
+     "Description": "European summer plant shutdowns"
+    },
+    {
+     "Event_ID": "EV-030",
+     "Start_Date": "2022-11",
+     "End_Date": "2022-11",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Announcement",
+     "Description": "2023 price increase (about 9%) announced to customers on 15 November 2022"
+    },
+    {
+     "Event_ID": "EV-031",
+     "Start_Date": "2023-01",
+     "End_Date": "2023-01",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Annual list-price increase of about 9.0% effective 1 January"
+    },
+    {
+     "Event_ID": "EV-032",
+     "Start_Date": "2023-01-22",
+     "End_Date": "2023-01-31",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Holiday",
+     "Description": "Lunar New Year holiday period"
+    },
+    {
+     "Event_ID": "EV-033",
+     "Start_Date": "2023-03",
+     "End_Date": "2023-05",
+     "Scope_Type": "Region",
+     "Scope_Value": "Latin America",
+     "Event_Type": "System",
+     "Description": "ERP migration in Latin America - some transactions were not migrated"
+    },
+    {
+     "Event_ID": "EV-034",
+     "Start_Date": "2023-03-23",
+     "End_Date": "2023-04-21",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Holiday",
+     "Description": "Ramadan"
+    },
+    {
+     "Event_ID": "EV-035",
+     "Start_Date": "2023-07",
+     "End_Date": "2023-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Corporate",
+     "Description": "New regional sales director appointed"
+    },
+    {
+     "Event_ID": "EV-036",
+     "Start_Date": "2023-07",
+     "End_Date": "2023-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "North America",
+     "Event_Type": "Holiday",
+     "Description": "North American summer retooling weeks"
+    },
+    {
+     "Event_ID": "EV-037",
+     "Start_Date": "2023-08",
+     "End_Date": "2023-08",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Holiday",
+     "Description": "European summer plant shutdowns"
+    },
+    {
+     "Event_ID": "EV-038",
+     "Start_Date": "2023-10",
+     "End_Date": "2023-11",
+     "Scope_Type": "Customer",
+     "Scope_Value": "Nexon Motor Group | Europe",
+     "Event_Type": "Customer Event",
+     "Description": "Labour strike at Nexon Motor Group European assembly plants"
+    },
+    {
+     "Event_ID": "EV-039",
+     "Start_Date": "2024-01",
+     "End_Date": "2024-03",
+     "Scope_Type": "Channel",
+     "Scope_Value": "Export",
+     "Event_Type": "Logistics",
+     "Description": "Red Sea shipping disruption delays export shipments to Europe and MEA"
+    },
+    {
+     "Event_ID": "EV-040",
+     "Start_Date": "2024-01",
+     "End_Date": "2024-01",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Annual list-price increase of about 4.5% effective 1 January"
+    },
+    {
+     "Event_ID": "EV-041",
+     "Start_Date": "2024-02-10",
+     "End_Date": "2024-02-19",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Holiday",
+     "Description": "Lunar New Year holiday period"
+    },
+    {
+     "Event_ID": "EV-042",
+     "Start_Date": "2024-03-11",
+     "End_Date": "2024-04-09",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Holiday",
+     "Description": "Ramadan"
+    },
+    {
+     "Event_ID": "EV-043",
+     "Start_Date": "2024-04",
+     "End_Date": "2024-04",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Marketing",
+     "Description": "Hannover Messe trade fair participation"
+    },
+    {
+     "Event_ID": "EV-044",
+     "Start_Date": "2024-07",
+     "End_Date": "2024-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "North America",
+     "Event_Type": "Holiday",
+     "Description": "North American summer retooling weeks"
+    },
+    {
+     "Event_ID": "EV-045",
+     "Start_Date": "2024-08",
+     "End_Date": "2024-08",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Holiday",
+     "Description": "European summer plant shutdowns"
+    },
+    {
+     "Event_ID": "EV-046",
+     "Start_Date": "2025-01",
+     "End_Date": "2025-01",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Annual list-price increase of about 3.7% effective 1 January"
+    },
+    {
+     "Event_ID": "EV-047",
+     "Start_Date": "2025-01-29",
+     "End_Date": "2025-02-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Holiday",
+     "Description": "Lunar New Year holiday period"
+    },
+    {
+     "Event_ID": "EV-048",
+     "Start_Date": "2025-02",
+     "End_Date": "2025-02",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "System",
+     "Description": "CRM platform upgrade"
+    },
+    {
+     "Event_ID": "EV-049",
+     "Start_Date": "2025-03-01",
+     "End_Date": "2025-03-30",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Holiday",
+     "Description": "Ramadan"
+    },
+    {
+     "Event_ID": "EV-050",
+     "Start_Date": "2025-07",
+     "End_Date": "2025-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "North America",
+     "Event_Type": "Holiday",
+     "Description": "North American summer retooling weeks"
+    },
+    {
+     "Event_ID": "EV-051",
+     "Start_Date": "2025-08",
+     "End_Date": "2025-08",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Holiday",
+     "Description": "European summer plant shutdowns"
+    },
+    {
+     "Event_ID": "EV-052",
+     "Start_Date": "2025-09",
+     "End_Date": "",
+     "Scope_Type": "Customer",
+     "Scope_Value": "Helios Auto Parts | India",
+     "Event_Type": "Customer Event",
+     "Description": "Helios Auto Parts commissions second Indian assembly line (permanent capacity increase)"
+    },
+    {
+     "Event_ID": "EV-053",
+     "Start_Date": "2026-01",
+     "End_Date": "2026-01",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Annual list-price increase of about 3.7% effective 1 January"
+    },
+    {
+     "Event_ID": "EV-054",
+     "Start_Date": "2026-02-17",
+     "End_Date": "2026-02-26",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Holiday",
+     "Description": "Lunar New Year holiday period"
+    },
+    {
+     "Event_ID": "EV-055",
+     "Start_Date": "2026-02-18",
+     "End_Date": "2026-03-19",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Holiday",
+     "Description": "Ramadan"
+    },
+    {
+     "Event_ID": "EV-056",
+     "Start_Date": "2026-07",
+     "End_Date": "2026-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "North America",
+     "Event_Type": "Holiday",
+     "Description": "North American summer retooling weeks"
+    },
+    {
+     "Event_ID": "EV-057",
+     "Start_Date": "2026-08",
+     "End_Date": "2026-08",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Holiday",
+     "Description": "European summer plant shutdowns"
+    },
+    {
+     "Event_ID": "EV-058",
+     "Start_Date": "2026-09",
+     "End_Date": "2026-09",
+     "Scope_Type": "Region",
+     "Scope_Value": "India",
+     "Event_Type": "Marketing",
+     "Description": "Dealer conference, Pune"
+    },
+    {
+     "Event_ID": "EV-059",
+     "Start_Date": "2027-01",
+     "End_Date": "2027-01",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Annual list-price increase of about 4.5% effective 1 January"
+    },
+    {
+     "Event_ID": "EV-060",
+     "Start_Date": "2027-02-06",
+     "End_Date": "2027-02-15",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Holiday",
+     "Description": "Lunar New Year holiday period"
+    },
+    {
+     "Event_ID": "EV-061",
+     "Start_Date": "2027-02-08",
+     "End_Date": "2027-03-09",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Holiday",
+     "Description": "Ramadan"
+    },
+    {
+     "Event_ID": "EV-062",
+     "Start_Date": "2027-07",
+     "End_Date": "2027-08",
+     "Scope_Type": "Customer",
+     "Scope_Value": "Orion Driveline | North America",
+     "Event_Type": "Customer Event",
+     "Description": "Planned retooling shutdown at Orion Driveline North American plants"
+    },
+    {
+     "Event_ID": "EV-063",
+     "Start_Date": "2027-07",
+     "End_Date": "2027-07",
+     "Scope_Type": "Region",
+     "Scope_Value": "North America",
+     "Event_Type": "Holiday",
+     "Description": "North American summer retooling weeks"
+    },
+    {
+     "Event_ID": "EV-064",
+     "Start_Date": "2027-08",
+     "End_Date": "2027-08",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Holiday",
+     "Description": "European summer plant shutdowns"
+    },
+    {
+     "Event_ID": "EV-065",
+     "Start_Date": "2028-01",
+     "End_Date": "2028-01",
+     "Scope_Type": "Global",
+     "Scope_Value": "All",
+     "Event_Type": "Price Change",
+     "Description": "Annual list-price increase of about 4.0% effective 1 January"
+    },
+    {
+     "Event_ID": "EV-066",
+     "Start_Date": "2028-01-26",
+     "End_Date": "2028-02-04",
+     "Scope_Type": "Region",
+     "Scope_Value": "Asia Pacific",
+     "Event_Type": "Holiday",
+     "Description": "Lunar New Year holiday period"
+    },
+    {
+     "Event_ID": "EV-067",
+     "Start_Date": "2028-01-28",
+     "End_Date": "2028-02-26",
+     "Scope_Type": "Region",
+     "Scope_Value": "Middle East & Africa",
+     "Event_Type": "Holiday",
+     "Description": "Ramadan"
+    },
+    {
+     "Event_ID": "EV-068",
+     "Start_Date": "2028-08",
+     "End_Date": "2028-08",
+     "Scope_Type": "Region",
+     "Scope_Value": "Europe",
+     "Event_Type": "Holiday",
+     "Description": "European summer plant shutdowns"
+    }
+   ]
+  }
+ },
+ "stockouts": {
+  "checks": {
+   "date_formats": {
+    "YYYY-MM": {
+     "rows": 5830,
+     "examples": [
+      "2019-01",
+      "2019-02",
+      "2019-03"
+     ]
+    }
+   },
+   "date_range": [
+    "2019-01",
+    "2026-10"
+   ],
+   "keys_with_more_than_one_row": 0,
+   "rows_by_year": {
+    "2019": 152,
+    "2020": 159,
+    "2021": 2198,
+    "2022": 2448,
+    "2023": 186,
+    "2024": 225,
+    "2025": 264,
+    "2026": 198
+   },
+   "rows_by_reason": {
+    "Semiconductor allocation": 4314,
+    "Logistics delay": 391,
+    "Supplier quality hold": 381,
+    "Capacity constraint": 377,
+    "Tooling breakdown": 367
+   },
+   "rows_by_family_prefix": {
+    "ELA": 4496,
+    "HYD": 248,
+    "PMP": 241,
+    "THM": 229,
+    "PTC": 221,
+    "CSS": 203,
+    "BSS": 192
+   },
+   "rows_by_region": {
+    "Europe": 1084,
+    "Latin America": 1070,
+    "Asia Pacific": 1056,
+    "India": 1050,
+    "North America": 979,
+    "Middle East & Africa": 591
+   },
+   "reason_by_year": {
+    "2019": {
+     "Logistics delay": 47,
+     "Supplier quality hold": 40,
+     "Tooling breakdown": 35,
+     "Capacity constraint": 30
+    },
+    "2020": {
+     "Tooling breakdown": 47,
+     "Supplier quality hold": 46,
+     "Capacity constraint": 34,
+     "Logistics delay": 32
+    },
+    "2021": {
+     "Semiconductor allocation": 2043,
+     "Logistics delay": 45,
+     "Tooling breakdown": 44,
+     "Capacity constraint": 35,
+     "Supplier quality hold": 31
+    },
+    "2022": {
+     "Semiconductor allocation": 2271,
+     "Supplier quality hold": 47,
+     "Logistics delay": 47,
+     "Capacity constraint": 45,
+     "Tooling breakdown": 38
+    },
+    "2023": {
+     "Tooling breakdown": 54,
+     "Logistics delay": 49,
+     "Capacity constraint": 44,
+     "Supplier quality hold": 39
+    },
+    "2024": {
+     "Supplier quality hold": 69,
+     "Capacity constraint": 60,
+     "Logistics delay": 49,
+     "Tooling breakdown": 47
+    },
+    "2025": {
+     "Capacity constraint": 76,
+     "Logistics delay": 71,
+     "Supplier quality hold": 59,
+     "Tooling breakdown": 58
+    },
+    "2026": {
+     "Capacity constraint": 53,
+     "Logistics delay": 51,
+     "Supplier quality hold": 50,
+     "Tooling breakdown": 44
+    }
+   },
+   "electrical_rows_2021_03_to_2022_09": 4314,
+   "rows_with_zero_requested": 870,
+   "rows_with_zero_requested_and_zero_carried": 825,
+   "identity_lost_equals_req_plus_carried_minus_shipped_minus_backordered_fails": 0,
+   "identity_error_values": {},
+   "fill_rate_differs_from_shipped_over_available_by_5pts": 558,
+   "shipped_exceeds_requested_plus_carried": 0,
+   "share_of_requested_lost": 0.3477,
+   "share_of_requested_backordered": 0.0718,
+   "blank_cells": {},
+   "backorder_chain": {
+    "rows_with_backorder": 1321,
+    "next_month_also_listed": 251,
+    "of_which_carried_in_equals_backordered": 251,
+    "next_month_not_listed": 1070,
+    "carried_in_positive_but_previous_month_not_listed": 64
+   },
+   "versus_train": {
+    "stockout_rows_with_a_train_row": 5636,
+    "stockout_rows_without_a_train_row_or_blank_units": 194,
+    "train_units_equal_shipped": 5574,
+    "train_units_equal_requested": 0,
+    "train_units_equal_requested_plus_carried": 0,
+    "train_units_minus_shipped (top non-zero)": {
+     "-15": 6,
+     "-13": 5,
+     "-11": 3,
+     "-31": 3,
+     "-20": 3,
+     "-9": 3,
+     "-12": 2,
+     "-6": 2,
+     "891": 2,
+     "-8": 2,
+     "-18": 2,
+     "-40": 2,
+     "-27": 1,
+     "-48": 1,
+     "-128": 1
+    },
+    "ratio_train_units_over_shipped (top, non-equal)": {
+     "-1.0": 14,
+     "0.1": 6,
+     "0.118": 6,
+     "100.0": 4,
+     "0.0714": 3,
+     "0.0909": 3,
+     "0.0833": 3,
+     "0.111": 3,
+     "0.105": 2,
+     "10.0": 2,
+     "0.114": 2,
+     "0.0769": 2
+    }
+   },
+   "month_after_unlisted": {
+    "cases_with_positive_train_units_next_month": 1019,
+    "median_of_next_month_units_over_series_median": 1.116,
+    "median_of_(next_month_units_minus_backordered)_over_series_median": 0.882,
+    "cases_where_next_month_units_below_backordered": 16,
+    "cases_where_next_month_train_units_are_zero": 1
+   }
+  }
+ },
+ "sample": {
+  "head": [
+   {
+    "Date": "2026-11",
+    "SKU_ID": "BSS-001",
+    "Region": "North America",
+    "Units_Sold_Forecast": "50"
+   },
+   {
+    "Date": "2026-12",
+    "SKU_ID": "BSS-001",
+    "Region": "North America",
+    "Units_Sold_Forecast": "50"
+   },
+   {
+    "Date": "2027-01",
+    "SKU_ID": "BSS-001",
+    "Region": "North America",
+    "Units_Sold_Forecast": "50"
+   },
+   {
+    "Date": "2027-02",
+    "SKU_ID": "BSS-001",
+    "Region": "North America",
+    "Units_Sold_Forecast": "50"
+   },
+   {
+    "Date": "2027-03",
+    "SKU_ID": "BSS-001",
+    "Region": "North America",
+    "Units_Sold_Forecast": "50"
+   }
+  ]
+ }
+}

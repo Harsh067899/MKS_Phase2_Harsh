@@ -91,7 +91,7 @@ def resolve_units(df: pd.DataFrame, log: Log) -> None:
         shift |= _near(q, k)
     log.add(df, shift, "Unit_Price_USD", "price_decimal_shift", "Proven", "Rule 4: price differs from the SKU-year list price by a power of ten", p, P)
     off = (p > 0) & P.notna() & ~_near(q, 1.0, 0.002) & ~shift
-    log.add(df, off, "Unit_Price_USD", "price_off_list", "Proven", "Rule 4: price differs from the single SKU-year list price used in every region", p, P)
+    log.add(df, off, "Unit_Price_USD", "price_other_currency", "Proven", "Rule 4: prices are in USD and the same in every region; this price is a fixed fraction of the list price, as when it is entered in another currency", p, P)
 
     # typical order size per series, from rows that reconcile untouched
     tidy = (u > 0) & ((u % 1) == 0) & _near(q, 1.0, 0.002) & ((r - u * P).abs() <= 0.02)
@@ -326,10 +326,23 @@ def clean_sales(train: pd.DataFrame, master: pd.DataFrame, test: pd.DataFrame, s
         "rows_by_grade": clean["Grade"].value_counts().to_dict(),
         "units_total_by_year": {str(y): float(v) for y, v in clean.groupby(clean["Date"].str[:4])["Units_Sold"].sum().items()},
         "price_and_revenue_missing_rows_vs_series_median": full.loc[full["_fixes"].str.contains("price_and_revenue_missing"), ["_U", "_m"]].eval("_U / _m").describe().round(3).to_dict(),
-        "price_off_list_ratio_top": (df.loc[df["_fixes"].str.contains("price_off_list"), "_p"] / df.loc[df["_fixes"].str.contains("price_off_list"), "_P"]).round(2).value_counts().head(10).to_dict(),
+        "price_other_currency_ratio_top": (df.loc[df["_fixes"].str.contains("price_other_currency"), "_p"] / df.loc[df["_fixes"].str.contains("price_other_currency"), "_P"]).round(2).value_counts().head(10).to_dict(),
         "decimal_noise_size_quantiles": (df.loc[df["_fixes"].str.contains("units_decimal_noise"), "_u"].abs() - df.loc[df["_fixes"].str.contains("units_decimal_noise"), "_U"]).abs().quantile([.5, .9, 1]).round(3).to_dict(),
         "units_revenue_conflict_examples": df.loc[df["_fixes"].str.contains("units_revenue_conflict"), raw_cols].head(6).to_dict("records"),
         "superseded_examples": superseded.head(2).to_dict("records"),
+    }
+    raw_units = N.to_number(train["Units_Sold"])
+    checks["before_after"] = {
+        "Rows": [int(len(train)), int(len(clean))],
+        "Distinct region spellings": [int(train["Region"].nunique()), int(clean["Region"].nunique())],
+        "Distinct channel spellings": [int(train["Sales_Channel"].nunique()), int(clean["Sales_Channel"].nunique())],
+        "Distinct customer spellings": [int(train["Customer_Name"].nunique()), int(clean["Customer_Name"].nunique())],
+        "Distinct SKU spellings": [int(train["SKU_ID"].nunique()), int(clean["SKU_ID"].nunique())],
+        "Distinct date formats": [int(N.month_index(train["Date"])[1].nunique()), 1],
+        "Rows with blank or unreadable units": [int(raw_units.isna().sum()), int(clean["Units_Sold"].isna().sum())],
+        "Rows with negative units": [int((raw_units < 0).sum()), int((clean["Units_Sold"] < 0).sum())],
+        "Largest single quantity": [float(raw_units.max()), float(clean["Units_Sold"].max())],
+        "Total units as recorded": [float(raw_units.sum()), float(clean["Units_Sold"].sum())],
     }
     first_sale = clean[clean["Units_Sold"] > 0].groupby("SKU_ID")["Date"].min()
     early = first_sale[first_sale < first_sale.index.map(ms["Launch_Date"])]

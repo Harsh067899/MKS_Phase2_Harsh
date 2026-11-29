@@ -34111,9 +34111,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2027-03,PMP-003,North America,37
 2027-04,PMP-003,North America,34
 2027-05,PMP-003,North America,32
-2027-06,PMP-003,North America,31
+2027-06,PMP-003,North America,23
 2027-07,PMP-003,North America,0
-2027-08,PMP-003,North America,9
+2027-08,PMP-003,North America,4
 2027-09,PMP-003,North America,0
 2027-10,PMP-003,North America,0
 2027-11,PMP-003,North America,0
@@ -34168,9 +34168,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2027-03,PMP-003,India,76
 2027-04,PMP-003,India,72
 2027-05,PMP-003,India,65
-2027-06,PMP-003,India,59
-2027-07,PMP-003,India,62
-2027-08,PMP-003,India,61
+2027-06,PMP-003,India,44
+2027-07,PMP-003,India,34
+2027-08,PMP-003,India,27
 2027-09,PMP-003,India,0
 2027-10,PMP-003,India,0
 2027-11,PMP-003,India,0
@@ -34187,9 +34187,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2027-03,PMP-003,Latin America,25
 2027-04,PMP-003,Latin America,24
 2027-05,PMP-003,Latin America,22
-2027-06,PMP-003,Latin America,21
-2027-07,PMP-003,Latin America,22
-2027-08,PMP-003,Latin America,21
+2027-06,PMP-003,Latin America,15
+2027-07,PMP-003,Latin America,12
+2027-08,PMP-003,Latin America,9
 2027-09,PMP-003,Latin America,0
 2027-10,PMP-003,Latin America,0
 2027-11,PMP-003,Latin America,0
@@ -34206,9 +34206,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2027-03,PMP-003,Middle East & Africa,22
 2027-04,PMP-003,Middle East & Africa,20
 2027-05,PMP-003,Middle East & Africa,20
-2027-06,PMP-003,Middle East & Africa,18
-2027-07,PMP-003,Middle East & Africa,18
-2027-08,PMP-003,Middle East & Africa,18
+2027-06,PMP-003,Middle East & Africa,13
+2027-07,PMP-003,Middle East & Africa,10
+2027-08,PMP-003,Middle East & Africa,8
 2027-09,PMP-003,Middle East & Africa,0
 2027-10,PMP-003,Middle East & Africa,0
 2027-11,PMP-003,Middle East & Africa,0
@@ -35871,9 +35871,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2028-03,PMP-019,North America,27
 2028-04,PMP-019,North America,27
 2028-05,PMP-019,North America,27
-2027-06,PMP-020,India,132
-2027-07,PMP-020,India,131
-2027-08,PMP-020,India,129
+2027-06,PMP-020,India,35
+2027-07,PMP-020,India,59
+2027-08,PMP-020,India,73
 2027-09,PMP-020,India,131
 2027-10,PMP-020,India,134
 2027-11,PMP-020,India,131
@@ -35883,9 +35883,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2028-03,PMP-020,India,132
 2028-04,PMP-020,India,134
 2028-05,PMP-020,India,133
-2027-06,PMP-020,Middle East & Africa,39
-2027-07,PMP-020,Middle East & Africa,39
-2027-08,PMP-020,Middle East & Africa,39
+2027-06,PMP-020,Middle East & Africa,10
+2027-07,PMP-020,Middle East & Africa,18
+2027-08,PMP-020,Middle East & Africa,22
 2027-09,PMP-020,Middle East & Africa,39
 2027-10,PMP-020,Middle East & Africa,39
 2027-11,PMP-020,Middle East & Africa,40
@@ -35895,9 +35895,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2028-03,PMP-020,Middle East & Africa,40
 2028-04,PMP-020,Middle East & Africa,40
 2028-05,PMP-020,Middle East & Africa,40
-2027-06,PMP-020,Latin America,46
-2027-07,PMP-020,Latin America,47
-2027-08,PMP-020,Latin America,46
+2027-06,PMP-020,Latin America,12
+2027-07,PMP-020,Latin America,21
+2027-08,PMP-020,Latin America,26
 2027-09,PMP-020,Latin America,46
 2027-10,PMP-020,Latin America,47
 2027-11,PMP-020,Latin America,46
@@ -35907,9 +35907,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2028-03,PMP-020,Latin America,46
 2028-04,PMP-020,Latin America,47
 2028-05,PMP-020,Latin America,47
-2027-06,PMP-020,North America,64
-2027-07,PMP-020,North America,12
-2027-08,PMP-020,North America,63
+2027-06,PMP-020,North America,17
+2027-07,PMP-020,North America,5
+2027-08,PMP-020,North America,36
 2027-09,PMP-020,North America,62
 2027-10,PMP-020,North America,63
 2027-11,PMP-020,North America,62
@@ -42744,9 +42744,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2026-12,PTC-005,Asia Pacific,43
 2027-01,PTC-005,Asia Pacific,35
 2027-02,PTC-005,Asia Pacific,24
-2027-03,PTC-005,Asia Pacific,35
-2027-04,PTC-005,Asia Pacific,30
-2027-05,PTC-005,Asia Pacific,31
+2027-03,PTC-005,Asia Pacific,26
+2027-04,PTC-005,Asia Pacific,17
+2027-05,PTC-005,Asia Pacific,14
 2027-06,PTC-005,Asia Pacific,0
 2027-07,PTC-005,Asia Pacific,0
 2027-08,PTC-005,Asia Pacific,0
@@ -42782,9 +42782,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2026-12,PTC-005,Latin America,4
 2027-01,PTC-005,Latin America,4
 2027-02,PTC-005,Latin America,5
-2027-03,PTC-005,Latin America,4
-2027-04,PTC-005,Latin America,4
-2027-05,PTC-005,Latin America,5
+2027-03,PTC-005,Latin America,3
+2027-04,PTC-005,Latin America,2
+2027-05,PTC-005,Latin America,2
 2027-06,PTC-005,Latin America,0
 2027-07,PTC-005,Latin America,0
 2027-08,PTC-005,Latin America,0
@@ -42801,9 +42801,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2026-12,PTC-005,Middle East & Africa,32
 2027-01,PTC-005,Middle East & Africa,31
 2027-02,PTC-005,Middle East & Africa,26
-2027-03,PTC-005,Middle East & Africa,31
-2027-04,PTC-005,Middle East & Africa,26
-2027-05,PTC-005,Middle East & Africa,25
+2027-03,PTC-005,Middle East & Africa,23
+2027-04,PTC-005,Middle East & Africa,14
+2027-05,PTC-005,Middle East & Africa,11
 2027-06,PTC-005,Middle East & Africa,0
 2027-07,PTC-005,Middle East & Africa,0
 2027-08,PTC-005,Middle East & Africa,0
@@ -45153,9 +45153,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2028-03,PTC-028,India,43
 2028-04,PTC-028,India,42
 2028-05,PTC-028,India,38
-2027-03,PTC-029,Middle East & Africa,65
-2027-04,PTC-029,Middle East & Africa,72
-2027-05,PTC-029,Middle East & Africa,71
+2027-03,PTC-029,Middle East & Africa,17
+2027-04,PTC-029,Middle East & Africa,33
+2027-05,PTC-029,Middle East & Africa,40
 2027-06,PTC-029,Middle East & Africa,71
 2027-07,PTC-029,Middle East & Africa,67
 2027-08,PTC-029,Middle East & Africa,64
@@ -45168,9 +45168,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2028-03,PTC-029,Middle East & Africa,63
 2028-04,PTC-029,Middle East & Africa,65
 2028-05,PTC-029,Middle East & Africa,64
-2027-03,PTC-029,Latin America,11
-2027-04,PTC-029,Latin America,12
-2027-05,PTC-029,Latin America,12
+2027-03,PTC-029,Latin America,3
+2027-04,PTC-029,Latin America,5
+2027-05,PTC-029,Latin America,7
 2027-06,PTC-029,Latin America,12
 2027-07,PTC-029,Latin America,12
 2027-08,PTC-029,Latin America,11
@@ -45183,9 +45183,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2028-03,PTC-029,Latin America,10
 2028-04,PTC-029,Latin America,11
 2028-05,PTC-029,Latin America,11
-2027-03,PTC-029,Asia Pacific,79
-2027-04,PTC-029,Asia Pacific,79
-2027-05,PTC-029,Asia Pacific,81
+2027-03,PTC-029,Asia Pacific,21
+2027-04,PTC-029,Asia Pacific,36
+2027-05,PTC-029,Asia Pacific,46
 2027-06,PTC-029,Asia Pacific,81
 2027-07,PTC-029,Asia Pacific,76
 2027-08,PTC-029,Asia Pacific,71
@@ -50510,9 +50510,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2027-07,THM-001,North America,26
 2027-08,THM-001,North America,32
 2027-09,THM-001,North America,27
-2027-10,THM-001,North America,28
-2027-11,THM-001,North America,26
-2027-12,THM-001,North America,25
+2027-10,THM-001,North America,21
+2027-11,THM-001,North America,14
+2027-12,THM-001,North America,11
 2028-01,THM-001,North America,0
 2028-02,THM-001,North America,0
 2028-03,THM-001,North America,0
@@ -50529,9 +50529,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2027-07,THM-001,Europe,144
 2027-08,THM-001,Europe,73
 2027-09,THM-001,Europe,78
-2027-10,THM-001,Europe,90
-2027-11,THM-001,Europe,68
-2027-12,THM-001,Europe,56
+2027-10,THM-001,Europe,66
+2027-11,THM-001,Europe,37
+2027-12,THM-001,Europe,24
 2028-01,THM-001,Europe,0
 2028-02,THM-001,Europe,0
 2028-03,THM-001,Europe,0
@@ -50586,9 +50586,9 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2027-07,THM-001,Latin America,35
 2027-08,THM-001,Latin America,33
 2027-09,THM-001,Latin America,28
-2027-10,THM-001,Latin America,30
-2027-11,THM-001,Latin America,26
-2027-12,THM-001,Latin America,22
+2027-10,THM-001,Latin America,22
+2027-11,THM-001,Latin America,14
+2027-12,THM-001,Latin America,9
 2028-01,THM-001,Latin America,0
 2028-02,THM-001,Latin America,0
 2028-03,THM-001,Latin America,0
@@ -51620,25 +51620,25 @@ Date,SKU_ID,Region,Units_Sold_Forecast
 2028-03,THM-011,Middle East & Africa,20
 2028-04,THM-011,Middle East & Africa,20
 2028-05,THM-011,Middle East & Africa,19
-2027-10,THM-012,North America,63
-2027-11,THM-012,North America,62
-2027-12,THM-012,North America,61
+2027-10,THM-012,North America,17
+2027-11,THM-012,North America,28
+2027-12,THM-012,North America,35
 2028-01,THM-012,North America,57
 2028-02,THM-012,North America,62
 2028-03,THM-012,North America,64
 2028-04,THM-012,North America,64
 2028-05,THM-012,North America,64
-2027-10,THM-012,Europe,228
-2027-11,THM-012,Europe,204
-2027-12,THM-012,Europe,169
+2027-10,THM-012,Europe,61
+2027-11,THM-012,Europe,93
+2027-12,THM-012,Europe,96
 2028-01,THM-012,Europe,220
 2028-02,THM-012,Europe,171
 2028-03,THM-012,Europe,170
 2028-04,THM-012,Europe,216
 2028-05,THM-012,Europe,200
-2027-10,THM-012,Latin America,58
-2027-11,THM-012,Latin America,56
-2027-12,THM-012,Latin America,52
+2027-10,THM-012,Latin America,15
+2027-11,THM-012,Latin America,25
+2027-12,THM-012,Latin America,29
 2028-01,THM-012,Latin America,47
 2028-02,THM-012,Latin America,53
 2028-03,THM-012,Latin America,56

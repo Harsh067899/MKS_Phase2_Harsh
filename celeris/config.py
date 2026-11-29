@@ -33,3 +33,5 @@ CYCLE_MIN_ACCURACY = 0.85      # share of the last 24 months a 1, 2 or 3-month p
 BACKTEST_ORIGIN = "2025-03"    # first quick check: 19 months ahead, ending at the last month of history
 MODEL = {"first_origin": "2021-06", "origin_step": 3, "eval_origins": ["2024-03", "2024-09", "2025-03"]}  # each eval: 19 months ahead, trained only on months up to the origin
 ANOMALY = {"spike": 2.5, "dip": 0.4}   # an order month this many times its series' rolling median is flagged
+LOST_ACCOUNT = {"silent_months": 6, "min_orders": 12}   # no order for this long, after at least this many order months
+LEVEL_SHIFT = {"min_side": 12, "ratio": 1.5, "strength": 4.0}   # order-size change between two stretches of a series

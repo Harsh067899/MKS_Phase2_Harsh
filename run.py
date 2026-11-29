@@ -82,6 +82,14 @@ def stage_clean(data: Path, out: Path) -> dict:
             sub.to_csv(out / "submission_baseline.csv", index=False)
             m_sub.to_csv(out / "submission.csv", index=False)
             run_report["submission_from"] = "model: " + m_rep["best_method_by_average_wape"]
+    try:                                                        # the profile of the raw files, as part of the same run
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("celeris_profile", Path(__file__).resolve().parent / "scripts" / "profile.py")
+        prof = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(prof)
+        prof.run(data, out)
+    except Exception as e:                                      # profiling must never stop the pipeline
+        print(f"profile skipped: {type(e).__name__}: {e}")
     insights, ll = build_insights(ledger, log.issues(), macro, raw["master"], run_report)
     save(ll, out / "lead_lag")
     run_report["insights"] = insights

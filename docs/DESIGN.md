@@ -74,7 +74,7 @@ Order of operations in `clean_sales`:
 | Region | Alias table for the six regions | 6,117 |
 | Blank region | Recovered from Record_ID order (below) | 737 |
 | Channel, customer | Alias table; customer typos matched to the nearest known name | 3,683 and 2,455 |
-| Prices | List price per SKU and year = most common price across regions (rule 4), with the Jul to Dec 2022 surcharge handled separately | 999 decimal shifts, 498 off-list |
+| Prices | List price per SKU and year = most common price across regions (rule 4), with the Jul to Dec 2022 surcharge handled separately | 999 decimal shifts, 498 in another currency |
 | Units | Three-way check of units, price and revenue (below) | see table |
 | Lost rows | Record_ID gaps (below) | 982 |
 | Stockouts file | Measured against `Shipped_Units` first, then used to fill what cleaning could not | 63 |
@@ -91,7 +91,7 @@ Order of operations in `clean_sales`:
 | Units exactly 10 or 100 times revenue ÷ list price | Units error; use revenue ÷ list price | Proven | 358 |
 | Revenue exactly 10 times units × list price | Revenue error; keep units | Inferred | 425 |
 | Price ten times list, row internally consistent, units far below the series' usual order | Entered per pack of ten and rounded; units ≈ 10 × entry (within 5) | Inferred | 385 |
-| Price off list by a non-power of ten, row internally consistent | Price and revenue wrong; keep units | Proven (price) | 498 |
+| Price at a fixed fraction of list (0.89 on every such row), row internally consistent | Price entered in another currency; price and revenue corrected, units kept | Proven (price) | 498 |
 | Negative units and revenue | Sign error | Inferred | 491 |
 | Dash or blank units with price 0 | No order | Inferred | 667 |
 | Units and revenue both blank on a priced row | Left missing | Unknown | 332 |
@@ -124,7 +124,7 @@ The unlisted shortage months are corrected only because the data supports it: th
 | Supply limit | Ledger rows where demand differs from shipments | 8,521 |
 | Demand event | Order months at 2.5 times or 0.4 times the series' rolling median, explained from the events calendar (disruption, holiday, customer event, logistics, early buying, payback) or kept as a one-off order | 3,921 |
 | Unexplained | Low months with no stockout and no calendar event; kept and flagged | 2,696 |
-| Structural change | Customer switch, ordering-cycle change, permanent level change | 115 |
+| Structural change | Customer switch, ordering-cycle change, permanent level change, lost account (no order for 6 or more months after 12 or more order months), level shift in order size (two stretches of at least 12 order months that differ by 1.5 times or more) | see `run_report.json` |
 | Master data conflict | Sales before the master launch date; a family under the wrong business unit | 2 |
  
 Each row carries a reason, the action taken and an evidence grade. Errors are fixed; events are kept.
@@ -136,7 +136,7 @@ Per series, at a given origin:
 - **Seasonality:** twelve factors per family and region from the last three full calendar years.
 - **Level:** mean deseasonalised order size over the order months of the last 12 months (falling back to 24, then all history).
 - **Forecast:** `Level × season × on-cycle month × order rate`.
-It is scored against two simpler benchmarks: seasonal naive and a flat 12-month mean.
+It is scored against simpler benchmarks: seasonal naive, a flat 12-month mean, and two intermittent-demand methods, Croston-SBA and TSB. The backtest also reports irregular series on their own.
  
 ### 3.5 Trained model (`celeris/model.py`)
  
@@ -167,6 +167,10 @@ Other parts:
 - **Ranges:** quantile models at 10% and 90%, widened by a factor set on one backtest (Sep 2024) and checked on another (Mar 2025).
 - **Receipts:** LightGBM's exact per-feature contributions are grouped and multiplied by Level, so each forecast is `offset + group contributions` in units. The largest gap between the parts and the forecast is below 1e-11.
 - **Special rows:** zero after an end-of-life month (156 rows); planned launches borrow their predecessor's profile through `Replaces_SKU` (117 rows); series too short to size borrow the family-region median (19 rows).
+- **Hand-over months:** a successor launches a few months before its predecessor ends. In past replacements the two shared one stream of demand, so in those months the forecast is split between them using the share past successors took. The rule applies only if the history shows the combined demand staying near the earlier level.
+- **Silent accounts:** a series with no order for 6 or more months is forecast at zero only if that beat the model on such series in every backtest that had any. Otherwise the model's number stands and the series is flagged.
+- **Rule factor:** each forecast row records whether a business rule scaled it, so the saved model, the what-if and the explanation stay consistent.
+- **Hierarchy check:** family, region and overall totals are compared in every run.
 - **Saved artefacts:** `model_p50.txt` and `forecast_features`, reloaded by the dashboard for the what-if and feature-by-feature views.
 ### 3.6 Insights (`celeris/insights.py`)
  
@@ -209,6 +213,8 @@ One Streamlit app with shared filters (family, region, channel, customer, SKU).
 | 12 | Calibrate ranges on one backtest, check on another | Calibrate and check on the same one | Coverage rose from 74% to 82% on data the calibration never saw |
 | 13 | Safety buffer sized for one month | Sum the monthly margins over 19 months | A buffer is held and topped up, not bought again each month |
 | 14 | Model replaces the baseline only if it wins | Always use the model | The more complex method has to prove itself |
+| 15 | Zero forecast for silent accounts only if the backtest supports it | Always zero, or never | A customer who stopped may come back; the data decides |
+| 16 | Split demand between predecessor and successor in hand-over months | Forecast both at full level | Past replacements show one stream of demand, not two |
  
 ## 5. What is new in this approach
  
@@ -240,9 +246,13 @@ None of this is a new algorithm. The contribution is in how standard methods are
 - Bias moved from -10% to +6% across the three backtests. The model does not foresee turns in overall demand.
 - Three backtest origins overlap in time, so they are not three independent tests.
 - The what-if view shows how the model responds. It is not a causal estimate, and the response to an indicator is not always one-directional.
-- Lead/lag links are associations. Many pairs were tested.
-- Planned launches start at the predecessor's level with no ramp. The planned customer shutdown in 2027 rests on one earlier example.
-- No Croston or TSB benchmark is included; irregular series use the order-rate baseline.
+- Lead/lag links are associations. Many pairs were tested. The global model uses a fixed 3-month macro lag across indicators rather than family-specific lags from the lead/lag scan.
+- The planned customer shutdown in 2027 is cut by about two-thirds. That rests on one earlier customer event, a strike, so the cut may be too deep.
+- **AI-use disclosure:** AI coding assistants were used to help structure, refactor, debug, and test the pipeline and Streamlit dashboard; all modelling choices, business-rule checks, backtest validations, and reported figures were verified directly on the data and test suite.
+- The model reads every indicator three months before the delivery month. The lead/lag study finds that the best lag differs by family (most often one month, sometimes twelve). Feeding family-specific lags into the model is the next step; it was not done because it needs retraining and a fresh backtest.
+- The hand-over split for planned launches is learned from six past replacements.
+- 2,696 low months in the anomaly register have no explanation and are flagged for review.
+- Level shifts and lost accounts are detected with fixed thresholds, set in `celeris/config.py`.
 - The cover planner is demand-side only: the data has no stock on hand, lead times or order minimums.
 - Forecast revenue assumes the 2026 list price plus the calendar's planned rises.
  

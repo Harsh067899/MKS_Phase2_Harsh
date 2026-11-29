@@ -116,6 +116,32 @@ def build_register(ledger: pd.DataFrame, issues: pd.DataFrame, events: pd.DataFr
         lr = int(last_row[(sku, reg)])
         if lr < end and not (pd.notna(eol.get(sku)) and lr >= eol.get(sku)):
             gone.append((N.mi_to_ym(lr + 1), sku, reg, f"No rows after {N.mi_to_ym(lr)} although the SKU has no end-of-life date by then"))
+    lost, shift = [], []
+    for (sku, reg), g in L.sort_values("_mi").groupby(["SKU_ID", "Region"]):
+        mi, d = g["_mi"].to_numpy(), g["Demand"].to_numpy(dtype=float)
+        seen = ~np.isnan(d)
+        hit = np.where(seen & (d > 0))[0]
+        if len(hit) >= C.LOST_ACCOUNT["min_orders"]:
+            quiet = int((seen[hit[-1] + 1:]).sum())
+            if quiet >= C.LOST_ACCOUNT["silent_months"] and mi[-1] >= end:
+                lost.append((N.mi_to_ym(mi[hit[-1]] + 1), sku, reg, f"No order in the last {quiet} months, after {len(hit)} months with orders"))
+        x = np.log(d[hit]) if len(hit) else np.array([])
+        k = C.LEVEL_SHIFT["min_side"]
+        if len(x) >= 2 * k:
+            n = len(x)
+            cs = np.cumsum(x)
+            t = np.arange(k, n - k + 1)
+            m1, m2 = cs[t - 1] / t, (cs[-1] - cs[t - 1]) / (n - t)
+            j = int(np.abs(m2 - m1).argmax())
+            sd = np.sqrt((x[:t[j]].var() * t[j] + x[t[j]:].var() * (n - t[j])) / n) + 1e-9
+            z = abs(m2[j] - m1[j]) / (sd * np.sqrt(1 / t[j] + 1 / (n - t[j])))
+            r = float(np.exp(m2[j] - m1[j]))
+            if (r >= C.LEVEL_SHIFT["ratio"] or r <= 1 / C.LEVEL_SHIFT["ratio"]) and z >= C.LEVEL_SHIFT["strength"]:
+                shift.append((N.mi_to_ym(mi[hit[t[j]]]), sku, reg, f"Usual order size moved from about {np.exp(m1[j]):,.0f} to about {np.exp(m2[j]):,.0f} units ({r:.2f} times)"))
+    for rows, name, action in ((lost, "Lost account (customer stopped ordering)", "Flagged for the account manager; the forecast rule for silent series is decided by the backtest"),
+                               (shift, "Level shift in order size", "Kept; order size is taken from the most recent months")):
+        d = pd.DataFrame(rows, columns=["Date", "SKU_ID", "Region", "Reason"])
+        parts.append(_rows(d, Type="Structural change", Subtype=name, Reason=d["Reason"], Action=action, Grade="Inferred"))
     for rows, name, action in ((cyc, "Ordering cycle change", "Kept; the cycle is read from the last 24 months"), (gone, "Series ended (lost account)", "Kept; the series is not in test.csv, so nothing is forecast")):
         d = pd.DataFrame(rows, columns=["Date", "SKU_ID", "Region", "Reason"])
         parts.append(_rows(d, Type="Structural change", Subtype=name, Reason=d["Reason"], Action=action, Grade="Inferred"))
